@@ -80,6 +80,25 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}label>*{font-weight:40
 #list.grid .cover{width:100%}
 .pick{display:flex;gap:8px;align-items:center;font-size:13px}
 .empty{border:1px dashed var(--line);border-radius:8px;padding:28px;text-align:center;color:var(--mute)}
+
+/* Bảo mật khóa truyện nhạy cảm & cổng mật khẩu */
+.sec-blur-box{filter:blur(6px);pointer-events:none;transition:filter .2s ease}
+.sec-lock-banner{background:var(--soft);border:1px dashed var(--accent);border-radius:8px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#secGateOverlay{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.sec-gate-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;width:min(420px,100%);display:grid;gap:14px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+
+/* Khung chi tiết truyện (Link đọc & tải EPUB) */
+#storyDetailModal{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+#storyDetailModal[hidden]{display:none!important}
+.sd-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(680px,100%);max-height:88vh;overflow-y:auto;padding:22px;display:grid;gap:16px;box-shadow:0 18px 48px rgba(0,0,0,.25)}
+.sd-head{display:flex;gap:16px;align-items:flex-start}
+.sd-cover{width:120px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none}
+.sd-actions{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sd-btn-link{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;text-decoration:none;background:var(--accent);color:var(--on)!important;font-weight:600}
+.sd-btn-epub{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:var(--card);border:1px solid var(--accent);color:var(--accent);font-weight:600;cursor:pointer}
+.sd-btn-epub:hover{background:var(--pink)}
+.sd-summary{margin:0;white-space:pre-line;line-height:1.7;overflow-wrap:anywhere}
+@media (max-width:520px){.sd-head{flex-direction:column;align-items:center;text-align:center}.sd-head .row{justify-content:center}}
 </style>
 <div class="wrap">
 <header><div><h1>Tủ truyện</h1><p class="meta" id="count">Đang mở tủ…</p></div>
@@ -88,7 +107,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}label>*{font-weight:40
 <div class="panel" id="bulk" hidden>
   <h2>Tải truyện lên</h2>
   <label class="drop" id="drop">Chọn hoặc kéo nhiều file vào đây (.epub, .txt, .docx, .md, hoặc file nén .zip)<input id="files" type="file" multiple accept=".zip,.txt,.md,.docx,.epub,.jpg,.jpeg,.png,.webp,.gif"></label>
-  <p class="hint">Mỗi file là một truyện. Trang tự đọc (truyện dài thì đọc phần đầu, giữa và cuối) rồi chèn tag. Muốn kèm ảnh bìa, chọn thêm ảnh trùng tên với file truyện (ví dụ truyen-a.txt và truyen-a.jpg). Ảnh bìa trong file epub được lấy sẵn. Trang lưu thông tin và tag, không lưu toàn văn truyện.</p>
+  <p class="hint">Mỗi file là một truyện. Trang tự đọc (truyện dài thì đọc phần đầu, giữa và cuối) rồi chèn tag. Muốn kèm ảnh bìa, chọn thêm ảnh trùng tên với file truyện (ví dụ truyen-a.txt và truyen-a.jpg). Ảnh bìa và file gốc trong file epub được lưu sẵn.</p>
   <p class="meta" id="bulkMsg" role="status"></p><ul id="log" class="hint"></ul>
 </div>
 <div class="panel" id="sel" hidden>
@@ -105,6 +124,9 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}label>*{font-weight:40
   </div>
   <label id="coverBox">Ảnh bìa<input id="fCover" type="file" accept="image/*"></label>
   <label id="noCoverBox" class="check" hidden><input type="checkbox" id="fNoCover">Gỡ ảnh bìa hiện tại</label>
+  <label id="epubBox">File EPUB (tùy chọn)<input id="fEpub" type="file" accept=".epub,application/epub+zip"></label>
+  <div id="curEpubInfo" class="hint" hidden></div>
+  <label id="noEpubBox" class="check" hidden><input type="checkbox" id="fNoEpub">Gỡ file EPUB hiện tại</label>
   <div class="two"><label>Tên truyện<input id="fTitle" required maxlength="200"></label><label>Tác giả<input id="fAuthor" maxlength="120"></label></div>
   <label>Tag, cách nhau bằng dấu phẩy<input id="fTags" placeholder="Cổ đại, Xuyên không, HE"></label>
   <div class="two"><label>Tình trạng<select id="fStatus"><option>Đang làm</option><option>Đã làm xong</option><option>Đã xuất bản</option></select></label>
@@ -222,36 +244,63 @@ function render(){
   if(pick)list.append(el("div",{},el("button",{className:"link",textContent:"Xem lại cả danh sách",onclick:()=>{pick=null;render()}})));
   if(loaded&&!shown.length)list.append(el("div",{className:"empty",textContent:stories.length?"Không có truyện nào khớp. Bỏ bớt tag hoặc xóa bộ lọc.":"Tủ đang trống. Bấm “Thêm truyện” để cất bộ đầu tiên."}));
   shown.forEach(s=>{
-    const a=el("article",{},el("h2",{textContent:s.title||"(chưa có tên)"}),
+    const a=el("article",{},
+      el("h2",{textContent:s.title||"(chưa có tên)",style:"cursor:pointer",title:"Bấm để xem chi tiết",onclick:()=>openStoryDetail(s)}),
       el("div",{className:"row meta"},el("span",{textContent:s.author||"Chưa rõ tác giả"}),...(s.type?[el("span",{className:"badge",textContent:s.type})]:[]),el("span",{className:"badge",textContent:s.status||"Chưa rõ"})));
     if(s.chapters)a.querySelector(".meta").append(el("span",{textContent:s.chapters+" chương"}));
+    if(s.epub)a.querySelector(".meta").append(el("span",{className:"badge",style:"border-color:var(--accent);color:var(--accent)",textContent:"EPUB"}));
     if(s.sample)a.querySelector(".meta").append(el("span",{className:"badge",textContent:"Truyện mẫu"}));
-    if(coverUrl(s))a.prepend(el("img",{className:"cover",src:coverUrl(s),alt:"Bìa "+(s.title||""),loading:"lazy"}));
+    if(coverUrl(s))a.prepend(el("img",{className:"cover",src:coverUrl(s),alt:"Bìa "+(s.title||""),loading:"lazy",style:"cursor:pointer",onclick:()=>openStoryDetail(s)}));
     if(selecting)a.prepend(el("label",{className:"pick"},el("input",{type:"checkbox",checked:picked.has(s.id),onchange:e=>{e.target.checked?picked.add(s.id):picked.delete(s.id);$("selCount").textContent=picked.size+" truyện đã chọn"}}),"Chọn"));
-    if(s.summary)a.append(el("p",{textContent:s.summary}));
+    if(s.summary)a.append(el("p",{textContent:s.summary,style:"cursor:pointer",onclick:()=>openStoryDetail(s)}));
     a.append(el("div",{className:"row"},...tagsOf(s).map(t=>chip(t,key(t)))));
     const act=el("div",{className:"row"});
-    if(/^https:\/\//.test(s.link||""))act.append(el("a",{href:s.link,target:"_blank",rel:"noopener",textContent:"Đọc truyện"}));
+    act.append(el("button",{className:"primary",textContent:"Chi tiết",onclick:()=>openStoryDetail(s)}));
+    if(/^https?:\/\//.test(s.link||""))act.append(el("a",{href:s.link,target:"_blank",rel:"noopener",textContent:"Đọc truyện"}));
     act.append(el("button",{textContent:"Sửa",onclick:()=>openForm(s)}),
       el("button",{className:"link",textContent:confirmId===s.id?"Bấm lần nữa để xóa":"Xóa",onclick:async()=>{
         if(confirmId!==s.id){confirmId=s.id;return render()}
-        confirmId=null;try{await col.doc(s.id).delete();await dropCover(s.cover,s.id)}catch(e){fail()}}}));
+        confirmId=null;try{await col.doc(s.id).delete();await dropCover(s.cover,s.id);await dropEpub(s.epub,s.id)}catch(e){fail()}}}));
     a.append(act);list.append(a)});
 }
 const fail=()=>{$("msg").textContent="Chưa lưu được. Có thể bạn chỉ có quyền xem, hoặc mạng bị gián đoạn. Hãy thử lại."};
-function openForm(s){editing=s&&s.id||null;$("form").reset();$("noCoverBox").hidden=!(s&&s.cover);$("form").hidden=false;$("formTitle").textContent=editing?"Sửa truyện":"Thêm truyện";
+function openForm(s){editing=s&&s.id||null;$("form").reset();$("noCoverBox").hidden=!(s&&s.cover);
+  $("noEpubBox").hidden=!(s&&s.epub);$("curEpubInfo").hidden=!(s&&s.epub);
+  if(s&&s.epub)$("curEpubInfo").textContent="File hiện tại: "+(s.epubName||"truyen.epub");
+  $("form").hidden=false;$("formTitle").textContent=editing?"Sửa truyện":"Thêm truyện";
   if(s){$("fTitle").value=s.title||"";$("fAuthor").value=s.author||"";$("fTags").value=tagsOf(s).join(", ");$("fType").value=s.type||"";$("fStatus").value=s.status||"Đang làm";$("fCh").value=s.chapters||"";$("fLink").value=s.link||"";$("fSum").value=s.summary||""}
   $("form").scrollIntoView({block:"start"});}
 $("add").onclick=()=>openForm();
 $("cancel").onclick=()=>{$("form").hidden=true};
 $("form").onsubmit=async e=>{e.preventDefault();
-  if(!col){$("msg").textContent="Trang chưa kết nối được kho lưu trữ. Hãy đăng nhập claude.ai rồi tải lại.";return}
+  if(!col){$("msg").textContent="Trang chưa kết nối được kho lưu trữ. Hãy tải lại trang.";return}
   const old=stories.find(s=>s.id===editing);
   const d={title:$("fTitle").value.trim(),author:$("fAuthor").value.trim(),tags:parseTags($("fTags").value),status:$("fStatus").value,type:$("fType").value,sample:false,chapters:Number($("fCh").value)||0,link:$("fLink").value.trim(),summary:$("fSum").value.trim(),added:old&&old.added||Date.now()};
   $("save").disabled=true;
   const file=$("fCover").files[0];d.cover=$("fNoCover").checked?"":old&&old.cover||"";
   if(file){try{d.cover=await putCover(file)}catch(err){$("msg").textContent="Ảnh bìa chưa tải được. Thử ảnh khác hoặc bỏ trống ảnh.";$("save").disabled=false;return}}
-  try{await (editing?col.doc(editing).set(d):col.add(d));if(old&&old.cover!==d.cover)await dropCover(old.cover,old.id);$("form").hidden=true;$("msg").textContent="Đã lưu “"+d.title+"”."}catch(err){fail()}
+
+  const epubFile=$("fEpub").files[0];
+  d.epub=$("fNoEpub").checked?"":(old&&old.epub||"");
+  d.epubName=$("fNoEpub").checked?"":(old&&old.epubName||"");
+  d.epubSize=$("fNoEpub").checked?0:(old&&old.epubSize||0);
+  if(epubFile){
+    try{
+      $("msg").textContent="Đang tải file EPUB lên GitHub…";
+      const up=await putEpub(epubFile);
+      d.epub=up.url;d.epubName=up.name;d.epubSize=up.size;
+    }catch(err){
+      $("msg").textContent=err.message||"File EPUB chưa tải lên được (kiểm tra kết nối GitHub Token hoặc dung lượng < 25MB).";
+      $("save").disabled=false;return;
+    }
+  }
+
+  try{
+    await (editing?col.doc(editing).set(d):col.add(d));
+    if(old&&old.cover!==d.cover)await dropCover(old.cover,old.id);
+    if(old&&old.epub&&old.epub!==d.epub)await dropEpub(old.epub,old.id);
+    $("form").hidden=true;$("msg").textContent="Đã lưu “"+d.title+"”.";
+  }catch(err){fail()}
   $("save").disabled=false};
 $("q").oninput=$("sort").onchange=()=>{pick=null;render()};
 $("reset").onclick=()=>{inc.clear();exc.clear();st="";ty="";mode="in";pick=null;$("q").value="";$("tagQ").value="";render()};
@@ -263,7 +312,7 @@ $("view").onclick=()=>{view=view==="list"?"grid":"list";render()};
 /* ---- ảnh bìa ---- */
 let assets=null,sampler=null,busy=false,selecting=false;
 const picked=new Set();
-const coverUrl=s=>/^(data:image\/|https?:\/\/)/.test(s.cover||"")?s.cover:"";
+const coverUrl=s=>/^(data:image\/|https?:\/\/|\.?\/?covers\/)/.test(s.cover||"")?s.cover:"";
 async function shrink(blob){
   const bmp=await createImageBitmap(blob),k=Math.min(1,600/Math.max(bmp.width,bmp.height));
   const c=el("canvas",{width:Math.round(bmp.width*k),height:Math.round(bmp.height*k)}),g=c.getContext("2d");
@@ -372,8 +421,12 @@ async function importFiles(files){
       const image=images.get(stem(f.name))||r.image;
       let cover="",note="";
       if(image){if(assets){try{cover=await putCover(image)}catch(e){note=" Ảnh bìa chưa tải được."}}else note=" Chế độ xem này không tải được ảnh."}
+      let epubInfo={url:"",name:"",size:0};
+      if(/\.epub$/i.test(f.name)){
+        try{epubInfo=await putEpub(f)}catch(e){note+=" Chưa lưu được file EPUB gốc."}
+      }
       const plain=String(r.summary?xml(r.summary,"text/html").body.textContent:"");
-      await col.add({title,author:String(r.author||ai.author||""),tags,status:STATUS.includes(ai.status)?ai.status:"Đang làm",type:TYPES.includes(ai.type)?ai.type:"",chapters:countChapters(r.text)||Number(ai.chapters)||0,summary:String(ai.summary||plain||r.text.trim().slice(0,400)).slice(0,3000),link:"",cover,added:Date.now(),sample:false});
+      await col.add({title,author:String(r.author||ai.author||""),tags,status:STATUS.includes(ai.status)?ai.status:"Đang làm",type:TYPES.includes(ai.type)?ai.type:"",chapters:countChapters(r.text)||Number(ai.chapters)||0,summary:String(ai.summary||plain||r.text.trim().slice(0,400)).slice(0,3000),link:"",cover,epub:epubInfo.url,epubName:epubInfo.name,epubSize:epubInfo.size,added:Date.now(),sample:false});
       seen.add(fold(title));done++;
       line.textContent=name+": đã thêm “"+title+"”, "+tags.length+" tag"+(tags.length?" ("+tags.join(", ")+")":"")+(ai.tags?"":" (dò theo từ khóa, nên kiểm tra lại)")+"."+note;
     }catch(e){line.textContent=name+": không thêm được. File có thể bị hỏng hoặc mạng gián đoạn."}
@@ -410,8 +463,9 @@ let armed=false;
 $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa chọn truyện nào.";return}
   if(!armed){armed=true;$("bDel").textContent=`Bấm lần nữa để xóa ${picked.size} truyện`;setTimeout(()=>{armed=false;$("bDel").textContent="Xóa truyện đã chọn"},4000);return}
   armed=false;$("bDel").textContent="Xóa truyện đã chọn";
-  await bulkApply(async s=>{await col.doc(s.id).delete();await dropCover(s.cover,s.id)})};
+  await bulkApply(async s=>{await col.doc(s.id).delete();await dropCover(s.cover,s.id);await dropEpub(s.epub,s.id)})};
 render();
+
 // ===== KHO LƯU TRỮ TRỰC TIẾP TRÊN GITHUB (TRUYỆN + ẢNH BÌA + LƯỢT TRUY CẬP) =====
 (function initGitHubStorage() {
   const CFG_KEY = "TuTruyen_GH_Config";
@@ -424,7 +478,6 @@ render();
   let latestSha = null;
   let writeQueue = Promise.resolve();
 
-  // Tự nhận diện username và tên repo từ link GitHub Pages
   function detectRepoFromUrl() {
     const host = location.hostname || "";
     const parts = location.pathname.split("/").filter(Boolean);
@@ -455,7 +508,6 @@ render();
     localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
   }
 
-  // Mã hóa / giải mã Base64 an toàn cho tiếng Việt và file ảnh lớn
   function bufToBase64(buf) {
     const bytes = new Uint8Array(buf);
     let bin = "";
@@ -481,7 +533,6 @@ render();
     listeners.forEach(fn => fn(snap));
   }
 
-  // Gọi GitHub REST API
   async function ghRequest(path, options = {}) {
     const cfg = getConfig();
     if (!cfg.owner || !cfg.repo || !cfg.token) throw new Error("NO_TOKEN");
@@ -503,7 +554,6 @@ render();
     return res.status === 204 ? null : res.json();
   }
 
-  // Tải danh sách truyện (Ưu tiên API nếu có Token để cập nhật tức thì, hoặc đọc file công khai)
   async function loadStoriesFromGitHub() {
     const cfg = getConfig();
     try {
@@ -525,7 +575,6 @@ render();
       }
     }
 
-    // Chế độ người đọc công khai (không cần Token)
     try {
       const res = await fetch("./truyen.json?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
@@ -537,7 +586,6 @@ render();
       }
     } catch (e) {}
 
-    // Dự phòng bộ nhớ đệm trên máy
     try {
       cachedStories = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
     } catch (e) {
@@ -546,7 +594,6 @@ render();
     notify();
   }
 
-  // Ghi danh sách truyện lên file truyen.json trên GitHub (xếp hàng tuần tự tránh xung đột SHA)
   function saveStoriesToGitHub(nextList) {
     writeQueue = writeQueue.then(async () => {
       const cfg = getConfig();
@@ -576,7 +623,6 @@ render();
         latestSha = res.content.sha;
       } catch (e) {
         if (e.status === 409 || e.status === 422) {
-          // Lấy lại SHA mới nhất nếu file vừa bị thay đổi ở tab khác
           try {
             const cur = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}`);
             latestSha = cur.sha;
@@ -595,7 +641,6 @@ render();
     return writeQueue;
   }
 
-  // Lưu ảnh bìa trực tiếp vào thư mục covers/ trên GitHub
   assets = {
     async upload(blob) {
       const cfg = getConfig();
@@ -629,7 +674,6 @@ render();
     }
   };
 
-  // Giao diện collection tương thích hoàn toàn với code hiện tại
   col = {
     onSnapshot(cb) {
       listeners.push(cb);
@@ -650,7 +694,6 @@ render();
     }
   };
 
-  // Lưu thống kê truy cập & trạng thái bộ lọc của người dùng
   function initVisitAndState() {
     try {
       const now = new Date();
@@ -684,7 +727,6 @@ render();
     } catch (e) {}
   }
 
-  // Hộp thoại cấu hình GitHub Token
   let ghModal = null;
   function openGitHubModal(alertText = "") {
     if (!ghModal) {
@@ -703,7 +745,7 @@ render();
             <label>Tên Repository<input id="ghRepo" placeholder="vd: tu-truyen"></label>
           </div>
           <label>GitHub Token (chỉ lưu trên trình duyệt này)<input id="ghToken" type="password" placeholder="ghp_..."></label>
-          <p class="hint">Người đọc chỉ xem truyện không cần nhập mục này. Chủ tủ nhập 1 lần để tự động lưu truyện và ảnh bìa lên GitHub.</p>
+          <p class="hint">Người đọc chỉ xem truyện không cần nhập mục này. Chủ tủ nhập 1 lần để tự động lưu truyện, ảnh bìa và file EPUB lên GitHub.</p>
           <div class="row" style="justify-content:flex-end">
             <button type="button" id="ghClear">Ngắt kết nối</button>
             <button type="button" id="ghSave" class="primary">Lưu & Kết nối</button>
@@ -776,37 +818,17 @@ render();
     render();
   });
 })();
-</script>
-<style>
-  /* Lớp CSS chống bôi đen & làm mờ nội dung khóa */
-  body.sec-no-select { -webkit-user-select: none; user-select: none; }
-  body.sec-no-select input, body.sec-no-select textarea { -webkit-user-select: text; user-select: text; }
-  .sec-blur-box { filter: blur(6px); pointer-events: none; transition: filter .2s ease; }
-  .sec-lock-banner {
-    background: var(--soft); border: 1px dashed var(--accent); border-radius: 8px;
-    padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-  }
-  #secGateOverlay {
-    position: fixed; inset: 0; z-index: 99999; background: var(--bg);
-    display: flex; align-items: center; justify-content: center; padding: 20px;
-  }
-  .sec-gate-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 24px; width: min(420px, 100%); display: grid; gap: 14px;
-    box-shadow: 0 12px 32px rgba(0,0,0,.12);
-  }
-</style>
 
-<script>
+// ===== LỚP BẢO MẬT CỔNG MẬT KHẨU & TRUYỆN NHẠY CẢM =====
 (function initSecurityLayers() {
-  // ================= CẤU HÌNH BẢO MẬT (SỬA TẠI ĐÂY) =================
   const SECURITY_CONFIG = {
     // LỚP 1: Cổng mật khẩu & Xác nhận 18+ khi mới vào web
     enableSiteGate: true,          // Đổi thành false nếu muốn mở tự do không cần pass cổng
     requireAge18: true,            // Bắt buộc tích xác nhận đủ 18 tuổi
-    sitePassword: "tutruyen",   // Mật khẩu vào trang (không phân biệt hoa thường nếu bật ignoreCase)
+    sitePassword: "tutruyen",      // Mật khẩu vào trang
     ignoreCase: true,
-    rememberHours: 12,             // Thời gian giữ trạng thái đã mở khóa (giờ), đặt 0 để đóng tab là khóa lại
+    passwordHint: "",              // Có thể điền gợi ý mật khẩu tại đây nếu muốn
+    rememberHours: 12,             // Thời gian giữ trạng thái đã mở khóa (giờ)
 
     // LỚP 2: Khóa riêng các truyện gắn tag nhạy cảm / cảnh báo
     enableSensitiveLock: true,     // Làm mờ tóm tắt & link đọc của truyện có tag nhạy cảm
@@ -815,16 +837,14 @@ render();
       ...(GROUPS["cưỡng chế"] || []),
       ...(GROUPS["nhạy cảm"] || []),
       "r18", "18+", "pass", "có pass"
-    ],
-
-  // ===================================================================
+    ]
+  };
 
   const GATE_STORAGE_KEY = "TuTruyen_Sec_UnlockedUntil";
   let sensitiveUnlocked = false;
 
   const normPass = s => SECURITY_CONFIG.ignoreCase ? String(s || "").trim().toLowerCase() : String(s || "").trim();
 
-  // --- LỚP 1: CỔNG MẬT KHẨU & XÁC NHẬN 18+ ---
   function isGateUnlocked() {
     if (!SECURITY_CONFIG.enableSiteGate) return true;
     try {
@@ -849,7 +869,7 @@ render();
     overlay.innerHTML = `
       <form class="sec-gate-card" id="secGateForm">
         <h2 style="margin:0;color:var(--accent)">Khu vực giới hạn truy cập</h2>
-        <p class="hint">${SECURITY_CONFIG.passwordHint}</p>
+        ${SECURITY_CONFIG.passwordHint ? `<p class="hint">${SECURITY_CONFIG.passwordHint}</p>` : ""}
         <label>Mật khẩu vào vườn
           <input id="secGateInput" type="password" placeholder="Nhập mật khẩu..." required autocomplete="off">
         </label>
@@ -878,8 +898,29 @@ render();
     };
   }
 
-  // --- LỚP 2: KHÓA TRUYỆN NHẠY CẢM / CẢNH BÁO ---
   const sensSet = new Set(SECURITY_CONFIG.sensitiveTags.map(key));
+
+  function unlockSensitiveAll() {
+    sensitiveUnlocked = true;
+    document.querySelectorAll(".sec-blur-box").forEach(x => x.classList.remove("sec-blur-box"));
+    document.querySelectorAll(".sec-lock-banner").forEach(x => x.remove());
+  }
+
+  window.secLockHelper = {
+    isLockedForStory(s) {
+      if (!SECURITY_CONFIG.enableSensitiveLock || sensitiveUnlocked) return false;
+      return tagsOf(s).some(t => sensSet.has(key(t)));
+    },
+    promptUnlock(onSuccess) {
+      const p = prompt("Nhập mật khẩu mở khóa truyện nhạy cảm:");
+      if (p !== null && normPass(p) === normPass(SECURITY_CONFIG.sensitivePassword)) {
+        unlockSensitiveAll();
+        if (typeof onSuccess === "function") onSuccess();
+      } else if (p !== null) {
+        alert("Sai mật khẩu mở khóa!");
+      }
+    }
+  };
 
   function applySensitiveLocks() {
     if (!SECURITY_CONFIG.enableSensitiveLock || sensitiveUnlocked) return;
@@ -902,16 +943,7 @@ render();
         el("button", {
           type: "button",
           textContent: "Nhập pass mở khóa",
-          onclick: () => {
-            const p = prompt("Nhập mật khẩu mở khóa truyện nhạy cảm:");
-            if (p !== null && normPass(p) === normPass(SECURITY_CONFIG.sensitivePassword)) {
-              sensitiveUnlocked = true;
-              document.querySelectorAll(".sec-blur-box").forEach(el => el.classList.remove("sec-blur-box"));
-              document.querySelectorAll(".sec-lock-banner").forEach(el => el.remove());
-            } else if (p !== null) {
-              alert("Sai mật khẩu mở khóa!");
-            }
-          }
+          onclick: () => window.secLockHelper.promptUnlock()
         })
       );
       art.insertBefore(banner, summaryEl || art.lastElementChild);
@@ -921,7 +953,248 @@ render();
   const listEl = $("list");
   if (listEl) {
     new MutationObserver(applySensitiveLocks).observe(listEl, { childList: true });
- }
+  }
+
+  mountSiteGate();
+  applySensitiveLocks();
 })();
+
+// ===== TẢI / XÓA FILE EPUB TRÊN GITHUB & KHUNG CHI TIẾT TRUYỆN =====
+async function putEpub(file) {
+  if (file.size > 25 * 1024 * 1024) {
+    throw new Error("File EPUB vượt quá 25MB (giới hạn tải trực tiếp qua trình duyệt).");
+  }
+  const cfg = JSON.parse(localStorage.getItem("TuTruyen_GH_Config") || "{}");
+  if (!cfg.owner || !cfg.repo || !cfg.token) {
+    throw new Error("Bạn cần bấm '⚙️ Kết nối GitHub' và nhập Token trước khi tải file EPUB.");
+  }
+  const safeName = `ep_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}.epub`;
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  }
+  const b64 = btoa(bin);
+  const branch = cfg.branch || "main";
+
+  const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/epubs/${safeName}`, {
+    method: "PUT",
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": `Bearer ${cfg.token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: `Thêm file EPUB ${file.name}`,
+      content: b64,
+      branch
+    })
+  });
+  if (!res.ok) throw new Error("Lỗi tải file EPUB lên GitHub (mã " + res.status + ").");
+  return {
+    url: `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${branch}/epubs/${safeName}`,
+    name: file.name,
+    size: file.size
+  };
+}
+
+async function dropEpub(epubUrl, keepId) {
+  if (!epubUrl || stories.some(s => s.epub === epubUrl && s.id !== keepId)) return;
+  const m = String(epubUrl).match(/\/epubs\/([A-Za-z0-9_.-]+)$/);
+  const cfg = JSON.parse(localStorage.getItem("TuTruyen_GH_Config") || "{}");
+  if (!m || !cfg.token || !cfg.owner || !cfg.repo) return;
+  const branch = cfg.branch || "main";
+  const path = `contents/epubs/${m[1]}`;
+  try {
+    const infoRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}?ref=${encodeURIComponent(branch)}`, {
+      headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${cfg.token}` }
+    });
+    if (!infoRes.ok) return;
+    const info = await infoRes.json();
+    await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, {
+      method: "DELETE",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${cfg.token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: `Xóa file EPUB ${m[1]}`, sha: info.sha, branch })
+    });
+  } catch (e) {}
+}
+
+async function downloadEpubFile(url, filename, btnEl) {
+  const origText = btnEl ? btnEl.textContent : "";
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ Đang tải xuống…"; }
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || "truyen.epub";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) {
+    window.open(url, "_blank", "noopener");
+  } finally {
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = origText; }
+  }
+}
+
+function formatBytes(bytes) {
+  if (!bytes) return "";
+  if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+let detailModal = null;
+function openStoryDetail(s) {
+  if (!detailModal) {
+    detailModal = el("div", { id: "storyDetailModal", hidden: true });
+    detailModal.onclick = e => { if (e.target === detailModal) detailModal.hidden = true; };
+    document.body.append(detailModal);
+  }
+
+  const isLocked = window.secLockHelper && window.secLockHelper.isLockedForStory(s);
+  const card = el("div", { className: "sd-card" });
+
+  // Thanh trên cùng & nút đóng
+  const topBar = el("div", { className: "row between" },
+    el("span", { className: "meta", textContent: "Thông tin chi tiết truyện" }),
+    el("button", { type: "button", textContent: "✕ Đóng", onclick: () => { detailModal.hidden = true; } })
+  );
+  card.append(topBar);
+
+  // Phần đầu: Ảnh bìa + Tên truyện + Tác giả + Badge
+  const head = el("div", { className: "sd-head" });
+  if (coverUrl(s)) {
+    head.append(el("img", { className: "sd-cover", src: coverUrl(s), alt: "Bìa " + (s.title || "") }));
+  }
+  const infoCol = el("div", { style: "display:grid;gap:8px;flex:1;min-width:0" },
+    el("h2", { style: "font-size:22px;margin:0", textContent: s.title || "(chưa có tên)" }),
+    el("div", { className: "row meta" },
+      el("span", { textContent: "Tác giả: " + (s.author || "Chưa rõ") }),
+      ...(s.type ? [el("span", { className: "badge", textContent: s.type })] : []),
+      el("span", { className: "badge", textContent: s.status || "Chưa rõ" }),
+      ...(s.chapters ? [el("span", { textContent: s.chapters + " chương" })] : [])
+    )
+  );
+  head.append(infoCol);
+  card.append(head);
+
+  // Nếu truyện có tag nhạy cảm và chưa mở khóa, hiển thị thanh mở khóa
+  if (isLocked) {
+    card.append(el("div", { className: "sec-lock-banner" },
+      el("span", { className: "hint", textContent: "🔒 Truyện có yếu tố cảnh báo / 18+. Nhập mật khẩu để mở link đọc, tải EPUB và tóm tắt." }),
+      el("button", {
+        type: "button",
+        className: "primary",
+        textContent: "Nhập pass mở khóa",
+        onclick: () => window.secLockHelper.promptUnlock(() => openStoryDetail(s))
+      })
+    ));
+  }
+
+  // Khu vực Link đọc & File EPUB
+  const actionBox = el("div", { className: "sd-actions" + (isLocked ? " sec-blur-box" : "") });
+  const hasLink = /^https?:\/\//.test(s.link || "");
+  const hasEpub = Boolean(s.epub);
+
+  if (hasLink) {
+    actionBox.append(el("a", {
+      className: "sd-btn-link",
+      href: s.link,
+      target: "_blank",
+      rel: "noopener",
+      textContent: "🔗 Đọc truyện online"
+    }));
+  }
+
+  if (hasEpub) {
+    const sizeLabel = s.epubSize ? ` (${formatBytes(s.epubSize)})` : "";
+    const epubBtn = el("button", {
+      type: "button",
+      className: "sd-btn-epub",
+      textContent: `📥 Tải file EPUB${sizeLabel}`,
+      onclick: () => downloadEpubFile(s.epub, s.epubName || (s.title || "truyen") + ".epub", epubBtn)
+    });
+    actionBox.append(epubBtn);
+  }
+
+  if (!hasLink && !hasEpub) {
+    actionBox.append(el("span", { className: "hint", textContent: "Truyện này chưa gắn link đọc hoặc file EPUB." }));
+  }
+
+  // Nút đính kèm nhanh file EPUB nếu chủ tủ đã kết nối GitHub Token
+  const ghCfg = JSON.parse(localStorage.getItem("TuTruyen_GH_Config") || "{}");
+  if (ghCfg.token) {
+    const quickInput = el("input", {
+      type: "file",
+      accept: ".epub,application/epub+zip",
+      hidden: true,
+      onchange: async e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        quickBtn.disabled = true;
+        quickBtn.textContent = "⏳ Đang tải EPUB…";
+        try {
+          const up = await putEpub(f);
+          const oldEpub = s.epub;
+          await col.doc(s.id).update({ epub: up.url, epubName: up.name, epubSize: up.size });
+          if (oldEpub && oldEpub !== up.url) await dropEpub(oldEpub, s.id);
+          const updatedStory = stories.find(x => x.id === s.id) || { ...s, epub: up.url, epubName: up.name, epubSize: up.size };
+          openStoryDetail(updatedStory);
+        } catch (err) {
+          alert(err.message || "Không tải được file EPUB.");
+          quickBtn.disabled = false;
+          quickBtn.textContent = hasEpub ? "🔄 Thay file EPUB" : "➕ Đính kèm EPUB";
+        }
+      }
+    });
+    const quickBtn = el("button", {
+      type: "button",
+      textContent: hasEpub ? "🔄 Thay file EPUB" : "➕ Đính kèm EPUB",
+      onclick: () => quickInput.click()
+    });
+    actionBox.append(quickBtn, quickInput);
+  }
+
+  card.append(actionBox);
+
+  // Danh sách Tag (bấm vào tag để lọc ngay)
+  if (tagsOf(s).length) {
+    const tagRow = el("div", { className: "row" },
+      ...tagsOf(s).map(t => el("button", {
+        type: "button",
+        className: "chip",
+        textContent: t,
+        onclick: () => {
+          inc.add(key(t));
+          pick = null;
+          detailModal.hidden = true;
+          render();
+        }
+      }))
+    );
+    card.append(el("div", {}, el("h3", { textContent: "Thẻ phân loại" }), tagRow));
+  }
+
+  // Nội dung tóm tắt / văn án đầy đủ
+  card.append(
+    el("div", {},
+      el("h3", { textContent: "Nội dung / Tóm tắt" }),
+      el("p", {
+        className: "sd-summary" + (isLocked ? " sec-blur-box" : ""),
+        textContent: s.summary || "Chưa có tóm tắt cho truyện này."
+      })
+    )
+  );
+
+  detailModal.replaceChildren(card);
+  detailModal.hidden = false;
+}
 </script>
 </body></html>
