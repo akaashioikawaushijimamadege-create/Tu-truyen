@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:09:06.130Z",
+  "updatedAt": "2026-12-13T15:10:12.410Z",
   "totalStories": 9,
   "stories": [
     {
@@ -164,29 +164,22 @@
       "title": "Xuyên Thành Vú Em (Hoàn)",
       "author": "<unknown>",
       "tags": [
-        "Quỷ",
-        "Yêu quái",
-        "Thần tiên",
-        "Rồng",
-        "Cố chấp",
-        "Trầm cảm",
         "Nhẹ nhàng",
         "Cổ đại",
-        "Hiện đại",
-        "Ép buộc",
-        "Giam cầm",
-        "Tra tấn",
         "Thô tục",
-        "Tiếp xúc thân mật"
+        "Tiếp xúc thân mật",
+        "1v1",
+        "trôn có lài",
+        "có sữa"
       ],
-      "status": "Đang làm",
-      "type": "",
-      "chapters": 25,
-      "summary": "https://bevitngudong.wordpress.com/wp-content/uploads/2023/04/khong_co_tieu_de9_20230311161734.png?w=680&h=680\nXTVE: Chương 1\nChương 1: “Báo cáo, là vú em của ngài.”\n\nEditor: bevitlangthang\n\nCố Viễn bị cơn đau ở ngực làm cậu tỉnh dậy, mơ màng không biết hôm nay là thứ mấy, cậu chỉ cảm thấy sao tấm nệm dưới người mình hôm nay cứng quá.\n\nNệm cao su cao cấp của cậu đâu?\n\nSao cậu ngủ trên chiếc giường",
-      "link": "",
-      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlyv3on_hpkd.jpg",
-      "added": 1797173776877,
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
       "sample": false,
+      "chapters": 25,
+      "link": "",
+      "summary": "https://bevitngudong.wordpress.com/wp-content/uploads/2023/04/khong_co_tieu_de9_20230311161734.png?w=680&h=680",
+      "added": 1797173776877,
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlyv3on_hpkd.jpg",
       "id": "st_mxlyv565hja0"
     },
     {
