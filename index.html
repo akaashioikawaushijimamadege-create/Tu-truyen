@@ -777,5 +777,207 @@ render();
   });
 })();
 </script>
+<style>
+  /* Lớp CSS chống bôi đen & làm mờ nội dung khóa */
+  body.sec-no-select { -webkit-user-select: none; user-select: none; }
+  body.sec-no-select input, body.sec-no-select textarea { -webkit-user-select: text; user-select: text; }
+  .sec-blur-box { filter: blur(6px); pointer-events: none; transition: filter .2s ease; }
+  .sec-lock-banner {
+    background: var(--soft); border: 1px dashed var(--accent); border-radius: 8px;
+    padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  #secGateOverlay {
+    position: fixed; inset: 0; z-index: 99999; background: var(--bg);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .sec-gate-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; width: min(420px, 100%); display: grid; gap: 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.12);
+  }
+</style>
 
+<script>
+(function initSecurityLayers() {
+  // ================= CẤU HÌNH BẢO MẬT (SỬA TẠI ĐÂY) =================
+  const SECURITY_CONFIG = {
+    // LỚP 1: Cổng mật khẩu & Xác nhận 18+ khi mới vào web
+    enableSiteGate: true,          // Đổi thành false nếu muốn mở tự do không cần pass cổng
+    requireAge18: true,            // Bắt buộc tích xác nhận đủ 18 tuổi
+    sitePassword: "vuonchu2026",   // Mật khẩu vào trang (không phân biệt hoa thường nếu bật ignoreCase)
+    ignoreCase: true,
+    passwordHint: "Gợi ý: Tên khu vườn viết liền không dấu + năm hiện tại (vd: vuonchu2026)",
+    rememberHours: 12,             // Thời gian giữ trạng thái đã mở khóa (giờ), đặt 0 để đóng tab là khóa lại
+
+    // LỚP 2: Khóa riêng các truyện gắn tag nhạy cảm / cảnh báo
+    enableSensitiveLock: true,     // Làm mờ tóm tắt & link đọc của truyện có tag nhạy cảm
+    sensitivePassword: "18+",      // Mật khẩu phụ để mở khóa truyện nhạy cảm
+    sensitiveTags: [
+      ...(GROUPS["cưỡng chế"] || []),
+      ...(GROUPS["nhạy cảm"] || []),
+      "r18", "18+", "pass", "có pass"
+    ],
+
+    // LỚP 3: Chống sao chép, chuột phải, F12 & bot cào dữ liệu
+    blockRightClick: true,         // Chặn chuột phải
+    blockCopyAndShortcut: true,    // Chặn bôi đen, Ctrl+C, Ctrl+U, Ctrl+S, F12, Ctrl+Shift+I
+    detectDevToolsAndBot: true     // Tự động làm mờ toàn trang nếu phát hiện mở DevTools hoặc trình cào tự động
+  };
+  // ===================================================================
+
+  const GATE_STORAGE_KEY = "TuTruyen_Sec_UnlockedUntil";
+  let sensitiveUnlocked = false;
+
+  const normPass = s => SECURITY_CONFIG.ignoreCase ? String(s || "").trim().toLowerCase() : String(s || "").trim();
+
+  // --- LỚP 1: CỔNG MẬT KHẨU & XÁC NHẬN 18+ ---
+  function isGateUnlocked() {
+    if (!SECURITY_CONFIG.enableSiteGate) return true;
+    try {
+      const exp = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || localStorage.getItem(GATE_STORAGE_KEY) || 0);
+      return Date.now() < exp;
+    } catch (e) { return false; }
+  }
+
+  function setGateUnlocked() {
+    const ms = (SECURITY_CONFIG.rememberHours || 0) * 3600 * 1000;
+    const exp = Date.now() + (ms > 0 ? ms : 30 * 60 * 1000);
+    try {
+      sessionStorage.setItem(GATE_STORAGE_KEY, String(exp));
+      if (SECURITY_CONFIG.rememberHours > 0) localStorage.setItem(GATE_STORAGE_KEY, String(exp));
+    } catch (e) {}
+  }
+
+  function mountSiteGate() {
+    if (isGateUnlocked()) return;
+    document.body.style.overflow = "hidden";
+    const overlay = el("div", { id: "secGateOverlay" });
+    overlay.innerHTML = `
+      <form class="sec-gate-card" id="secGateForm">
+        <h2 style="margin:0;color:var(--accent)">Khu vực giới hạn truy cập</h2>
+        <p class="hint">${SECURITY_CONFIG.passwordHint}</p>
+        <label>Mật khẩu vào vườn
+          <input id="secGateInput" type="password" placeholder="Nhập mật khẩu..." required autocomplete="off">
+        </label>
+        ${SECURITY_CONFIG.requireAge18 ? `
+          <label class="check" style="font-weight:400">
+            <input type="checkbox" id="secAgeCheck" required>
+            Tôi xác nhận đã đủ 18 tuổi và tự chịu trách nhiệm với nội dung đọc.
+          </label>` : ""}
+        <p id="secGateErr" class="hint" style="color:var(--no);font-weight:600"></p>
+        <button type="submit" class="primary">Mở cửa vào tủ truyện</button>
+      </form>
+    `;
+    document.body.append(overlay);
+
+    overlay.querySelector("#secGateForm").onsubmit = e => {
+      e.preventDefault();
+      const val = normPass(overlay.querySelector("#secGateInput").value);
+      const target = normPass(SECURITY_CONFIG.sitePassword);
+      if (val !== target) {
+        overlay.querySelector("#secGateErr").textContent = "Mật khẩu chưa đúng, vui lòng kiểm tra lại gợi ý.";
+        return;
+      }
+      setGateUnlocked();
+      document.body.style.overflow = "";
+      overlay.remove();
+    };
+  }
+
+  // --- LỚP 2: KHÓA TRUYỆN NHẠY CẢM / CẢNH BÁO ---
+  const sensSet = new Set(SECURITY_CONFIG.sensitiveTags.map(key));
+
+  function applySensitiveLocks() {
+    if (!SECURITY_CONFIG.enableSensitiveLock || sensitiveUnlocked) return;
+    const articles = document.querySelectorAll("#list article");
+    articles.forEach(art => {
+      if (art.dataset.secChecked) return;
+      art.dataset.secChecked = "1";
+
+      const chipTexts = [...art.querySelectorAll(".chip")].map(c => key(c.textContent));
+      const hasSensitive = chipTexts.some(t => sensSet.has(t));
+      if (!hasSensitive) return;
+
+      const summaryEl = art.querySelector("p");
+      const linkEl = art.querySelector("a[href]");
+      if (summaryEl) summaryEl.classList.add("sec-blur-box");
+      if (linkEl) linkEl.classList.add("sec-blur-box");
+
+      const banner = el("div", { className: "sec-lock-banner" },
+        el("span", { className: "hint", textContent: "🔒 Truyện có yếu tố cảnh báo / 18+ đã được ẩn nội dung." }),
+        el("button", {
+          type: "button",
+          textContent: "Nhập pass mở khóa",
+          onclick: () => {
+            const p = prompt("Nhập mật khẩu mở khóa truyện nhạy cảm:");
+            if (p !== null && normPass(p) === normPass(SECURITY_CONFIG.sensitivePassword)) {
+              sensitiveUnlocked = true;
+              document.querySelectorAll(".sec-blur-box").forEach(el => el.classList.remove("sec-blur-box"));
+              document.querySelectorAll(".sec-lock-banner").forEach(el => el.remove());
+            } else if (p !== null) {
+              alert("Sai mật khẩu mở khóa!");
+            }
+          }
+        })
+      );
+      art.insertBefore(banner, summaryEl || art.lastElementChild);
+    });
+  }
+
+  const listEl = $("list");
+  if (listEl) {
+    new MutationObserver(applySensitiveLocks).observe(listEl, { childList: true });
+  }
+
+  // --- LỚP 3: CHỐNG COPY, CHUỘT PHẢI & BOT CÀO TRUYỆN ---
+  if (SECURITY_CONFIG.blockCopyAndShortcut) {
+    document.body.classList.add("sec-no-select");
+    document.addEventListener("copy", e => {
+      if (!["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener("keydown", e => {
+      const k = e.key.toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      // Chặn F12, Ctrl+Shift+I/J/C, Ctrl+U (xem nguồn), Ctrl+S (lưu trang)
+      if (
+        e.key === "F12" ||
+        (ctrl && e.shiftKey && ["i", "j", "c"].includes(k)) ||
+        (ctrl && ["u", "s"].includes(k))
+      ) {
+        e.preventDefault();
+      }
+    });
+  }
+
+  if (SECURITY_CONFIG.blockRightClick) {
+    document.addEventListener("contextmenu", e => {
+      if (!["INPUT", "TEXTAREA"].includes(e.target?.tagName)) {
+        e.preventDefault();
+      }
+    });
+  }
+
+  if (SECURITY_CONFIG.detectDevToolsAndBot) {
+    // Chặn trình duyệt tự động (Puppeteer/Playwright/Scraper)
+    if (navigator.webdriver) {
+      document.body.innerHTML = "<p style='padding:40px;text-align:center'>Truy cập tự động bị từ chối.</p>";
+      return;
+    }
+    // Làm mờ trang khi phát hiện cửa sổ DevTools mở lớn bất thường
+    setInterval(() => {
+      const widthGap = window.outerWidth - window.innerWidth > 180;
+      const heightGap = window.outerHeight - window.innerHeight > 180;
+      const mainWrap = document.querySelector(".wrap");
+      if (mainWrap) {
+        mainWrap.style.filter = (widthGap || heightGap) ? "blur(10px)" : "";
+      }
+    }, 1000);
+  }
+
+  mountSiteGate();
+  applySensitiveLocks();
+})();
+</script>
 </body></html>
