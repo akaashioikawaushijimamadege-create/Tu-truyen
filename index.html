@@ -263,7 +263,7 @@ $("view").onclick=()=>{view=view==="list"?"grid":"list";render()};
 /* ---- ảnh bìa ---- */
 let assets=null,sampler=null,busy=false,selecting=false;
 const picked=new Set();
-const coverUrl=s=>/^[A-Za-z0-9_-]+$/.test(s.cover||"")?"/_blob/"+s.cover:"";
+const coverUrl=s=>/^(data:image\/|https?:\/\/)/.test(s.cover||"")?s.cover:"";
 async function shrink(blob){
   const bmp=await createImageBitmap(blob),k=Math.min(1,600/Math.max(bmp.width,bmp.height));
   const c=el("canvas",{width:Math.round(bmp.width*k),height:Math.round(bmp.height*k)}),g=c.getContext("2d");
@@ -412,13 +412,86 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
   armed=false;$("bDel").textContent="Xóa truyện đã chọn";
   await bulkApply(async s=>{await col.doc(s.id).delete();await dropCover(s.cover,s.id)})};
 render();
-(async()=>{assets=window.claude?await claude.use("assets"):null;if(!assets)$("coverBox").hidden=true})();
-(async()=>{
-  const none=()=>{loaded=true;render();$("msg").textContent="Không mở được kho lưu trữ. Hãy đăng nhập claude.ai rồi tải lại trang."};
-  const db=window.claude?await claude.use("db"):null;
-  if(!db)return none();
-  col=db.collection("stories");
-  col.onSnapshot(q=>{stories=q.docs.map(d=>({...d.data(),id:d.id}));loaded=true;render()},none);
+// Kho lưu trữ ảnh bìa cục bộ (chuyển sang DataURL sau khi nén)
+assets = {
+  upload: blob => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res({ id: r.result });
+    r.onerror = rej;
+    r.readAsDataURL(blob);
+  }),
+  delete: async () => {}
+};
+
+// Kho lưu trữ truyện bằng IndexedDB trên trình duyệt
+(function initLocalDB() {
+  const DB_NAME = "TuTruyenLocalDB", STORE = "stories";
+  let listeners = [];
+
+  function openDB() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: "id" });
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+
+  async function getAll() {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE, "readonly");
+      const req = tx.objectStore(STORE).getAll();
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => rej(req.error);
+    });
+  }
+
+  async function notify() {
+    const items = await getAll();
+    const snap = { docs: items.map(item => ({ id: item.id, data: () => ({ ...item }) })) };
+    listeners.forEach(fn => fn(snap));
+  }
+
+  async function writeOp(fn) {
+    const db = await openDB();
+    await new Promise((res, rej) => {
+      const tx = db.transaction(STORE, "readwrite");
+      fn(tx.objectStore(STORE));
+      tx.oncomplete = res;
+      tx.onerror = () => rej(tx.error);
+    });
+    await notify();
+  }
+
+  col = {
+    onSnapshot(cb, errCb) {
+      listeners.push(cb);
+      notify().catch(errCb || console.error);
+    },
+    async add(data) {
+      const id = "st_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      await writeOp(store => store.put({ ...data, id }));
+      return { id };
+    },
+    doc(id) {
+      return {
+        set: data => writeOp(store => store.put({ ...data, id })),
+        update: async partial => {
+          const all = await getAll();
+          const cur = all.find(x => x.id === id);
+          if (cur) await writeOp(store => store.put({ ...cur, ...partial, id }));
+        },
+        delete: () => writeOp(store => store.delete(id))
+      };
+    }
+  };
+
+  col.onSnapshot(q => {
+    stories = q.docs.map(d => ({ ...d.data(), id: d.id }));
+    loaded = true;
+    render();
+  });
 })();
 (async()=>{
   const sample=window.claude?await claude.use("sample"):null;if(!sample)return;
