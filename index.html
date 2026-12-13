@@ -412,102 +412,369 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
   armed=false;$("bDel").textContent="Xóa truyện đã chọn";
   await bulkApply(async s=>{await col.doc(s.id).delete();await dropCover(s.cover,s.id)})};
 render();
-// Kho lưu trữ ảnh bìa cục bộ (chuyển sang DataURL sau khi nén)
-assets = {
-  upload: blob => new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res({ id: r.result });
-    r.onerror = rej;
-    r.readAsDataURL(blob);
-  }),
-  delete: async () => {}
-};
+// ===== KHO LƯU TRỮ TRỰC TIẾP TRÊN GITHUB (TRUYỆN + ẢNH BÌA + LƯỢT TRUY CẬP) =====
+(function initGitHubStorage() {
+  const CFG_KEY = "TuTruyen_GH_Config";
+  const CACHE_KEY = "TuTruyen_Cache_Stories";
+  const VISIT_KEY = "TuTruyen_VisitLog";
+  const STATE_KEY = "TuTruyen_LastState";
 
-// Kho lưu trữ truyện bằng IndexedDB trên trình duyệt
-(function initLocalDB() {
-  const DB_NAME = "TuTruyenLocalDB", STORE = "stories";
   let listeners = [];
+  let cachedStories = [];
+  let latestSha = null;
+  let writeQueue = Promise.resolve();
 
-  function openDB() {
-    return new Promise((res, rej) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: "id" });
-      req.onsuccess = () => res(req.result);
-      req.onerror = () => rej(req.error);
-    });
+  // Tự nhận diện username và tên repo từ link GitHub Pages
+  function detectRepoFromUrl() {
+    const host = location.hostname || "";
+    const parts = location.pathname.split("/").filter(Boolean);
+    if (host.endsWith(".github.io")) {
+      const owner = host.replace(".github.io", "");
+      const repo = parts[0] || host;
+      return { owner, repo };
+    }
+    return { owner: "", repo: "" };
   }
 
-  async function getAll() {
-    const db = await openDB();
-    return new Promise((res, rej) => {
-      const tx = db.transaction(STORE, "readonly");
-      const req = tx.objectStore(STORE).getAll();
-      req.onsuccess = () => res(req.result || []);
-      req.onerror = () => rej(req.error);
-    });
+  function getConfig() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
+      const auto = detectRepoFromUrl();
+      return {
+        owner: saved.owner || auto.owner,
+        repo: saved.repo || auto.repo,
+        branch: saved.branch || "main",
+        token: saved.token || ""
+      };
+    } catch (e) {
+      return { owner: "", repo: "", branch: "main", token: "" };
+    }
   }
 
-  async function notify() {
-    const items = await getAll();
-    const snap = { docs: items.map(item => ({ id: item.id, data: () => ({ ...item }) })) };
+  function saveConfig(cfg) {
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  }
+
+  // Mã hóa / giải mã Base64 an toàn cho tiếng Việt và file ảnh lớn
+  function bufToBase64(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 8192) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    }
+    return btoa(bin);
+  }
+
+  function utf8ToBase64(str) {
+    return bufToBase64(new TextEncoder().encode(str));
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s+/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function notify() {
+    const snap = { docs: cachedStories.map(item => ({ id: item.id, data: () => ({ ...item }) })) };
     listeners.forEach(fn => fn(snap));
   }
 
-  async function writeOp(fn) {
-    const db = await openDB();
-    await new Promise((res, rej) => {
-      const tx = db.transaction(STORE, "readwrite");
-      fn(tx.objectStore(STORE));
-      tx.oncomplete = res;
-      tx.onerror = () => rej(tx.error);
+  // Gọi GitHub REST API
+  async function ghRequest(path, options = {}) {
+    const cfg = getConfig();
+    if (!cfg.owner || !cfg.repo || !cfg.token) throw new Error("NO_TOKEN");
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${cfg.token}`,
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      }
     });
-    await notify();
+    if (!res.ok) {
+      const err = new Error("GH_ERR_" + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    return res.status === 204 ? null : res.json();
   }
 
+  // Tải danh sách truyện (Ưu tiên API nếu có Token để cập nhật tức thì, hoặc đọc file công khai)
+  async function loadStoriesFromGitHub() {
+    const cfg = getConfig();
+    try {
+      if (cfg.owner && cfg.repo && cfg.token) {
+        const data = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`);
+        latestSha = data.sha;
+        const parsed = JSON.parse(base64ToUtf8(data.content));
+        cachedStories = Array.isArray(parsed) ? parsed : (parsed.stories || []);
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cachedStories));
+        notify();
+        return;
+      }
+    } catch (e) {
+      if (e.status === 404) {
+        latestSha = null;
+        cachedStories = [];
+        notify();
+        return;
+      }
+    }
+
+    // Chế độ người đọc công khai (không cần Token)
+    try {
+      const res = await fetch("./truyen.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const parsed = await res.json();
+        cachedStories = Array.isArray(parsed) ? parsed : (parsed.stories || []);
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cachedStories));
+        notify();
+        return;
+      }
+    } catch (e) {}
+
+    // Dự phòng bộ nhớ đệm trên máy
+    try {
+      cachedStories = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
+    } catch (e) {
+      cachedStories = [];
+    }
+    notify();
+  }
+
+  // Ghi danh sách truyện lên file truyen.json trên GitHub (xếp hàng tuần tự tránh xung đột SHA)
+  function saveStoriesToGitHub(nextList) {
+    writeQueue = writeQueue.then(async () => {
+      const cfg = getConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        openGitHubModal("Bạn cần nhập GitHub Token trước khi thêm hoặc sửa truyện.");
+        throw new Error("NO_TOKEN");
+      }
+
+      const payload = JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        totalStories: nextList.length,
+        stories: nextList
+      }, null, 2);
+
+      const putFile = async (sha) => {
+        const body = {
+          message: `Cập nhật tủ truyện (${nextList.length} bộ)`,
+          content: utf8ToBase64(payload),
+          branch: cfg.branch
+        };
+        if (sha) body.sha = sha;
+        return ghRequest("contents/truyen.json", { method: "PUT", body: JSON.stringify(body) });
+      };
+
+      try {
+        const res = await putFile(latestSha);
+        latestSha = res.content.sha;
+      } catch (e) {
+        if (e.status === 409 || e.status === 422) {
+          // Lấy lại SHA mới nhất nếu file vừa bị thay đổi ở tab khác
+          try {
+            const cur = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}`);
+            latestSha = cur.sha;
+          } catch (_) { latestSha = null; }
+          const res = await putFile(latestSha);
+          latestSha = res.content.sha;
+        } else {
+          throw e;
+        }
+      }
+
+      cachedStories = nextList;
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cachedStories));
+      notify();
+    });
+    return writeQueue;
+  }
+
+  // Lưu ảnh bìa trực tiếp vào thư mục covers/ trên GitHub
+  assets = {
+    async upload(blob) {
+      const cfg = getConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        throw new Error("Chưa kết nối GitHub Token");
+      }
+      const fileName = `cov_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}.jpg`;
+      const b64 = bufToBase64(await blob.arrayBuffer());
+      await ghRequest(`contents/covers/${fileName}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          message: `Thêm ảnh bìa ${fileName}`,
+          content: b64,
+          branch: cfg.branch
+        })
+      });
+      return { id: `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/covers/${fileName}` };
+    },
+    async delete(coverUrlStr) {
+      const cfg = getConfig();
+      const m = String(coverUrlStr || "").match(/\/covers\/([A-Za-z0-9_.-]+)$/);
+      if (!m || !cfg.token) return;
+      try {
+        const path = `contents/covers/${m[1]}`;
+        const info = await ghRequest(`${path}?ref=${encodeURIComponent(cfg.branch)}`);
+        await ghRequest(path, {
+          method: "DELETE",
+          body: JSON.stringify({ message: `Xóa ảnh bìa ${m[1]}`, sha: info.sha, branch: cfg.branch })
+        });
+      } catch (e) {}
+    }
+  };
+
+  // Giao diện collection tương thích hoàn toàn với code hiện tại
   col = {
-    onSnapshot(cb, errCb) {
+    onSnapshot(cb) {
       listeners.push(cb);
-      notify().catch(errCb || console.error);
+      loadStoriesFromGitHub();
     },
     async add(data) {
       const id = "st_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      await writeOp(store => store.put({ ...data, id }));
+      const next = [...cachedStories, { ...data, id }];
+      await saveStoriesToGitHub(next);
       return { id };
     },
     doc(id) {
       return {
-        set: data => writeOp(store => store.put({ ...data, id })),
-        update: async partial => {
-          const all = await getAll();
-          const cur = all.find(x => x.id === id);
-          if (cur) await writeOp(store => store.put({ ...cur, ...partial, id }));
-        },
-        delete: () => writeOp(store => store.delete(id))
+        set: data => saveStoriesToGitHub(cachedStories.map(x => x.id === id ? { ...data, id } : x)),
+        update: partial => saveStoriesToGitHub(cachedStories.map(x => x.id === id ? { ...x, ...partial, id } : x)),
+        delete: () => saveStoriesToGitHub(cachedStories.filter(x => x.id !== id))
       };
     }
   };
 
+  // Lưu thống kê truy cập & trạng thái bộ lọc của người dùng
+  function initVisitAndState() {
+    try {
+      const now = new Date();
+      const prev = JSON.parse(localStorage.getItem(VISIT_KEY) || '{"count":0,"last":""}');
+      const timeStr = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " " + now.toLocaleDateString("vi-VN");
+      const info = { count: (prev.count || 0) + 1, last: timeStr, prevLast: prev.last || timeStr };
+      localStorage.setItem(VISIT_KEY, JSON.stringify(info));
+
+      const bar = document.createElement("p");
+      bar.className = "meta";
+      bar.textContent = `Lượt truy cập của bạn: ${info.count} • Lần ghé gần nhất: ${info.prevLast}`;
+      $("count").insertAdjacentElement("afterend", bar);
+
+      const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+      if (saved) {
+        if (saved.q) $("q").value = saved.q;
+        if (saved.sort) $("sort").value = saved.sort;
+        if (saved.view) view = saved.view;
+        if (saved.ty) ty = saved.ty;
+        if (saved.st) st = saved.st;
+      }
+      const saveSt = () => localStorage.setItem(STATE_KEY, JSON.stringify({
+        q: $("q").value, sort: $("sort").value, view, ty, st
+      }));
+      ["q", "sort", "view", "reset", "type", "status"].forEach(id => {
+        if ($(id)) {
+          $(id).addEventListener("click", () => setTimeout(saveSt, 50));
+          $(id).addEventListener("input", () => setTimeout(saveSt, 50));
+        }
+      });
+    } catch (e) {}
+  }
+
+  // Hộp thoại cấu hình GitHub Token
+  let ghModal = null;
+  function openGitHubModal(alertText = "") {
+    if (!ghModal) {
+      ghModal = el("div", {
+        style: "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px"
+      });
+      ghModal.innerHTML = `
+        <div style="background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(440px,100%);display:grid;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="margin:0">Kết nối kho GitHub</h2>
+            <button type="button" id="ghClose" style="border:0;background:none;font-size:20px;padding:0 6px">&times;</button>
+          </div>
+          <p id="ghStatus" class="hint" style="color:var(--accent);font-weight:600"></p>
+          <div class="two">
+            <label>Tên tài khoản GitHub<input id="ghOwner" placeholder="vd: chuchuu"></label>
+            <label>Tên Repository<input id="ghRepo" placeholder="vd: tu-truyen"></label>
+          </div>
+          <label>GitHub Token (chỉ lưu trên trình duyệt này)<input id="ghToken" type="password" placeholder="ghp_..."></label>
+          <p class="hint">Người đọc chỉ xem truyện không cần nhập mục này. Chủ tủ nhập 1 lần để tự động lưu truyện và ảnh bìa lên GitHub.</p>
+          <div class="row" style="justify-content:flex-end">
+            <button type="button" id="ghClear">Ngắt kết nối</button>
+            <button type="button" id="ghSave" class="primary">Lưu & Kết nối</button>
+          </div>
+        </div>
+      `;
+      document.body.append(ghModal);
+      ghModal.querySelector("#ghClose").onclick = () => { ghModal.hidden = true; };
+      ghModal.onclick = e => { if (e.target === ghModal) ghModal.hidden = true; };
+      ghModal.querySelector("#ghClear").onclick = () => {
+        localStorage.removeItem(CFG_KEY);
+        updateGhBtn();
+        ghModal.hidden = true;
+        $("msg").textContent = "Đã ngắt kết nối quyền ghi GitHub trên thiết bị này.";
+      };
+      ghModal.querySelector("#ghSave").onclick = async () => {
+        const owner = ghModal.querySelector("#ghOwner").value.trim();
+        const repo = ghModal.querySelector("#ghRepo").value.trim();
+        const token = ghModal.querySelector("#ghToken").value.trim();
+        const stEl = ghModal.querySelector("#ghStatus");
+        if (!owner || !repo || !token) {
+          stEl.textContent = "Vui lòng điền đủ Tên tài khoản, Tên Repo và Token.";
+          return;
+        }
+        stEl.textContent = "Đang kiểm tra kết nối...";
+        try {
+          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+            headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}` }
+          });
+          if (!res.ok) throw new Error("Sai thông tin repo hoặc Token không hợp lệ.");
+          const info = await res.json();
+          if (info.permissions && info.permissions.push === false) {
+            throw new Error("Token này chỉ có quyền đọc, chưa có quyền ghi (repo).");
+          }
+          saveConfig({ owner, repo, branch: info.default_branch || "main", token });
+          updateGhBtn();
+          ghModal.hidden = true;
+          $("msg").textContent = `Đã kết nối thành công tới ${owner}/${repo}!`;
+          await loadStoriesFromGitHub();
+        } catch (err) {
+          stEl.textContent = err.message || "Kết nối thất bại.";
+        }
+      };
+    }
+    const cfg = getConfig();
+    ghModal.querySelector("#ghOwner").value = cfg.owner;
+    ghModal.querySelector("#ghRepo").value = cfg.repo;
+    ghModal.querySelector("#ghToken").value = cfg.token;
+    ghModal.querySelector("#ghStatus").textContent = alertText;
+    ghModal.hidden = false;
+  }
+
+  let ghBtn = null;
+  function updateGhBtn() {
+    const hasToken = !!getConfig().token;
+    if (!ghBtn) {
+      const btnRow = $("bulkBtn") && $("bulkBtn").parentElement;
+      if (!btnRow) return;
+      ghBtn = el("button", { type: "button", onclick: () => openGitHubModal() });
+      btnRow.append(ghBtn);
+    }
+    ghBtn.textContent = hasToken ? "⚙️ GitHub: Đã nối" : "⚙️ Kết nối GitHub";
+  }
+
+  initVisitAndState();
+  updateGhBtn();
   col.onSnapshot(q => {
     stories = q.docs.map(d => ({ ...d.data(), id: d.id }));
     loaded = true;
     render();
   });
-})();
-(async()=>{
-  const sample=window.claude?await claude.use("sample"):null;if(!sample)return;
-  sampler=sample;
-  $("aiBox").hidden=false;
-  $("ai").onclick=async()=>{const raw=$("raw").value.trim();if(!raw){$("aiMsg").textContent="Dán nội dung vào ô trên trước đã.";return}
-    $("ai").disabled=true;$("aiMsg").textContent="Đang đọc…";
-    try{const r=await askAI(raw);
-      if(r.title)$("fTitle").value=String(r.title);if(r.author)$("fAuthor").value=String(r.author);
-      if(Array.isArray(r.tags))$("fTags").value=r.tags.map(String).join(", ");
-      if(STATUS.includes(r.status))$("fStatus").value=r.status;
-      if(TYPES.includes(r.type))$("fType").value=r.type;
-      if(r.chapters)$("fCh").value=Number(r.chapters)||"";if(r.summary)$("fSum").value=String(r.summary);
-      $("aiMsg").textContent="Đã điền. Kiểm tra lại rồi bấm Lưu truyện."}
-    catch(e){$("aiMsg").textContent="Chưa đọc được. Bạn thử lại hoặc điền tay."}
-    $("ai").disabled=false};
 })();
 </script>
 
