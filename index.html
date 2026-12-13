@@ -804,9 +804,8 @@ render();
     // LỚP 1: Cổng mật khẩu & Xác nhận 18+ khi mới vào web
     enableSiteGate: true,          // Đổi thành false nếu muốn mở tự do không cần pass cổng
     requireAge18: true,            // Bắt buộc tích xác nhận đủ 18 tuổi
-    sitePassword: "vuonchu2026",   // Mật khẩu vào trang (không phân biệt hoa thường nếu bật ignoreCase)
+    sitePassword: "tutruyen",   // Mật khẩu vào trang (không phân biệt hoa thường nếu bật ignoreCase)
     ignoreCase: true,
-    passwordHint: "Gợi ý: Tên khu vườn viết liền không dấu + năm hiện tại (vd: vuonchu2026)",
     rememberHours: 12,             // Thời gian giữ trạng thái đã mở khóa (giờ), đặt 0 để đóng tab là khóa lại
 
     // LỚP 2: Khóa riêng các truyện gắn tag nhạy cảm / cảnh báo
@@ -875,7 +874,7 @@ render();
       const val = normPass(overlay.querySelector("#secGateInput").value);
       const target = normPass(SECURITY_CONFIG.sitePassword);
       if (val !== target) {
-        overlay.querySelector("#secGateErr").textContent = "Mật khẩu chưa đúng, vui lòng kiểm tra lại gợi ý.";
+        overlay.querySelector("#secGateErr").textContent = "Mật khẩu chưa đúng.";
         return;
       }
       setGateUnlocked();
