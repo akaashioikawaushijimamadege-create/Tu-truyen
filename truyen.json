@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:02:53.925Z",
+  "updatedAt": "2026-12-13T15:09:06.130Z",
   "totalStories": 9,
   "stories": [
     {
@@ -137,16 +137,6 @@
       "title": "Xuyên Thành Tiểu Sư Đệ Của Vài Chính Thụ Trong Tiểu Thuyết Đam Mỹ Tu Tiên - khanhhien1706 - Wattpad",
       "author": "khanhhien1706",
       "tags": [
-        "Quỷ",
-        "Hồ ly",
-        "Rồng",
-        "Linh hồn",
-        "Cố chấp",
-        "Thiên tài",
-        "Chiếm hữu",
-        "Đối thủ",
-        "Hiểu lầm",
-        "Bạch nguyệt quang",
         "Sư đồ",
         "Thầy trò",
         "Chữa lành",
@@ -155,23 +145,19 @@
         "Xuyên sách",
         "Hệ thống",
         "Tu chân",
-        "Hiện đại",
-        "Tương lai",
         "NP",
-        "Giáo sư",
-        "Ép buộc",
-        "Giam cầm",
-        "Tra tấn",
-        "Thô tục"
+        "Thô tục",
+        "trôn có lài",
+        "H văn"
       ],
-      "status": "Đang làm",
+      "status": "Đã làm xong",
       "type": "",
-      "chapters": 105,
-      "summary": "Chương 1\nNếu thức dậy trở thành nhân vật trong sách thì phải làm sao?\nNếu như còn có thể kết nối mạng lên diễn đàn, Diệp Kính Tửu thật sự rất muốn có người có thể giải đáp nghi hoặc này cho y.\nRõ ràng trước khi đi ngủ y còn là một sinh viên đại học bình thường, sau khi tỉnh lại liền xuyên vào trong quyển tu tiên NP Cẩu Huyết, Tu La Tràng bay đầy trời, \"Đại sư huynh cùng đám lão công của hắn\".\nMẹ k",
-      "link": "",
-      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlyv1aa_fn5t.jpg",
-      "added": 1797173773611,
       "sample": false,
+      "chapters": 105,
+      "link": "",
+      "summary": "Nếu thức dậy trở thành nhân vật trong sách thì phải làm sao?\nNếu như còn có thể kết nối mạng lên diễn đàn, Diệp Kính Tửu thật sự rất muốn có người có thể giải đáp nghi hoặc này cho y.\nRõ ràng trước khi đi ngủ y còn là một sinh viên đại học bình thường, sau khi tỉnh lại liền xuyên vào trong quyển tu tiên NP Cẩu Huyết, Tu La Tràng bay đầy trời, \"Đại sư huynh cùng đám lão công của hắn\".",
+      "added": 1797173773611,
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlyv1aa_fn5t.jpg",
       "id": "st_mxlyv2nfvvfw"
     },
     {
