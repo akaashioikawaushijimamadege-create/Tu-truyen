@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:15:45.213Z",
+  "updatedAt": "2026-12-13T15:31:27.819Z",
   "totalStories": 21,
   "stories": [
     {
@@ -366,7 +366,10 @@
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlzjhul_bs2y.jpg",
       "added": 1797174915381,
       "sample": false,
-      "id": "st_mxlzjjn9ab7p"
+      "id": "st_mxlzjjn9ab7p",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxm04bvz_qnyl.epub",
+      "epubName": "Tuần Hoàn Liếm Cẩu - Trương Đại Cát.epub",
+      "epubSize": 422478
     },
     {
       "title": "[Song tính] Vai ác trong truyện phải lòng người đẹp ngốc nghếch rồi! - meomeomeo - Wattpad",
