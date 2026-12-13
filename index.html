@@ -926,57 +926,7 @@ render();
   const listEl = $("list");
   if (listEl) {
     new MutationObserver(applySensitiveLocks).observe(listEl, { childList: true });
-  }
-
-  // --- LỚP 3: CHỐNG COPY, CHUỘT PHẢI & BOT CÀO TRUYỆN ---
-  if (SECURITY_CONFIG.blockCopyAndShortcut) {
-    document.body.classList.add("sec-no-select");
-    document.addEventListener("copy", e => {
-      if (!["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
-        e.preventDefault();
-      }
-    });
-    document.addEventListener("keydown", e => {
-      const k = e.key.toLowerCase();
-      const ctrl = e.ctrlKey || e.metaKey;
-      // Chặn F12, Ctrl+Shift+I/J/C, Ctrl+U (xem nguồn), Ctrl+S (lưu trang)
-      if (
-        e.key === "F12" ||
-        (ctrl && e.shiftKey && ["i", "j", "c"].includes(k)) ||
-        (ctrl && ["u", "s"].includes(k))
-      ) {
-        e.preventDefault();
-      }
-    });
-  }
-
-  if (SECURITY_CONFIG.blockRightClick) {
-    document.addEventListener("contextmenu", e => {
-      if (!["INPUT", "TEXTAREA"].includes(e.target?.tagName)) {
-        e.preventDefault();
-      }
-    });
-  }
-
-  if (SECURITY_CONFIG.detectDevToolsAndBot) {
-    // Chặn trình duyệt tự động (Puppeteer/Playwright/Scraper)
-    if (navigator.webdriver) {
-      document.body.innerHTML = "<p style='padding:40px;text-align:center'>Truy cập tự động bị từ chối.</p>";
-      return;
-    }
-    // Làm mờ trang khi phát hiện cửa sổ DevTools mở lớn bất thường
-    setInterval(() => {
-      const widthGap = window.outerWidth - window.innerWidth > 180;
-      const heightGap = window.outerHeight - window.innerHeight > 180;
-      const mainWrap = document.querySelector(".wrap");
-      if (mainWrap) {
-        mainWrap.style.filter = (widthGap || heightGap) ? "blur(10px)" : "";
-      }
-    }, 1000);
-  }
-
-  mountSiteGate();
-  applySensitiveLocks();
+ }
 })();
 </script>
 </body></html>
