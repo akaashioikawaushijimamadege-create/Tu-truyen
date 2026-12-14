@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:53:09.928Z",
+  "updatedAt": "2026-12-14T10:53:49.862Z",
   "totalStories": 48,
   "stories": [
     {
@@ -1244,36 +1244,24 @@
       "title": "Bướm xinh luôn ướt!!!",
       "author": "rauramm257",
       "tags": [
-        "Quỷ",
-        "Yêu quái",
-        "Thần tiên",
-        "Nam phụ",
-        "Pháo hôi",
-        "Hôn nhân",
         "Trung niên",
-        "Hiểu lầm",
-        "Nhẹ nhàng",
-        "Lãng mạn",
-        "Xuyên không",
-        "Hệ thống",
-        "Bác sĩ",
         "Ép buộc",
         "Thô tục",
-        "caoh",
-        "songtính",
-        "thôtục"
+        "H văn",
+        "trôn có lài",
+        "OE"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "status": "Đã làm xong",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 0,
-      "summary": "Tên cũ là \"Ông già & Bướm xinh\" do chủ nhà quên password của tài khoản nên tạo lại nhà mới và up lại truyện bên này nhé ^^",
       "link": "",
+      "summary": "Tên cũ là \"Ông già & Bướm xinh\" do chủ nhà quên password của tài khoản nên tạo lại nhà mới và up lại truyện bên này nhé ^^",
+      "added": 1797233379961,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxmyck6b_65t1.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmyclge_rbre.epub",
       "epubName": "buom-xinh-luon-uot_397423685.epub",
       "epubSize": 186770,
-      "added": 1797233379961,
-      "sample": false,
       "id": "st_mxmycn7dvvzm"
     },
     {
