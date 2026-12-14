@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T06:49:53.100Z",
-  "totalStories": 26,
+  "updatedAt": "2026-12-14T06:49:58.342Z",
+  "totalStories": 27,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -744,6 +744,34 @@
       "added": 1797230993100,
       "sample": false,
       "id": "st_mxmwxhho0fh8"
+    },
+    {
+      "title": "[Đam Mỹ] [H+] Nhà trẻ yêu thương",
+      "author": "ALDVHV2000",
+      "tags": [
+        "Quỷ",
+        "Nam phụ",
+        "Trung niên",
+        "Nhẹ nhàng",
+        "Bác sĩ",
+        "Tra tấn",
+        "biếnthái",
+        "dammy",
+        "hvan",
+        "thôtục"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 9,
+      "summary": "Những cái gì bạn không nghĩ ra thì tui nghĩ ra, nên đọc cẩn trọng 🙏🙏🙏",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxmwxihw_5a4u.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmwxjz0_ozdz.epub",
+      "epubName": "am-my-h-nha-tre-yeu-thuong_389390911.epub",
+      "epubSize": 97044,
+      "added": 1797230998342,
+      "sample": false,
+      "id": "st_mxmwxljanl8t"
     }
   ]
 }
