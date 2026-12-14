@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T10:56:31.934Z",
-  "totalStories": 51,
+  "updatedAt": "2026-12-14T10:56:37.924Z",
+  "totalStories": 52,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -1391,6 +1391,33 @@
       "added": 1797245791934,
       "sample": false,
       "id": "st_mxn5qocegzql"
+    },
+    {
+      "title": "Câu Chuyện Bò Sữa (Hoàn)",
+      "author": "<unknown>",
+      "tags": [
+        "Cố chấp",
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "Hiện đại",
+        "Tương lai",
+        "HE",
+        "Bác sĩ",
+        "Bạo lực",
+        "Tra tấn"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 13,
+      "summary": "Câu Chuyện Bò Sữa (Hoàn)\n\n\n\n\nTên Truyện: Câu Chuyện Bò Sữa\n\nHán việt: Mục tràng vật ngữ \n\nTác giả: Cynosure97\n\nEditor + Bìa: bevitlangthang\n\nSố chương: 13\n\nThể loại: Nguyên sang, Đam mỹ, Hiện đại , HE , Tình cảm , H văn , Sinh con , Song tính , Nhẹ nhàng , Sản nhũ , Chữa khỏi\n\nNhân vật chính: Eureka X An Cổ\n\nTiểu thiếu gia công X bò sữa da đen nuôi trong nhà thụ \n\n-21.11.2022-31.12.2022\n\n*Tác giả ",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxn5qpqy_uhr5.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxn5qrk5_of7k.epub",
+      "epubName": "Câu Chuyện Bò Sữa.epub",
+      "epubSize": 157800,
+      "added": 1797245797924,
+      "sample": false,
+      "id": "st_mxn5qsys5a2y"
     }
   ]
 }
