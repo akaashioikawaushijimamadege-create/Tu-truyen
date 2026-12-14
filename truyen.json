@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T06:58:00.379Z",
+  "updatedAt": "2026-12-14T06:58:40.209Z",
   "totalStories": 30,
   "stories": [
     {
@@ -714,28 +714,25 @@
       "title": "[Đam Mỹ] [H+] Nhà trẻ yêu thương",
       "author": "ALDVHV2000",
       "tags": [
-        "Quỷ",
-        "Nam phụ",
         "Trung niên",
-        "Nhẹ nhàng",
+        "Nặng",
         "Bác sĩ",
         "Tra tấn",
-        "biếnthái",
-        "dammy",
-        "hvan",
-        "thôtục"
+        "trôn có lài",
+        "Np",
+        "Thô tục"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 9,
-      "summary": "Những cái gì bạn không nghĩ ra thì tui nghĩ ra, nên đọc cẩn trọng 🙏🙏🙏",
       "link": "",
+      "summary": "Những cái gì bạn không nghĩ ra thì tui nghĩ ra, nên đọc cẩn trọng 🙏🙏🙏",
+      "added": 1797230998342,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxmwxihw_5a4u.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmwxjz0_ozdz.epub",
       "epubName": "am-my-h-nha-tre-yeu-thuong_389390911.epub",
       "epubSize": 97044,
-      "added": 1797230998342,
-      "sample": false,
       "id": "st_mxmwxljanl8t"
     },
     {
