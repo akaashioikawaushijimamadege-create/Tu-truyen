@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T06:56:44.088Z",
+  "updatedAt": "2026-12-14T06:58:00.379Z",
   "totalStories": 30,
   "stories": [
     {
@@ -687,28 +687,27 @@
       "title": "[Đam Mỹ] [H+] Cuộc thi đặc biệt",
       "author": "ALDVHV2000",
       "tags": [
-        "Xem mắt",
-        "Nhẹ nhàng",
-        "Xuyên không",
-        "Tương lai",
+        "Nặng",
+        "Côn trùng",
         "Bác sĩ",
         "Thô tục",
-        "biếnthái",
-        "dammy",
-        "hvan",
-        "thôtục"
+        "Trôn có lài",
+        "H văn",
+        "truyện sếch",
+        "OE",
+        "np"
       ],
-      "status": "Đang làm",
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 7,
-      "summary": "Những cái gì bạn không nghĩ ra thì tui nghĩ ra, nên đọc cẩn trọng 🙏🙏🙏",
       "link": "",
+      "summary": "Những cái gì bạn không nghĩ ra thì tui nghĩ ra, nên đọc cẩn trọng 🙏🙏🙏",
+      "added": 1797230993100,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxmwxesx_yqic.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmwxg5a_lz20.epub",
       "epubName": "am-my-h-cuoc-thi-ac-biet_389266730.epub",
       "epubSize": 81939,
-      "added": 1797230993100,
-      "sample": false,
       "id": "st_mxmwxhho0fh8"
     },
     {
