@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:31:56.356Z",
+  "updatedAt": "2026-12-14T06:14:37.553Z",
   "totalStories": 21,
   "stories": [
     {
@@ -145,7 +145,7 @@
     },
     {
       "title": "Xuyên Thành Vú Em (Hoàn)",
-      "author": "<unknown>",
+      "author": "Vô Quan Phong Nguyệt",
       "tags": [
         "Nhẹ nhàng",
         "Cổ đại",
@@ -153,14 +153,16 @@
         "Tiếp xúc thân mật",
         "1v1",
         "trôn có lài",
-        "có sữa"
+        "có sữa",
+        "Xuyên Việt",
+        "HE"
       ],
       "status": "Đã làm xong",
       "type": "Đam mỹ",
       "sample": false,
       "chapters": 25,
-      "link": "",
-      "summary": "https://bevitngudong.wordpress.com/wp-content/uploads/2023/04/khong_co_tieu_de9_20230311161734.png?w=680&h=680",
+      "link": "https://bevitngudong.wordpress.com/xuyen-thanh-vu-em-chua-hoan/",
+      "summary": "",
       "added": 1797173776877,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlyv3on_hpkd.jpg",
       "id": "st_mxlyv565hja0"
