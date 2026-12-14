@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T06:49:47.621Z",
-  "totalStories": 25,
+  "updatedAt": "2026-12-14T06:49:53.100Z",
+  "totalStories": 26,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -716,6 +716,34 @@
       "added": 1797230987621,
       "sample": false,
       "id": "st_mxmwxd9h0j0u"
+    },
+    {
+      "title": "[Đam Mỹ] [H+] Cuộc thi đặc biệt",
+      "author": "ALDVHV2000",
+      "tags": [
+        "Xem mắt",
+        "Nhẹ nhàng",
+        "Xuyên không",
+        "Tương lai",
+        "Bác sĩ",
+        "Thô tục",
+        "biếnthái",
+        "dammy",
+        "hvan",
+        "thôtục"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 7,
+      "summary": "Những cái gì bạn không nghĩ ra thì tui nghĩ ra, nên đọc cẩn trọng 🙏🙏🙏",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxmwxesx_yqic.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmwxg5a_lz20.epub",
+      "epubName": "am-my-h-cuoc-thi-ac-biet_389266730.epub",
+      "epubSize": 81939,
+      "added": 1797230993100,
+      "sample": false,
+      "id": "st_mxmwxhho0fh8"
     }
   ]
 }
