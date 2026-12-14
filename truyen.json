@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T06:50:11.601Z",
-  "totalStories": 29,
+  "updatedAt": "2026-12-14T06:50:15.264Z",
+  "totalStories": 30,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -841,6 +841,33 @@
       "added": 1797231011601,
       "sample": false,
       "id": "st_mxmwxvrlzyqu"
+    },
+    {
+      "title": "Anh Trai Dâm Ma Và Em Trai Dâm Đãng Anthology",
+      "author": "Quân Đại",
+      "tags": [
+        "Linh hồn",
+        "Hiểu lầm",
+        "Thanh mai trúc mã",
+        "Thầm mến",
+        "Anh em họ",
+        "Nhẹ nhàng",
+        "Lịch sử",
+        "Bác sĩ",
+        "Tra tấn"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 10,
+      "summary": "Anthology containing:\n\n         Anh Trai Dâm Ma Và Em Trai Dâm Đãng by Quân Đại\n\n         Anh Trai Dâm Ma Và Em Trai Dâm Đãng (Cont) by ",
+      "link": "",
+      "cover": "",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmwxx5u_1awk.epub",
+      "epubName": "Anh Trai Dâm Ma Và Em Trai Dâm Đãng - Quân Đại.epub",
+      "epubSize": 133425,
+      "added": 1797231015264,
+      "sample": false,
+      "id": "st_mxmwxylcxcdi"
     }
   ]
 }
