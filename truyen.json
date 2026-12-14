@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:57:46.358Z",
+  "updatedAt": "2026-12-14T10:58:09.055Z",
   "totalStories": 63,
   "stories": [
     {
@@ -1291,30 +1291,28 @@
       "title": "[NP/SONG TÍNH] CẶN BÃ PHONG KIẾN",
       "author": "<unknown>",
       "tags": [
-        "Quỷ",
-        "Yêu quái",
-        "Hồ ly",
         "Tội lỗi",
         "Trung niên",
         "Nhẹ nhàng",
-        "Ngụy trang",
-        "Hiện đại",
-        "Tương lai",
         "Giam cầm",
         "Tra tấn",
-        "Thô tục"
+        "Thô tục",
+        "trôn có lài",
+        "np",
+        "H văn",
+        "dân quốc"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
+      "sample": false,
       "chapters": 100,
-      "summary": "https://akaiyuki1403.wordpress.com/wp-content/uploads/2025/07/z6401631651161_2d8584a79bc8381e00baf44746aedf17-3.jpg?w=1024\nChương 1\nEdit: Akaiyuki\n\nLý lão gia ở thành Bắc Bình bỗng nhiên bị liệt.\n\nỞ cái tuổi này của lão thì liệt là chuyện thường, lạ ở chỗ năm ngoái ông còn nuôi một tiểu thiếp ở bên ngoài, kim ốc tàng kiều mà giấu đi. Sau đó thì bất cẩn té cầu thang đập đầu xuống dưới liệt nửa ngườ",
       "link": "",
+      "summary": "Lý lão gia ở thành Bắc Bình bỗng nhiên bị liệt.\n\nỞ cái tuổi này của lão thì liệt là chuyện thường, lạ ở chỗ năm ngoái ông còn nuôi một tiểu thiếp ở bên ngoài, kim ốc tàng kiều mà giấu đi. Sau đó thì bất cẩn té cầu thang đập đầu xuống dưới liệt nửa ngườ",
+      "added": 1797245779662,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxn5q929_9tpo.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxn5qahf_q29z.epub",
       "epubName": "CẶN BÃ PHONG KIẾN..epub",
       "epubSize": 13141965,
-      "added": 1797245779662,
-      "sample": false,
       "id": "st_mxn5qevis88n"
     },
     {
