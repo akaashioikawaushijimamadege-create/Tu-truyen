@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T07:02:18.952Z",
+  "updatedAt": "2026-12-14T07:04:53.702Z",
   "totalStories": 30,
   "stories": [
     {
@@ -785,30 +785,28 @@
       "id": "st_mxmwxvrlzyqu"
     },
     {
-      "title": "Anh Trai Dâm Ma Và Em Trai Dâm Đãng Anthology",
+      "title": "Anh Trai Dâm Ma Và Em Trai Dâm Đãng",
       "author": "Quân Đại",
       "tags": [
-        "Linh hồn",
-        "Hiểu lầm",
-        "Thanh mai trúc mã",
-        "Thầm mến",
-        "Anh em họ",
-        "Nhẹ nhàng",
-        "Lịch sử",
-        "Bác sĩ",
-        "Tra tấn"
+        "truyện sếch",
+        "he",
+        "trôn có lài",
+        "truyện ngọt",
+        "học đường",
+        "côn trùng anh em",
+        "1v1"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
+      "sample": false,
       "chapters": 10,
-      "summary": "Anthology containing:\n\n         Anh Trai Dâm Ma Và Em Trai Dâm Đãng by Quân Đại\n\n         Anh Trai Dâm Ma Và Em Trai Dâm Đãng (Cont) by ",
       "link": "",
-      "cover": "",
+      "summary": "Couple chính: Tiểu thụ là song tính, có ngực to nên ở trường học phải mặc đồ con gái, hơn nữa còn là hoa khôi giảng đường. Anh trai tiểu công là dâm ma, luôn luôn nửa đêm gian dâm em trai mình.\nVườn trường văn, ngọt ngọt ngọt, cưng chiều không giới hạn\nCouple phụ: Hắc đạo thái tử công x ngoài mặt thanh cao kì thực muộn tao tịch mịch lạnh lùng hội trưởng hội học sinh thụ.",
+      "added": 1797231015264,
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxmxgr32_xrjt.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmwxx5u_1awk.epub",
       "epubName": "Anh Trai Dâm Ma Và Em Trai Dâm Đãng - Quân Đại.epub",
       "epubSize": 133425,
-      "added": 1797231015264,
-      "sample": false,
       "id": "st_mxmwxylcxcdi"
     }
   ]
