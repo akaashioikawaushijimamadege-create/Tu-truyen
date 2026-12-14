@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T06:24:24.949Z",
+  "updatedAt": "2026-12-14T06:26:22.200Z",
   "totalStories": 21,
   "stories": [
     {
@@ -564,30 +564,27 @@
     },
     {
       "title": "[Đam Mỹ] Vương Tử Kỵ Sĩ",
-      "author": "YoJeongTan1",
+      "author": "Dục Hiểu",
       "tags": [
-        "Quỷ",
-        "Cố chấp",
-        "Chiếm hữu",
-        "Đối thủ",
-        "Nhẹ nhàng",
-        "Xuyên không",
-        "Ngụy trang",
-        "Tương lai",
-        "Bác sĩ",
-        "Ép buộc",
-        "Tra tấn",
-        "caoh",
-        "dammy"
+        "Hiện đại",
+        "cao H",
+        "vườn trường",
+        "sinh tử",
+        "trôn có lài",
+        "HE",
+        "1v1"
       ],
       "status": "Đang làm",
       "type": "",
-      "chapters": 105,
-      "summary": "Tác giả: Dục Hiểu\nNguồn: dongtichmich.wordpress.com\nThể loại: Hiện đại, cao H, vườn trường, sinh tử, thụ song tính.\nNhân vật chính: Ngô Thắng Vũ x Dương Uấn Chi\nSố chương: 94 chương + 12 phiên ngoại\nEdit: Tịch Mịch Team\nBeta: Đậu Đỏ\n\nMình lưu về để xem offline nếu Editor kêu gỡ mình sẽ gỡ.",
-      "link": "",
-      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlzk28x_uflu.jpg",
-      "added": 1797174941423,
       "sample": false,
+      "chapters": 105,
+      "link": "",
+      "summary": "Tác giả: Dục Hiểu\nNguồn: dongtichmich.wordpress.com\nThể loại: Hiện đại, cao H, vườn trường, sinh tử, thụ song tính.\nNhân vật chính: Ngô Thắng Vũ x Dương Uấn Chi\nSố chương: 94 chương + 12 phiên ngoại\nEdit: Tịch Mịch Team\nBeta: Đậu Đỏ\n\nMình lưu về để xem offline nếu Editor kêu gỡ mình sẽ gỡ.",
+      "added": 1797174941423,
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlzk28x_uflu.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmw36qq_10cx.epub",
+      "epubName": "Vương Tử Kỵ Sĩ.epub",
+      "epubSize": 476596,
       "id": "st_mxlzk3qn45rd"
     },
     {
