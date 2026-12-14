@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T07:26:49.664Z",
+  "updatedAt": "2026-12-14T07:27:35.642Z",
   "totalStories": 38,
   "stories": [
     {
@@ -1004,39 +1004,25 @@
       "author": "VanTinhCung",
       "tags": [
         "Người máy",
-        "Linh hồn",
-        "Cố chấp",
-        "Yandere",
-        "Tự ti",
-        "Chiếm hữu",
-        "Hôn nhân",
-        "Chữa lành",
         "Nhẹ nhàng",
-        "Hệ thống",
-        "Tương lai",
-        "Ép buộc",
-        "Ép yêu",
         "Sextoy",
         "1v1",
-        "boylove",
-        "caoh",
-        "danmei",
-        "mỹ",
-        "ngọt",
-        "áp",
-        "đam"
+        "truyện sếch",
+        "HE",
+        "truyện hài",
+        "H văn"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
+      "sample": false,
       "chapters": 10,
-      "summary": "Tên truyện: Bị anh chồng AI chơi tới không khép nổi hai chân.\n\nTác giả: Mễ Đường\n\nSố chương: 10 chương + 1 phiên ngoại.\n\nTag: Cao H, tương lai, truyện hài, ấm áp, HE.",
       "link": "",
+      "summary": "Tên truyện: Bị anh chồng AI chơi tới không khép nổi hai chân.\n\nTác giả: Mễ Đường\n\nSố chương: 10 chương + 1 phiên ngoại.\n\nTag: Cao H, tương lai, truyện hài, ấm áp, HE.",
+      "added": 1797232274304,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxmxouom_g205.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmxowez_aaw0.epub",
       "epubName": "Bị Anh Chồng AI Chịch Cho Không Khép Nỗi Hai Chân.epub",
       "epubSize": 140298,
-      "added": 1797232274304,
-      "sample": false,
       "id": "st_mxmxoy2od10q"
     }
   ]
