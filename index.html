@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:20px}
+.pager button{min-width:38px}
+.pager button[aria-current=page]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+</style></head><body>
 <title>Tủ truyện</title>
 <meta name="claude:search" content="Tủ truyện là trang lưu và lọc truyện chữ theo tag. Thêm truyện, chọn tag để giữ hoặc loại, lọc theo tình trạng, tìm theo tên hay tác giả, hoặc rút ngẫu nhiên một truyện.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -154,6 +157,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}label>*{font-weight:40
   <p id="found" class="found" role="status" aria-live="polite" hidden></p>
   <div class="row" style="justify-content:space-between"><div class="row" id="active" style="flex:1;min-width:0"></div><button id="view" class="link"></button></div>
   <div id="list"></div>
+  <nav id="pager" class="pager" aria-label="Chuyển trang"></nav>
 </section>
 </main>
 </div>
@@ -228,8 +232,33 @@ function renderActive(){
   $("active").replaceChildren(el("span",{className:"meta",textContent:list.length?"Bộ lọc:":"Bộ lọc: Chưa chọn bộ lọc nào"}),...list);
   $("openFilter").textContent="Bộ lọc"+(list.length?" ("+list.length+")":"");
 }
+/* ---- phân trang: mỗi trang tối đa PER_PAGE truyện ---- */
+const PER_PAGE=6;
+let page=1,pageKey="",pageIds=[];
+function renderPager(pages){
+  const nav=$("pager");nav.replaceChildren();
+  if(pages<2)return;
+  const go=n=>{page=n;render();$("q").scrollIntoView({block:"start"})};
+  const btn=(label,n,off)=>el("button",{type:"button",textContent:label,disabled:off,onclick:()=>go(n)});
+  nav.append(btn("‹ Trước",page-1,page===1));
+  let last=0;
+  for(let n=1;n<=pages;n++){
+    if(n!==1&&n!==pages&&Math.abs(n-page)>1)continue;
+    if(n-last>1)nav.append(el("span",{className:"meta",textContent:"…"}));
+    const b=btn(String(n),n,false);if(n===page)b.setAttribute("aria-current","page");
+    nav.append(b);last=n;
+  }
+  nav.append(btn("Sau ›",page+1,page===pages));
+}
 function render(){
   const res=filtered(),shown=pick?res.filter(s=>s.id===pick):res;
+  /* đổi bộ lọc, từ khóa hoặc cách sắp xếp thì quay về trang 1 */
+  const sig=JSON.stringify([$("q").value,$("sort").value,ty,st,[...inc],[...exc]]);
+  if(sig!==pageKey){pageKey=sig;page=1}
+  const pages=Math.max(1,Math.ceil(shown.length/PER_PAGE));
+  if(loaded&&page>pages)page=pages;
+  const onPage=shown.slice((page-1)*PER_PAGE,page*PER_PAGE);
+  pageIds=onPage.map(s=>s.id);
   renderTags();
   $("mInc").setAttribute("aria-pressed",String(mode==="in"));$("mExc").setAttribute("aria-pressed",String(mode==="out"));
   const opts=(id,values,cur,set)=>$(id).replaceChildren(...values.map(v=>{const b=el("button",{type:"button",className:"chip"+(cur===v?" in":""),textContent:v||"Tất cả",onclick:()=>{set(cur===v?"":v);pick=null;render()}});b.setAttribute("aria-pressed",String(cur===v));return b}));
@@ -243,7 +272,7 @@ function render(){
   const list=$("list");list.replaceChildren();
   if(pick)list.append(el("div",{},el("button",{className:"link",textContent:"Xem lại cả danh sách",onclick:()=>{pick=null;render()}})));
   if(loaded&&!shown.length)list.append(el("div",{className:"empty",textContent:stories.length?"Không có truyện nào khớp. Bỏ bớt tag hoặc xóa bộ lọc.":"Tủ đang trống. Bấm “Thêm truyện” để cất bộ đầu tiên."}));
-  shown.forEach(s=>{
+  onPage.forEach(s=>{
     const a=el("article",{},
       el("h2",{textContent:s.title||"(chưa có tên)",style:"cursor:pointer",title:"Bấm để xem chi tiết",onclick:()=>openStoryDetail(s)}),
       el("div",{className:"row meta"},el("span",{textContent:s.author||"Chưa rõ tác giả"}),...(s.type?[el("span",{className:"badge",textContent:s.type})]:[]),el("span",{className:"badge",textContent:s.status||"Chưa rõ"})));
@@ -262,6 +291,7 @@ function render(){
         if(confirmId!==s.id){confirmId=s.id;return render()}
         confirmId=null;try{await col.doc(s.id).delete();await dropCover(s.cover,s.id);await dropEpub(s.epub,s.id)}catch(e){fail()}}}));
     a.append(act);list.append(a)});
+  renderPager(pages);
 }
 const fail=()=>{$("msg").textContent="Chưa lưu được. Có thể bạn chỉ có quyền xem, hoặc mạng bị gián đoạn. Hãy thử lại."};
 function openForm(s){editing=s&&s.id||null;$("form").reset();$("noCoverBox").hidden=!(s&&s.cover);
@@ -453,7 +483,7 @@ $("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("over")};
 $("drop").ondragleave=()=>$("drop").classList.remove("over");
 $("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("over");importFiles([...e.dataTransfer.files])};
 $("selBtn").onclick=()=>{selecting=!selecting;$("sel").hidden=!selecting;picked.clear();$("selMsg").textContent="";render()};
-$("selAll").onclick=()=>{filtered().forEach(s=>picked.add(s.id));render()};
+$("selAll").onclick=()=>{pageIds.forEach(id=>picked.add(id));render()};
 $("selNone").onclick=()=>{picked.clear();render()};
 $("tagAdd").onclick=()=>bulkTags(true);$("tagDel").onclick=()=>bulkTags(false);
 for(const[id,label,opts,field]of[["bStatus","Đổi tình trạng…",STATUS,"status"],["bType","Đổi phân loại…",TYPES,"type"]]){
