@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:16:44.794Z",
+  "updatedAt": "2026-12-15T11:17:42.430Z",
   "totalStories": 96,
   "stories": [
     {
@@ -2406,35 +2406,40 @@
       "title": "[NP/Song] Streamer thân kiều thể nhuyễn - phổ đâyy - Wattpad",
       "author": "Mang Cẩu",
       "tags": [
-        "Thần tiên",
-        "Thiên tài",
-        "Tự ti",
-        "Đối thủ",
-        "Hiểu lầm",
-        "Truyện ngọt",
-        "Nhẹ nhàng",
-        "Ngược",
-        "Hài hước",
         "NP",
-        "Tổng giám đốc",
-        "Bác sĩ",
-        "Bắt cóc",
-        "Ép buộc",
-        "Giam cầm",
+        "Hiện đại",
+        "he",
+        "Đối thủ",
+        "streamer",
         "Sextoy",
-        "Thô tục"
+        "Thô tục",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "NP",
+        "Hiện đại",
+        "he"
+      ],
+      "tagsRel": [
+        "Đối thủ",
+        "streamer"
+      ],
+      "tagsWarn": [
+        "Sextoy",
+        "Thô tục",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 65,
-      "summary": "Giới thiệu\nLà một streamer game PUBG có hàng triệu người theo dõi dù không bao giờ lộ mặt, Nguyễn Vân mỏ hỗn có tiếng với chất giọng quê đặc sệt, mở mồm toàn từ cấm.\nKhác với nhiều streamer bình thường vẫn còn chút lý trí, Nguyễn Vân thì ngược lại, mỏ hỗn đến mức như chó điên lên cơn, mỗi ngày stream đều leo top trang chủ.\nCòn công khai đi chửi các top streamer khác, vậy nên danh tiếng thì có mà n",
       "link": "",
+      "summary": "Giới thiệu\nLà một streamer game PUBG có hàng triệu người theo dõi dù không bao giờ lộ mặt, Nguyễn Vân mỏ hỗn có tiếng với chất giọng quê đặc sệt, mở mồm toàn từ cấm.\nKhác với nhiều streamer bình thường vẫn còn chút lý trí, Nguyễn Vân thì ngược lại, mỏ hỗn đến mức như chó điên lên cơn, mỗi ngày stream đều leo top trang chủ.\nCòn công khai đi chửi các top streamer khác, vậy nên danh tiếng thì có mà n",
+      "added": 1797324987041,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxogw079_cetk.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogw1gv_eb95.epub",
       "epubName": "streamer.epub",
       "epubSize": 640744,
-      "added": 1797324987041,
-      "sample": false,
       "id": "st_mxogw3oh5ea1"
     },
     {
