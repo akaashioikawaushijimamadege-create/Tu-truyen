@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T07:35:16.268Z",
-  "totalStories": 66,
+  "updatedAt": "2026-12-15T07:35:22.491Z",
+  "totalStories": 67,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -1802,6 +1802,38 @@
       "added": 1797320116268,
       "sample": false,
       "id": "st_mxodzpd8e6xd"
+    },
+    {
+      "title": "Đào Mềm Ngâm Mật",
+      "author": "Mãn Tri Lương",
+      "tags": [
+        "Quỷ",
+        "Hồ ly",
+        "Cố chấp",
+        "Tội lỗi",
+        "Chiếm hữu",
+        "Trung niên",
+        "Đối thủ",
+        "Nhẹ nhàng",
+        "Hài hước",
+        "Đô thị",
+        "Diễn viên",
+        "Giam cầm",
+        "Tra tấn",
+        "Thô tục"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 1,
+      "summary": "https://omeoanman.wordpress.com/wp-content/uploads/2021/09/e3cc3275-77a8-47c5-9290-030a62fe2b42.png?w=768\nChương 1\nTrước giờ Lâm Lăng luôn luôn là học sinh ưu tú trong mắt của thầy cô giáo. Thành tích cậu cao lại hiểu chuyện, không quậy phá. Cậu là lớp trưởng được chủ nhiệm lớp vô cùng yêu thích; cậu lại là bé trai quá mức xinh đẹp, mấy bạn nam thích gọi cậu là ‘vợ nhỏ’, bạn học nữ thì lại không m",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxodzr1z_6rfu.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxodzscw_h6ze.epub",
+      "epubName": "Đào Mềm Ngâm Mật - Mãn Tri Lương.epub",
+      "epubSize": 265454,
+      "added": 1797320122491,
+      "sample": false,
+      "id": "st_mxodzu63dlzn"
     }
   ]
 }
