@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T07:38:50.128Z",
+  "updatedAt": "2026-12-15T07:41:30.966Z",
   "totalStories": 78,
   "stories": [
     {
@@ -1785,34 +1785,48 @@
       "title": "Dã Tính Săn Thú",
       "author": "BeliaFergis",
       "tags": [
-        "Quỷ",
-        "Rồng",
-        "Tự ti",
+        "1x1",
+        "he",
+        "H văn",
+        "Hiện đại",
+        "ABO",
+        "hắc bang",
+        "cường cường",
         "Chiếm hữu",
-        "Duyên trời tác hợp",
-        "Trung niên",
-        "Hiểu lầm",
-        "Nhẹ nhàng",
-        "Trọng sinh",
-        "Hệ thống",
-        "Bác sĩ",
         "Bạo lực",
         "Ép buộc",
-        "Giam cầm",
         "Máu me",
         "Tra tấn"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "1x1",
+        "he",
+        "H văn",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "ABO",
+        "hắc bang",
+        "cường cường"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Bạo lực",
+        "Ép buộc",
+        "Máu me",
+        "Tra tấn"
+      ],
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
+      "sample": false,
       "chapters": 37,
-      "summary": "Tác giả: dchgs2001\nThể loại: Đam mỹ, hiện đại, ABO, cao H, hắc bang, cường cường, 1v1, HE.\nTình trạng: bản convert đã hoàn, bản edit đã lết xong :>\nEdit + beta: Belia♡\n\nTóm tắt bởi editor: chuyện tình giữa một anh công vứt hết liêm sỉ để bế vợ về và một bé thụ cục súc :))\n\n*Warning: có tình tiết công r.a.p.e thụ, ai không thích vui lòng click back, xin đừng buông lời cay đắng :<\n\n- Chiếc bìa xinh xẻo được tặng bởi bạn @giuncon2 :>\n- Cảm ơn bạn DuFengYu đã cung cấp bản convert :3\n- Truyện mình tự edit từ bản convert + raw, không có sự đồng ý từ tác giả. Bị mấy web lậu reup thì mình không ý kiến vì mình cũng là làm lậu và bị reup là điều không thể tránh khỏi nhưng CẤM ai lấy bản edit của mình về chuyển ver hoặc đăng lên acc bản thân nói là tự edit 🙂\n- Nếu mọi người có ý kiến gì về câu văn+cách dùng từ của mình thì cứ thoải mái cmt, mình là người mới và đang tập tành edit sao cho mượt nên rất cần góp ý từ mọi người ạ.\n- Bản edit có lẽ chỉ giống 70% - 80% so với bản gốc, mong mọi người thông cảm vì mình không biết tiếng Trung và trình độ edit còn non, nhưng mình sẽ cố để bản edit mượt nhất ạ, mong được ủng hộ ♡",
       "link": "",
+      "summary": "Tác giả: dchgs2001\nThể loại: Đam mỹ, hiện đại, ABO, cao H, hắc bang, cường cường, 1v1, HE.\nTình trạng: bản convert đã hoàn, bản edit đã lết xong :>\nEdit + beta: Belia♡\n\nTóm tắt bởi editor: chuyện tình giữa một anh công vứt hết liêm sỉ để bế vợ về và một bé thụ cục súc :))\n\n*Warning: có tình tiết công r.a.p.e thụ, ai không thích vui lòng click back, xin đừng buông lời cay đắng :<\n\n- Chiếc bìa xinh xẻo được tặng bởi bạn @giuncon2 :>\n- Cảm ơn bạn DuFengYu đã cung cấp bản convert :3\n- Truyện mình tự edit từ bản convert + raw, không có sự đồng ý từ tác giả. Bị mấy web lậu reup thì mình không ý kiến vì mình cũng là làm lậu và bị reup là điều không thể tránh khỏi nhưng CẤM ai lấy bản edit của mình về chuyển ver hoặc đăng lên acc bản thân nói là tự edit 🙂\n- Nếu mọi người có ý kiến gì về câu văn+cách dùng từ của mình thì cứ thoải mái cmt, mình là người mới và đang tập tành edit sao cho mượt nên rất cần góp ý từ mọi người ạ.\n- Bản edit có lẽ chỉ giống 70% - 80% so với bản gốc, mong mọi người thông cảm vì mình không biết tiếng Trung và trình độ edit còn non, nhưng mình sẽ cố để bản edit mượt nhất ạ, mong được ủng hộ ♡",
+      "added": 1797320116268,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxodzmgv_nah0.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxodznl0_wpf5.epub",
       "epubName": "Dã Tính Săn Thú.epub",
       "epubSize": 219442,
-      "added": 1797320116268,
-      "sample": false,
       "id": "st_mxodzpd8e6xd"
     },
     {
