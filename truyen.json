@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:31:57.730Z",
+  "updatedAt": "2026-12-15T11:32:44.100Z",
   "totalStories": 96,
   "stories": [
     {
@@ -3054,33 +3054,41 @@
       "title": "[Hoàn][ĐM] Vợ mình mình nuôi - Đông Tà Tây Độc - Wattpad",
       "author": "betrayal1988",
       "tags": [
-        "Quỷ",
-        "Thần tiên",
-        "Cố chấp",
-        "Chiếm hữu",
-        "Hào môn thế gia",
-        "Trung niên",
-        "Đối thủ",
-        "Thanh mai trúc mã",
-        "Nhẹ nhàng",
-        "Hệ thống",
-        "Vườn trường",
         "1v1",
         "HE",
-        "Bác sĩ",
-        "Bỏ trốn"
+        "Hiện đại",
+        "Cố chấp",
+        "Hào môn thế gia",
+        "Thanh mai trúc mã",
+        "Nhẹ nhàng",
+        "Vườn trường",
+        "nuôi từ bé"
       ],
+      "tagsMain": [
+        "1v1",
+        "HE",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Cố chấp",
+        "Hào môn thế gia",
+        "Thanh mai trúc mã",
+        "Nhẹ nhàng",
+        "Vườn trường",
+        "nuôi từ bé"
+      ],
+      "tagsWarn": [],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 104,
-      "summary": "Tác giả: Quan Ni Ni  \nNhân vật chính: Khương Nghi X Lục Lê (Búp bê x Chó điên có tính chiếm hữu cực cao)\nTag: Hào môn thế gia, trúc mã trúc mã, điềm văn, vườn trường, 1v1, HEAll Rights ReservedRead more",
       "link": "",
+      "summary": "Tác giả: Quan Ni Ni  \nNhân vật chính: Khương Nghi X Lục Lê (Búp bê x Chó điên có tính chiếm hữu cực cao)\nTag: Hào môn thế gia, trúc mã trúc mã, điềm văn, vườn trường, 1v1, HEAll Rights ReservedRead more",
+      "added": 1797325113560,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxogypti_x88a.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogyr35_xyer.epub",
       "epubName": "vominh.epub",
       "epubSize": 1063457,
-      "added": 1797325113560,
-      "sample": false,
       "id": "st_mxogytawpeir"
     },
     {
