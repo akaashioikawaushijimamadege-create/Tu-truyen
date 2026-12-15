@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:18:55.422Z",
+  "updatedAt": "2026-12-15T11:20:01.289Z",
   "totalStories": 96,
   "stories": [
     {
@@ -2502,38 +2502,47 @@
       "title": "Thiên Quan Tứ Phúc",
       "author": "Mặc Hương Đồng Khứu/Xú (墨香铜臭)",
       "tags": [
-        "Tàn tật",
+        "Kinh dị",
+        "niên hạ",
+        "he",
         "Quỷ",
         "Thần tiên",
-        "Rồng",
-        "Lập dị",
-        "Đối thủ",
-        "Hiểu lầm",
         "Nhẹ nhàng",
-        "Ngụy trang",
         "Cổ đại",
-        "Tương lai",
-        "Kinh dị",
-        "Lịch sử",
-        "Máu me",
         "Linh dị thần quái",
         "có yếu tố tiên hiệp tu chân",
         "C thiên R địa Quỷ vương công × Tiên phong đạo cốt lượm đồng nát thụ; 1V1",
         "chậm nhiệt",
-        "chủ thụ",
-        "HE."
+        "chủ thụ"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "Kinh dị",
+        "niên hạ",
+        "he"
+      ],
+      "tagsRel": [
+        "Quỷ",
+        "Thần tiên",
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "Linh dị thần quái",
+        "có yếu tố tiên hiệp tu chân",
+        "C thiên R địa Quỷ vương công × Tiên phong đạo cốt lượm đồng nát thụ; 1V1",
+        "chậm nhiệt",
+        "chủ thụ"
+      ],
+      "tagsWarn": [],
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
+      "sample": false,
       "chapters": 189,
-      "summary": "Tác giả: Mặc Hương Đồng Khứu/Xú (墨香铜臭)\nThể loại: Linh dị thần quái, có yếu tố tiên hiệp tu chân, C thiên R địa Quỷ vương công × Tiên phong đạo cốt lượm đồng nát thụ; 1V1, chậm nhiệt, chủ thụ, HE.\nTình trạng: Toàn văn hoàn: 252 chương gồm 244 chương chính văn và 5 ngoại truyện.\nVăn án (cũ): Giữa thần phật khắp đất trời này, có một trò cười nổi tiếng khắp ba giới.\nVăn án (mới): Ái chà, nhân viên công vụ lượm đồng nát trên thiên giới có gian tình với đại quý nhân của quỷ giới kìa!All Rights ReservedRead more",
       "link": "",
+      "summary": "Tác giả: Mặc Hương Đồng Khứu/Xú (墨香铜臭)\nThể loại: Linh dị thần quái, có yếu tố tiên hiệp tu chân, C thiên R địa Quỷ vương công × Tiên phong đạo cốt lượm đồng nát thụ; 1V1, chậm nhiệt, chủ thụ, HE.\nTình trạng: Toàn văn hoàn: 252 chương gồm 244 chương chính văn và 5 ngoại truyện.\nVăn án (cũ): Giữa thần phật khắp đất trời này, có một trò cười nổi tiếng khắp ba giới.\nVăn án (mới): Ái chà, nhân viên công vụ lượm đồng nát trên thiên giới có gian tình với đại quý nhân của quỷ giới kìa!All Rights ReservedRead more",
+      "added": 1797325003319,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxogwa3t_dd35.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogwbbv_2xbx.epub",
       "epubName": "thienquantuphuc.epub",
       "epubSize": 16502407,
-      "added": 1797325003319,
-      "sample": false,
       "id": "st_mxogwg8n49ll"
     },
     {
