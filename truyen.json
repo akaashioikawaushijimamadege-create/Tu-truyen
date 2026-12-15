@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:25:27.224Z",
+  "updatedAt": "2026-12-15T08:30:44.350Z",
   "totalStories": 78,
   "stories": [
     {
@@ -2060,41 +2060,48 @@
       "title": "[ Song Tính] Đừng Tùy Tiện Vứt Bỏ Chó Liếm Điên Phê - Thư Nguyễn - Wattpad",
       "author": "ThNguyn925458",
       "tags": [
-        "Tàn tật",
-        "Quỷ",
-        "Người máy",
-        "Hồ ly",
+        "1v1",
+        "he",
+        "Hiện đại",
         "Cố chấp",
         "Tội lỗi",
-        "Đa nhân cách",
-        "Chiếm hữu",
-        "Oan gia ngõ hẹp",
         "Anh em họ",
         "Côn trùng",
         "Nước ấm nấu ếch",
         "Nhẹ nhàng",
-        "Ngụy trang",
-        "Ngược",
-        "Lịch sử",
-        "1v1",
-        "Bác sĩ",
-        "Bạo lực",
-        "Bỏ trốn",
+        "Chiếm hữu",
         "Ép buộc",
-        "Giam cầm",
-        "Tra tấn"
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "1v1",
+        "he",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Cố chấp",
+        "Tội lỗi",
+        "Anh em họ",
+        "Côn trùng",
+        "Nước ấm nấu ếch",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Ép buộc",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 24,
-      "summary": "Chương 1 : Mỗi đêm đều bị em trai điên phê bò lên giường, bẻ chân bú lồn\nChương 1 : Mỗi đêm đều bị em trai điên phê bò lên giường, bẻ chân bú lồn như núm vú giả\nNửa đêm bị đánh thức, tâm trạng của cậu Thẩm Vụ đương nhiên không thể tốt được.\nHuống hồ, cậu bị đánh thức bởi một thứ... đang liếm láp.\nCơn ngứa ngáy không thể lờ đi ở hạ thân khiến cậu khó nhịn mà khẽ rên rỉ. Vừa mở mắt, cậu bàng hoàng t",
       "link": "",
+      "summary": "",
+      "added": 1797320153879,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxoe0fo3_xfhj.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxoe0guz_a9pm.epub",
       "epubName": "Đừng Tùy Tiện Vứt Bỏ Chó Liếm Điên Phê.epub",
       "epubSize": 220455,
-      "added": 1797320153879,
-      "sample": false,
       "id": "st_mxoe0idz083q"
     },
     {
