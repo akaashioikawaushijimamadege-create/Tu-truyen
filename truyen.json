@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T08:58:40.807Z",
-  "totalStories": 95,
+  "updatedAt": "2026-12-15T08:58:45.879Z",
+  "totalStories": 96,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -3000,6 +3000,45 @@
       "added": 1797325120806,
       "sample": false,
       "id": "st_mxogyyw6albi"
+    },
+    {
+      "title": "XUYÊN SÁCH: CHIM SẺ NHÀ NHỊ GIA THÀNH TINH RỒI_1_87",
+      "author": "Thính Nguyên",
+      "tags": [
+        "Quỷ",
+        "Thần tiên",
+        "Hồ ly",
+        "Linh hồn",
+        "Nam phụ",
+        "Pháo hôi",
+        "Trầm cảm",
+        "Tự ti",
+        "Trung niên",
+        "Đối thủ",
+        "Hiểu lầm",
+        "Oan gia ngõ hẹp",
+        "Thanh mai trúc mã",
+        "Chữa lành",
+        "Nhẹ nhàng",
+        "Xuyên sách",
+        "Hiện đại",
+        "Tương lai",
+        "Lịch sử",
+        "Bác sĩ",
+        "Bắt cóc"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 87,
+      "summary": "Table Of Contents\n\n\n    \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n ",
+      "link": "",
+      "cover": "",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogz0vv_u0rr.epub",
+      "epubName": "XUYÊN SÁCH_ CHIM SẺ NHÀ NHỊ GIA THÀNH TINH RỒI_1_87.epub",
+      "epubSize": 722421,
+      "added": 1797325125878,
+      "sample": false,
+      "id": "st_mxogz2t2zlwu"
     }
   ]
 }
