@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:24:18.514Z",
+  "updatedAt": "2026-12-15T08:25:27.224Z",
   "totalStories": 78,
   "stories": [
     {
@@ -2022,22 +2022,38 @@
       "title": "[Song Tính] DỤ DỖ BẠN CỦA ANH TRAI",
       "author": "wyphw0",
       "tags": [
-        "Quỷ",
-        "Chiếm hữu",
+        "Nguyên sang",
+        "he",
+        "1x1",
+        "Hiện đại",
         "Nhẹ nhàng",
-        "Giam cầm"
+        "Tình cảm",
+        "trôn có lài"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Nguyên sang",
+        "he",
+        "1x1",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "Tình cảm"
+      ],
+      "tagsWarn": [
+        "trôn có lài"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 17,
-      "summary": "Hán Việt: Câu dẫn ca ca đích bằng hữu\n\nTác giả: Bạch Khai Thủy Thủy Thủy Thủy\n\nEdit:wyphw0 \n\nThể loại: Nguyên sang, Đam mỹ, Hiện đại , HE, Tình cảm, Song tính.\n\nSơ lược: Đan Lương là một người song tính, từ nhỏ có tính hướng tình dục vô cùng mạnh mẽ, cậu thường quay chụp lại hình gợi cảm dâm đãng của mình đăng lên mạng.\n\nMột hôm nọ, cậu đang quy chụp lại hình ảnh khiêu dâm của mình, thì bên ngoài có tiếng rõ cửa, là anh cậu dẫn bạn học về nhà.\n\nCậu lặp tức mặc quần áo vào, vì quá gấp rút nên hoa huyệt vẫn kẹp dương vật giả mà đi xuống phòng khách tiếp khách quý, nhưng hoa huyệt thật sự là không chịu nổi, cậu không nhịn nổi mà rên rỉ lên thành tiếng, nhưng kịp thời che miệng lại kịp, thiếu chút nữa là bị phát hiện, vội vàng chạy về phòng mới không bị phát hiện.\n\nBản edit chỉ đảm bảo đúng khoảng 60-70%,còn nhiều sai sót mong mọi người thông cảm và góp ý kiến.Xin cảm ơn!!!!!.\n\nBản edit của mình đăng nhằm mục đích phi lợi nhuận,nhằm lưu trữ lại những bộ truyện do chính mình edit .",
       "link": "",
+      "summary": "Hán Việt: Câu dẫn ca ca đích bằng hữu\n\nTác giả: Bạch Khai Thủy Thủy Thủy Thủy\n\nEdit:wyphw0 \n\nThể loại: Nguyên sang, Đam mỹ, Hiện đại , HE, Tình cảm, Song tính.\n\nSơ lược: Đan Lương là một người song tính, từ nhỏ có tính hướng tình dục vô cùng mạnh mẽ, cậu thường quay chụp lại hình gợi cảm dâm đãng của mình đăng lên mạng.\n\nMột hôm nọ, cậu đang quy chụp lại hình ảnh khiêu dâm của mình, thì bên ngoài có tiếng rõ cửa, là anh cậu dẫn bạn học về nhà.\n\nCậu lặp tức mặc quần áo vào, vì quá gấp rút nên hoa huyệt vẫn kẹp dương vật giả mà đi xuống phòng khách tiếp khách quý, nhưng hoa huyệt thật sự là không chịu nổi, cậu không nhịn nổi mà rên rỉ lên thành tiếng, nhưng kịp thời che miệng lại kịp, thiếu chút nữa là bị phát hiện, vội vàng chạy về phòng mới không bị phát hiện.\n\nBản edit chỉ đảm bảo đúng khoảng 60-70%,còn nhiều sai sót mong mọi người thông cảm và góp ý kiến.Xin cảm ơn!!!!!.\n\nBản edit của mình đăng nhằm mục đích phi lợi nhuận,nhằm lưu trữ lại những bộ truyện do chính mình edit .",
+      "added": 1797320147918,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxoe0a5j_9xbp.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxoe0c3a_5ddm.epub",
       "epubName": "Dụ Dỗ Bạn Của Anh Trai.epub",
       "epubSize": 93896,
-      "added": 1797320147918,
-      "sample": false,
       "id": "st_mxoe0dsefx19"
     },
     {
