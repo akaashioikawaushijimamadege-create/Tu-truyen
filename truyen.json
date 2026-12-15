@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T07:41:30.966Z",
+  "updatedAt": "2026-12-15T08:17:31.998Z",
   "totalStories": 78,
   "stories": [
     {
@@ -1833,32 +1833,40 @@
       "title": "Đào Mềm Ngâm Mật",
       "author": "Mãn Tri Lương",
       "tags": [
-        "Quỷ",
-        "Hồ ly",
-        "Cố chấp",
-        "Tội lỗi",
-        "Chiếm hữu",
-        "Trung niên",
-        "Đối thủ",
-        "Nhẹ nhàng",
         "Hài hước",
-        "Đô thị",
-        "Diễn viên",
-        "Giam cầm",
-        "Tra tấn",
-        "Thô tục"
+        "1x1",
+        "he",
+        "ngọt sủng",
+        "nhẹ nhàng",
+        "Thô tục",
+        "H văn",
+        "truyện có sếch"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "Hài hước",
+        "1x1",
+        "he"
+      ],
+      "tagsRel": [
+        "ngọt sủng",
+        "nhẹ nhàng"
+      ],
+      "tagsWarn": [
+        "Thô tục",
+        "H văn",
+        "truyện có sếch"
+      ],
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
+      "sample": false,
       "chapters": 1,
-      "summary": "https://omeoanman.wordpress.com/wp-content/uploads/2021/09/e3cc3275-77a8-47c5-9290-030a62fe2b42.png?w=768\nChương 1\nTrước giờ Lâm Lăng luôn luôn là học sinh ưu tú trong mắt của thầy cô giáo. Thành tích cậu cao lại hiểu chuyện, không quậy phá. Cậu là lớp trưởng được chủ nhiệm lớp vô cùng yêu thích; cậu lại là bé trai quá mức xinh đẹp, mấy bạn nam thích gọi cậu là ‘vợ nhỏ’, bạn học nữ thì lại không m",
       "link": "",
+      "summary": "",
+      "added": 1797320122491,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxodzr1z_6rfu.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxodzscw_h6ze.epub",
       "epubName": "Đào Mềm Ngâm Mật - Mãn Tri Lương.epub",
       "epubSize": 265454,
-      "added": 1797320122491,
-      "sample": false,
       "id": "st_mxodzu63dlzn"
     },
     {
