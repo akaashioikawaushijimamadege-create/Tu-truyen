@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:59:01.104Z",
+  "updatedAt": "2026-12-15T11:16:44.794Z",
   "totalStories": 96,
   "stories": [
     {
@@ -2369,45 +2369,37 @@
       "title": "Trợ lý Lâm có lời muốn nói",
       "author": "<unknown>",
       "tags": [
-        "Người máy",
-        "Rồng",
-        "Linh hồn",
-        "Cố chấp",
-        "Tự ti",
-        "Mất trí nhớ",
-        "Hôn nhân",
-        "Xem mắt",
-        "Trung niên",
-        "Đối thủ",
-        "Hiểu lầm",
-        "Thầm mến",
-        "Côn trùng",
-        "Nhẹ nhàng",
-        "Xuyên không",
-        "Ngụy trang",
-        "Làm ruộng",
-        "Hiện đại",
-        "Tương lai",
-        "Lịch sử",
         "HE",
+        "Hiện đại",
+        "1v1",
+        "Thầm mến",
+        "Nhẹ nhàng",
         "Tổng giám đốc",
-        "Giáo sư",
-        "Diễn viên",
-        "Bác sĩ",
-        "Bắt cóc",
-        "Tra tấn"
+        "ngọt sủng"
       ],
+      "tagsMain": [
+        "HE",
+        "Hiện đại",
+        "1v1"
+      ],
+      "tagsRel": [
+        "Thầm mến",
+        "Nhẹ nhàng",
+        "Tổng giám đốc",
+        "ngọt sủng"
+      ],
+      "tagsWarn": [],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 51,
-      "summary": "https://keodeoviquytblog.wordpress.com/wp-content/uploads/2021/12/khong-co-tieu-de524_20240521002426.png\nTrợ lý Lâm có lời muốn nói\nhttps://keodeoviquytblog.wordpress.com/wp-content/uploads/2021/12/khong-co-tieu-de524_20240521002426.png\n\n\n\n\n\n\n\n\n\nTên truyện: Trợ lý Lâm có lời muốn nói\n\n\n\n\nTác giả: Bình Quả Thụ Thụ Thụ\n\n\n\n\nEditor: Quýt\n\n\n\n\nThể loại: Đam mỹ, hiện đại, thầm mến, niên thượng, chức nghi",
       "link": "",
+      "summary": "",
+      "added": 1797324916760,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxoguhrv_rn8y.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogujev_2810.epub",
       "epubName": "tro ly lam co dieu muon noi.epub",
       "epubSize": 592467,
-      "added": 1797324916760,
-      "sample": false,
       "id": "st_mxogulg8gh6m"
     },
     {
