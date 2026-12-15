@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:20:01.289Z",
+  "updatedAt": "2026-12-15T11:21:21.207Z",
   "totalStories": 96,
   "stories": [
     {
@@ -2549,37 +2549,49 @@
       "title": "(END) Sau Khi Trùng Sinh, Cậu Chủ Thật Bắt Đầu Dưỡng Sinh - Thính Nguyên - Cát Kỳ || 吉琪 - Wattpad",
       "author": "Catky0308",
       "tags": [
-        "Quỷ",
+        "Hiện đại",
+        "1v1",
+        "he",
+        "học đường",
         "Học bá",
         "Thiên tài",
         "Hôn nhân",
-        "Trung niên",
         "Đối thủ",
         "Hiểu lầm",
         "Thanh mai trúc mã",
         "Thầm mến",
         "Nhẹ nhàng",
-        "Hài hước",
-        "Hiện đại",
-        "Tương lai",
-        "Lịch sử",
-        "Bác sĩ",
-        "Bạo lực",
-        "Ép buộc",
-        "Máu me",
-        "Thô tục"
+        "thật giả thiếu giả"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Hiện đại",
+        "1v1",
+        "he",
+        "học đường"
+      ],
+      "tagsRel": [
+        "Học bá",
+        "Thiên tài",
+        "Hôn nhân",
+        "Đối thủ",
+        "Hiểu lầm",
+        "Thanh mai trúc mã",
+        "Thầm mến",
+        "Nhẹ nhàng",
+        "thật giả thiếu giả"
+      ],
+      "tagsWarn": [],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 97,
-      "summary": "Tên gốc: Trọng sinh chân thiếu gia khai thủy dưỡng sinh dĩ hậu\n\nTác giả: Thính Nguyên\n\nThể loại: Hiện đại, đam mỹ, nhẹ nhàng, học đường, yêu sâu sắc\n\nTruyện được đăng duy nhất tại @catky0308\n\nTruyện hoàn: 03.08.2024 - 31.10.2024All Rights ReservedRead more",
       "link": "",
+      "summary": "Tên gốc: Trọng sinh chân thiếu gia khai thủy dưỡng sinh dĩ hậu\n\nTác giả: Thính Nguyên\n\nThể loại: Hiện đại, đam mỹ, nhẹ nhàng, học đường, yêu sâu sắc\n\nTruyện được đăng duy nhất tại @catky0308\n\nTruyện hoàn: 03.08.2024 - 31.10.2024All Rights ReservedRead more",
+      "added": 1797325035483,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxogx15n_blct.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogx2d0_5ywi.epub",
       "epubName": "thieugia.epub",
       "epubSize": 3227477,
-      "added": 1797325035483,
-      "sample": false,
       "id": "st_mxogx523y1ph"
     },
     {
