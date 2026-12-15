@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:40:25.265Z",
+  "updatedAt": "2026-12-15T08:41:26.912Z",
   "totalStories": 78,
   "stories": [
     {
@@ -2342,28 +2342,44 @@
       "title": "Gã Nông Dân Và Vợ Nhỏ",
       "author": "FeliMeomeo",
       "tags": [
-        "Quỷ",
-        "Tự ti",
-        "Hiểu lầm",
-        "Anh em họ",
-        "Nhẹ nhàng",
-        "Bao nuôi",
         "Hiện đại",
-        "Bỏ trốn",
+        "làm ruộng",
+        "he",
+        "1x1",
+        "Nhẹ nhàng",
+        "Tình cảm",
         "Ép buộc",
-        "Thô tục"
+        "Thô tục",
+        "trôn có lài",
+        "H văn"
+      ],
+      "tagsMain": [
+        "Hiện đại",
+        "làm ruộng",
+        "he",
+        "1x1"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "Tình cảm"
+      ],
+      "tagsWarn": [
+        "Ép buộc",
+        "Thô tục",
+        "trôn có lài",
+        "H văn"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 21,
-      "summary": "[ GÃ NÔNG DÂN VÀ VỢ NHỎ ]\nTên gốc: 村汉的媳妇 - Thôn hán tức phụ\nTác giả: Tam Hành\nThể loại: Đam mỹ, hiện đại, làm ruộng, song tính, H văn, ngọt, có rape chương 1, 1x1, HE.\nSố chương: 22\nEdit: ZhouLy\n-.-.-.-.-. (=①ω①=) -.-.-.-.-.\nGiới thiệu:\nÔ Mân Bạch nghe theo lời của bạn mình đi đến một thôn làng xa xôi hẻo lánh để giải sầu, không ngờ lại gặp một người đàn ông trong đêm mưa, từ ấy không trở về được nữa...\nCP chính: Phó Tam Dã X Ô Mân Bạch\nCP phụ: Phó Phong X Miêu Trà\n\n____(=①ω①=) Dải phân cách note (=①ω①=)____\n1. Tên truyện là do người edit đặt, không phải tên gốc.\n2. Đoạn đầu công rape thụ, còn lại không có lôi gì lớn.\n3. Từ ngữ tục tĩu, bạn đọc cân nhắc nha.\n4. Công là Phó Tam Dã, ban đầu chưa phát hiện thân phận gọi là Phó Tam, sau khi phát hiện thân phận là Phó Dã.",
       "link": "",
+      "summary": "[ GÃ NÔNG DÂN VÀ VỢ NHỎ ]\nTên gốc: 村汉的媳妇 - Thôn hán tức phụ\nTác giả: Tam Hành\nThể loại: Đam mỹ, hiện đại, làm ruộng, song tính, H văn, ngọt, có rape chương 1, 1x1, HE.\nSố chương: 22\nEdit: ZhouLy\n-.-.-.-.-. (=①ω①=) -.-.-.-.-.\nGiới thiệu:\nÔ Mân Bạch nghe theo lời của bạn mình đi đến một thôn làng xa xôi hẻo lánh để giải sầu, không ngờ lại gặp một người đàn ông trong đêm mưa, từ ấy không trở về được nữa...\nCP chính: Phó Tam Dã X Ô Mân Bạch\nCP phụ: Phó Phong X Miêu Trà\n\n____(=①ω①=) Dải phân cách note (=①ω①=)____\n1. Tên truyện là do người edit đặt, không phải tên gốc.\n2. Đoạn đầu công rape thụ, còn lại không có lôi gì lớn.\n3. Từ ngữ tục tĩu, bạn đọc cân nhắc nha.\n4. Công là Phó Tam Dã, ban đầu chưa phát hiện thân phận gọi là Phó Tam, sau khi phát hiện thân phận là Phó Dã.",
+      "added": 1797320192762,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxoe17v2_ygdx.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxoe19ok_2pt7.epub",
       "epubName": "Gã Nông Dân Và Vợ Nhỏ.epub",
       "epubSize": 107281,
-      "added": 1797320192762,
-      "sample": false,
       "id": "st_mxoe1ce2ux6e"
     }
   ]
