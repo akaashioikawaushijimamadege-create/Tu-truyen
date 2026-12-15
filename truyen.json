@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T08:57:48.718Z",
-  "totalStories": 87,
+  "updatedAt": "2026-12-15T08:57:55.312Z",
+  "totalStories": 88,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -2732,6 +2732,30 @@
       "added": 1797325068718,
       "sample": false,
       "id": "st_mxogxupawzmr"
+    },
+    {
+      "title": "Tổng hợp NP",
+      "author": "nhiều nguồn",
+      "tags": [
+        "Chiếm hữu",
+        "Trung niên",
+        "Nhẹ nhàng",
+        "Diễn viên",
+        "Thô tục",
+        "Tiếp xúc thân mật"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 5,
+      "summary": "CHƯƠNG 1\nĐường Thiên và chồng là Hoàng Vĩ Quốc đều được nghỉ nên muốn đi chơi, Hoàng Vĩ Quốc liền đặt chỗ ở khu nghỉ dưỡng suối nước nóng, Đường Thiên thì muốn đi ra nước ngoài, thế là hai người cãi nhau.\nHoàng Vĩ Quốc không quan tâm lời vợ nói. Công việc của hắn là thợ chụp ảnh, hai người hơn kém nhau mười tuổi, chuyện phòng the không hài hòa, sở thích cũng khác nhau dẫn đến sinh hoạt không như ý",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxogxwjn_o613.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogxxv2_i2ql.epub",
+      "epubName": "tonghop.epub",
+      "epubSize": 154348,
+      "added": 1797325075312,
+      "sample": false,
+      "id": "st_mxogxzsg20cg"
     }
   ]
 }
