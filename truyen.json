@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:41:26.912Z",
+  "updatedAt": "2026-12-15T08:41:56.571Z",
   "totalStories": 78,
   "stories": [
     {
@@ -1155,15 +1155,30 @@
       "title": "[Hoàn][ĐM][Cao H/Thô tục] Bí Mật Chung",
       "author": "annhaa123",
       "tags": [
+        "HE",
+        "1v1",
         "Nguyên sang",
         "Đam mỹ",
         "Hiện đại",
-        "HE",
         "Cao H",
-        "trôn có lài",
         "Vườn Trường",
-        "1v1",
-        "THÔ TỤC."
+        "trôn có lài",
+        "thô tục"
+      ],
+      "tagsMain": [
+        "HE",
+        "1v1"
+      ],
+      "tagsRel": [
+        "Nguyên sang",
+        "Đam mỹ",
+        "Hiện đại",
+        "Cao H",
+        "Vườn Trường"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "thô tục"
       ],
       "status": "Đang làm",
       "type": "",
