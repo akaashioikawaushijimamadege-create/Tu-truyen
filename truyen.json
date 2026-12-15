@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:20:26.686Z",
+  "updatedAt": "2026-12-15T08:21:54.140Z",
   "totalStories": 78,
   "stories": [
     {
@@ -1979,29 +1979,43 @@
       "title": "[DROP/SONG TÍNH] Tử Tinh",
       "author": "jesewow251",
       "tags": [
-        "Người máy",
+        "np",
+        "oe",
         "Trung niên",
+        "hiếp dâm",
+        "Thô tục",
+        "H văn",
+        "Sextoy",
+        "ntr",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "np",
+        "oe"
+      ],
+      "tagsRel": [
+        "Trung niên",
+        "hiếp dâm",
+        "Thô tục",
+        "H văn"
+      ],
+      "tagsWarn": [
         "Sextoy",
         "Thô tục",
-        "caoh",
-        "hvan",
-        "np",
         "ntr",
-        "songtính",
-        "tapthe",
-        "thôtục"
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Trích \"Tiểu mỹ nhân luôn là bị chơi hư\".\nCảm ơn bạn DuFengYu đã cung cấp bản convert.\nTruyện có yếu tố NTR, NP, gangrape, ... mọi người cân nhắc trước khi xem.",
       "link": "",
+      "summary": "Trích \"Tiểu mỹ nhân luôn là bị chơi hư\".\nCảm ơn bạn DuFengYu đã cung cấp bản convert.\nTruyện có yếu tố NTR, NP, gangrape, ... mọi người cân nhắc trước khi xem.",
+      "added": 1797320141175,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxoe05ci_nslu.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxoe06m4_o5yb.epub",
       "epubName": "dropsong-tinh-tu-tinh_343692589.epub",
       "epubSize": 87025,
-      "added": 1797320141175,
-      "sample": false,
       "id": "st_mxoe08l30tc6"
     },
     {
