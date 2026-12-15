@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:34:25.514Z",
+  "updatedAt": "2026-12-15T11:36:18.276Z",
   "totalStories": 96,
   "stories": [
     {
@@ -3188,36 +3188,57 @@
       "title": "XUYÊN THÀNH NAM THÊ PHÁO HÔI CỦA NHÂN VẬT PHẢN DIỆN_1_117",
       "author": "La Bốc Hoa Thố Tử",
       "tags": [
+        "1v1",
+        "he",
+        "Hiện đại",
+        "xuyên sách",
         "Tàn tật",
-        "Người cá",
-        "Quỷ",
-        "Linh hồn",
         "Cố chấp",
         "Pháo hôi",
-        "Tự ti",
         "Hôn nhân",
         "Xem mắt",
-        "Trung niên",
         "Nước ấm nấu ếch",
         "Nhẹ nhàng",
         "Lãng mạn",
         "Diễn viên",
-        "Bác sĩ",
-        "Bạo lực",
-        "Bỏ trốn",
-        "Thô tục"
+        "tổng giám đốc",
+        "mang thai",
+        "Hài hước",
+        "Sảng văn"
       ],
+      "tagsMain": [
+        "1v1",
+        "he",
+        "Hiện đại",
+        "xuyên sách"
+      ],
+      "tagsRel": [
+        "Tàn tật",
+        "Cố chấp",
+        "Pháo hôi",
+        "Hôn nhân",
+        "Xem mắt",
+        "Nước ấm nấu ếch",
+        "Nhẹ nhàng",
+        "Lãng mạn",
+        "Diễn viên",
+        "tổng giám đốc",
+        "mang thai",
+        "Hài hước",
+        "Sảng văn"
+      ],
+      "tagsWarn": [],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 115,
-      "summary": "Table Of Contents\n\n\n    \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n ",
       "link": "",
+      "summary": "Table Of Contents",
+      "added": 1797325131585,
       "cover": "",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogz4sb_7iwh.epub",
       "epubName": "XUYÊN THÀNH NAM THÊ PHÁO HÔI CỦA NHÂN VẬT PHẢN DIỆN.epub",
       "epubSize": 733006,
-      "added": 1797325131585,
-      "sample": false,
       "id": "st_mxogz77lrobp"
     }
   ]
