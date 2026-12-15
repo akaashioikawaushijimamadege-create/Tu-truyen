@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:33:44.663Z",
+  "updatedAt": "2026-12-15T11:34:25.514Z",
   "totalStories": 96,
   "stories": [
     {
@@ -3145,39 +3145,43 @@
       "title": "XUYÊN SÁCH: CHIM SẺ NHÀ NHỊ GIA THÀNH TINH RỒI_1_87",
       "author": "Thính Nguyên",
       "tags": [
-        "Quỷ",
-        "Thần tiên",
-        "Hồ ly",
-        "Linh hồn",
-        "Nam phụ",
-        "Pháo hôi",
-        "Trầm cảm",
-        "Tự ti",
-        "Trung niên",
-        "Đối thủ",
-        "Hiểu lầm",
-        "Oan gia ngõ hẹp",
-        "Thanh mai trúc mã",
-        "Chữa lành",
-        "Nhẹ nhàng",
         "Xuyên sách",
         "Hiện đại",
-        "Tương lai",
-        "Lịch sử",
-        "Bác sĩ",
-        "Bắt cóc"
+        "he",
+        "1v1",
+        "Nam phụ",
+        "Pháo hôi",
+        "Hiểu lầm",
+        "Oan gia ngõ hẹp",
+        "Chữa lành",
+        "Nhẹ nhàng"
       ],
+      "tagsMain": [
+        "Xuyên sách",
+        "Hiện đại",
+        "he",
+        "1v1"
+      ],
+      "tagsRel": [
+        "Nam phụ",
+        "Pháo hôi",
+        "Hiểu lầm",
+        "Oan gia ngõ hẹp",
+        "Chữa lành",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 87,
-      "summary": "Table Of Contents\n\n\n    \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n        \n            \n ",
       "link": "",
+      "summary": "Table Of Contents",
+      "added": 1797325125878,
       "cover": "",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogz0vv_u0rr.epub",
       "epubName": "XUYÊN SÁCH_ CHIM SẺ NHÀ NHỊ GIA THÀNH TINH RỒI_1_87.epub",
       "epubSize": 722421,
-      "added": 1797325125878,
-      "sample": false,
       "id": "st_mxogz2t2zlwu"
     },
     {
