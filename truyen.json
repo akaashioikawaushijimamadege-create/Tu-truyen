@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:27:58.231Z",
+  "updatedAt": "2026-12-15T11:28:55.498Z",
   "totalStories": 96,
   "stories": [
     {
@@ -2906,34 +2906,49 @@
       "title": "[NP/Song tính] Tai nạn trên biển - Tí Nê",
       "author": "<unknown>",
       "tags": [
-        "Quỷ",
-        "Linh hồn",
+        "NP",
+        "HE",
+        "Hiện đại",
+        "ABO",
         "Cố chấp",
-        "Trầm cảm",
-        "Chiếm hữu",
+        "Hôn nhân",
+        "Nhẹ nhàng",
+        "mang thai",
+        "Giam cầm",
+        "Thô tục",
+        "Tiếp xúc thân mật",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "NP",
+        "HE",
+        "Hiện đại",
+        "ABO"
+      ],
+      "tagsRel": [
+        "Cố chấp",
         "Hôn nhân",
         "Nhẹ nhàng",
         "Hiện đại",
-        "NP",
-        "HE",
-        "Bác sĩ",
-        "Bạo lực",
+        "mang thai"
+      ],
+      "tagsWarn": [
         "Giam cầm",
-        "Tra tấn",
         "Thô tục",
-        "Tiếp xúc thân mật"
+        "Tiếp xúc thân mật",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Giới thiệu\n\nTên Hán Việt: Hải nạn \n\nTác giả: Tí Nê \n\nTình trạng: Edit hoàn tất\n\nThể loại: Đam mỹ, Hiện đại, HE, H văn, ABO, NP, Song tính, Sinh con, Đoản văn. \n\nABO song tính NP nhất thụ đa công\n\n--\n\nCảnh báo trước, CÓ SPOIL:\n\n1. Truyện tam quan bất chính, các công THAO TÚNG thụ.\n\n2. Có cảnh NP. Thụ Omega, song tính, có ngực (to!), có sữa, có sinh con. Cơ bản khá giống nữ. Ai kỵ những chuyện đã được cảnh báo vui lòng không đọc để tránh rước bực vào thân.\n\n3. Ngôn ngữ thô tục! Thô tục! Thô tục! Vui lòng không đọc nếu bồ thấy bồ không thể chịu nổi những từ nhạy cảm thuần Việt.",
       "link": "",
+      "summary": "Giới thiệu\n\nTên Hán Việt: Hải nạn \n\nTác giả: Tí Nê \n\nTình trạng: Edit hoàn tất\n\nThể loại: Đam mỹ, Hiện đại, HE, H văn, ABO, NP, Song tính, Sinh con, Đoản văn. \n\nABO song tính NP nhất thụ đa công\n\n--\n\nCảnh báo trước, CÓ SPOIL:\n\n1. Truyện tam quan bất chính, các công THAO TÚNG thụ.\n\n2. Có cảnh NP. Thụ Omega, song tính, có ngực (to!), có sữa, có sinh con. Cơ bản khá giống nữ. Ai kỵ những chuyện đã được cảnh báo vui lòng không đọc để tránh rước bực vào thân.\n\n3. Ngôn ngữ thô tục! Thô tục! Thô tục! Vui lòng không đọc nếu bồ thấy bồ không thể chịu nổi những từ nhạy cảm thuần Việt.",
+      "added": 1797325094440,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxogybsk_3owz.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxogycy4_9f6n.epub",
       "epubName": "trenbien.epub",
       "epubSize": 91228,
-      "added": 1797325094440,
-      "sample": false,
       "id": "st_mxogyejsz3qb"
     },
     {
