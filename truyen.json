@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:46:47.705Z",
+  "updatedAt": "2026-12-16T05:47:32.283Z",
   "totalStories": 145,
   "stories": [
     {
@@ -4878,32 +4878,39 @@
       "title": "[PHIÊN NGOẠI] KẺ THÙ KHÔNG ĐỘI TRỜI CHUNG CỦA TÔI CUỐI CÙNG CŨNG PHÁ SẢN (TRÌNH BẰNG x GIANG VÂN GIAN)",
       "author": "<unknown>",
       "tags": [
-        "Cố chấp",
+        "he",
+        "Hiện đại",
+        "1v1",
         "Trung niên",
         "Hiểu lầm",
-        "Kẻ thù không đội trời chung",
         "Nhẹ nhàng",
-        "Hệ thống",
-        "Hiện đại",
-        "Tương lai",
-        "Lịch sử",
         "Diễn viên",
-        "Bác sĩ",
-        "Bắt cóc",
-        "Ép buộc",
-        "Thô tục"
+        "tổng giám đốc"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "he",
+        "Hiện đại",
+        "1v1"
+      ],
+      "tagsRel": [
+        "Trung niên",
+        "Hiểu lầm",
+        "Nhẹ nhàng",
+        "Diễn viên",
+        "tổng giám đốc"
+      ],
+      "tagsWarn": [],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "https://khoailangmatnuong.wordpress.com/wp-content/uploads/2020/04/1e703efd5cfbe433a38a4848c4cb8d6c.jpg?w=564\n[PHIÊN NGOẠI] KẺ THÙ KHÔNG ĐỘI TRỜI CHUNG CỦA TÔI CUỐI CÙNG CŨNG PHÁ SẢN (TRÌNH BẰNG x GIANG VÂN GIAN)\nhttps://khoailangmatnuong.wordpress.com/wp-content/uploads/2020/04/1e703efd5cfbe433a38a4848c4cb8d6c.jpg?w=564\n\n\n\n\nTên truyện: Kẻ thù không đội trời chung của tôi cuối cùng cũng ",
       "link": "",
+      "summary": "https://khoailangmatnuong.wordpress.com/wp-content/uploads/2020/04/1e703efd5cfbe433a38a4848c4cb8d6c.jpg?w=564\n[PHIÊN NGOẠI] KẺ THÙ KHÔNG ĐỘI TRỜI CHUNG CỦA TÔI CUỐI CÙNG CŨNG PHÁ SẢN (TRÌNH BẰNG x GIANG VÂN GIAN)\nhttps://khoailangmatnuong.wordpress.com/wp-content/uploads/2020/04/1e703efd5cfbe433a38a4848c4cb8d6c.jpg?w=564\n\n\n\n\nTên truyện: Kẻ thù không đội trời chung của tôi cuối cùng cũng",
+      "added": 1797398603384,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpopuu7_50iv.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpopw8s_eiqb.epub",
       "epubName": "phienngoia.epub",
       "epubSize": 174982,
-      "added": 1797398603384,
-      "sample": false,
       "id": "st_mxpopyewp1op"
     },
     {
