@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:41:16.712Z",
+  "updatedAt": "2026-12-16T05:42:18.631Z",
   "totalStories": 145,
   "stories": [
     {
@@ -1165,28 +1165,48 @@
       "title": "[EABO/SONG] Biến Người Vợ Alpha Trở Thành Đĩ Dâm",
       "author": "pgtrijxn",
       "tags": [
+        "HE",
+        "1v1",
+        "EABO",
+        "ExA",
         "Nguyên sang",
         "Đam mỹ",
         "Tương lai",
-        "HE",
         "Tình cảm",
-        "H văn",
         "Song khiết",
         "Tinh tế",
-        "trôn có lài",
-        "Vườn trường",
         "Hắc ám",
         "Cường thủ hào đoạt",
         "Nhược thụ",
-        "1v1",
-        "EABO",
         "Điên phê",
         "Si tình",
-        "Chiếm hữu",
-        "PUA",
-        "E x A"
+        "trôn có lài",
+        "Chiếm hữu"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "HE",
+        "1v1",
+        "EABO",
+        "ExA"
+      ],
+      "tagsRel": [
+        "Nguyên sang",
+        "Đam mỹ",
+        "Tương lai",
+        "Tình cảm",
+        "Song khiết",
+        "Tinh tế",
+        "Hắc ám",
+        "Cường thủ hào đoạt",
+        "Nhược thụ",
+        "Điên phê",
+        "Si tình"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "Chiếm hữu"
+      ],
+      "status": "Đã làm xong",
       "type": "",
       "sample": false,
       "chapters": 29,
