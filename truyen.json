@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:52:25.943Z",
+  "updatedAt": "2026-12-16T05:53:32.789Z",
   "totalStories": 144,
   "stories": [
     {
@@ -4722,44 +4722,48 @@
       "title": "[Đam Mỹ cao H/Edit] Nhóm Thú Phu Của Ta/Giống Cái Hoàn Mỹ - Lưu_manh_bá_đạo - Wattpad",
       "author": "Tiểu Cố",
       "tags": [
-        "Quỷ",
-        "Người máy",
-        "Hồ ly",
-        "Rồng",
-        "Linh hồn",
-        "Tự ti",
-        "Trung niên",
-        "Thanh mai trúc mã",
-        "Côn trùng",
-        "Nhẹ nhàng",
-        "Lãng mạn",
-        "Xuyên không",
-        "Hệ thống",
         "Ngụy trang",
         "Hài hước",
+        "np",
+        "he",
+        "Thanh mai trúc mã",
+        "Nhẹ nhàng",
+        "Lãng mạn",
         "Cổ đại",
         "Tương lai",
-        "Lịch sử",
-        "Giáo sư",
-        "Bác sĩ",
-        "Bạo lực",
-        "Bắt cóc",
-        "Ép buộc",
-        "Tra tấn",
+        "nhân thú",
         "Thô tục",
-        "Tiếp xúc thân mật"
+        "trôn có lài"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Ngụy trang",
+        "Hài hước",
+        "np",
+        "he"
+      ],
+      "tagsRel": [
+        "Thanh mai trúc mã",
+        "Nhẹ nhàng",
+        "Lãng mạn",
+        "Cổ đại",
+        "Tương lai",
+        "nhân thú"
+      ],
+      "tagsWarn": [
+        "Thô tục",
+        "trôn có lài"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 36,
-      "summary": "Thông báo\nDo tôi không vào lại được nick Linh_dai_tong_cong (nick phụ) nên đành phải chuyển sang nhà chính mà edit truyện tiếp.\n\"[Đam Mỹ cao H/Edit] Nhóm Thú Phu Của Ta/Giống Cái Hoàn Mỹ\" sẽ được tôi edit tiếp tục tại đây (hoặc có một ngày tôi dở chứng lập tiếp nick phụ dọn nhà nữa cũng không chừng), mong các tềnh êu tiếp tục ủng hộ!!!(◍•ᴗ•◍)❤\nChương 11: Bị \"Cữu cữu\" thao đến triều xuy\n\"Gọi cữu cữ",
       "link": "",
+      "summary": "",
+      "added": 1797398574023,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpop7tk_euhp.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpop919_zdt7.epub",
       "epubName": "npp.epub",
       "epubSize": 311259,
-      "added": 1797398574023,
-      "sample": false,
       "id": "st_mxpopbrbzym2"
     },
     {
