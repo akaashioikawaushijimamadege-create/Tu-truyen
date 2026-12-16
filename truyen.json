@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:23:31.722Z",
+  "updatedAt": "2026-12-16T05:23:35.797Z",
   "totalStories": 137,
   "stories": [
     {
@@ -3300,35 +3300,37 @@
       "title": "Âm thầm si mê",
       "author": "<unknown>",
       "tags": [
-        "Cố chấp",
-        "Tự ti",
-        "Mất trí nhớ",
-        "Chiếm hữu",
-        "Trung niên",
-        "Đối thủ",
-        "Hiểu lầm",
-        "Anh em cùng cha khác mẹ",
-        "Chữa lành",
-        "Nhẹ nhàng",
-        "Hệ thống",
-        "Hiện đại",
-        "Tương lai",
         "1v1",
         "HE",
-        "Tổng giám đốc",
-        "Bắt cóc"
+        "Hiện đại",
+        "Cố chấp",
+        "Đối thủ",
+        "Chữa lành",
+        "Nhẹ nhàng"
       ],
+      "tagsMain": [
+        "1v1",
+        "HE",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Cố chấp",
+        "Đối thủ",
+        "Chữa lành",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "https://fepauwzer.wordpress.com/wp-content/uploads/2025/03/amthamsime.png?w=685\nÂm thầm si mê\n\n\n\nhttps://fepauwzer.wordpress.com/wp-content/uploads/2025/03/amthamtypo.png?w=1370\nhttps://fepauwzer.wordpress.com/wp-content/uploads/2025/03/amthamsime.png?w=1370\nhttps://fepauwzer.wordpress.com/wp-content/uploads/2025/03/amthamsime2.png?w=1370\nhttps://fepauwzer.wordpress.com/wp-content/uploads/2025/03/",
       "link": "",
+      "summary": "",
+      "added": 1797398317691,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpojnby_fkog.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpojpd6_fpop.epub",
       "epubName": "amthamsime.epub",
       "epubSize": 3617442,
-      "added": 1797398317691,
-      "sample": false,
       "id": "st_mxpojtyzsr06"
     },
     {
