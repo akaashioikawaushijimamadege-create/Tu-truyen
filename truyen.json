@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T05:18:37.691Z",
-  "totalStories": 99,
+  "updatedAt": "2026-12-16T05:18:46.870Z",
+  "totalStories": 100,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -3348,6 +3348,41 @@
       "added": 1797398317691,
       "sample": false,
       "id": "st_mxpojtyzsr06"
+    },
+    {
+      "title": "[Full] [ĐM] Ánh trăng vì tôi mà đến – Bạc Ngạn Biên",
+      "author": "<unknown>",
+      "tags": [
+        "Quỷ",
+        "Thiên tài",
+        "Tự ti",
+        "Trung niên",
+        "Đối thủ",
+        "Oan gia ngõ hẹp",
+        "Thanh mai trúc mã",
+        "Thầm mến",
+        "Truyện ngọt",
+        "Nhẹ nhàng",
+        "Làm ruộng",
+        "Cổ đại",
+        "Tương lai",
+        "Bác sĩ",
+        "Bỏ trốn",
+        "Ép buộc",
+        "Giam cầm"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 19,
+      "summary": "if (this.hasOwnProperty('globalThis') &amp;&amp; typeof this.globalThis === 'undefined') this.globalThis = this;\n    var params = new URLSearchParams(location.search.substring(1)); // 创建URLSearchParams对象，移除开头的问号\n    var themeValue = params.get('theme') || '';\n    document.documentElement.setAttribute('data-theme', themeValue)\n\n  !function(){var e=document,t=e.createElement(\"script\");if(!(\"noModule",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpojwrc_uqc5.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpojyg4_pchn.epub",
+      "epubName": "anhtrangsangvitoimaden.epub",
+      "epubSize": 1735854,
+      "added": 1797398326870,
+      "sample": false,
+      "id": "st_mxpok11y8t9i"
     }
   ]
 }
