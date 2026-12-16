@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:51:36.232Z",
+  "updatedAt": "2026-12-16T05:52:25.943Z",
   "totalStories": 144,
   "stories": [
     {
@@ -5287,31 +5287,46 @@
       "title": "Các mẩu truyện ngắn về mấy bé song tính bị địt bôn lành - Ghét ăn hành - Wattpad",
       "author": "gj_satoru",
       "tags": [
-        "Quỷ",
-        "Hồ ly",
-        "Linh hồn",
+        "np",
+        "1v1",
+        "oe",
+        "he",
+        "Hiện đại",
         "Tội lỗi",
         "Hôn nhân",
-        "Hợp đồng hôn nhân",
         "Thanh mai trúc mã",
         "Côn trùng",
-        "Nhẹ nhàng",
-        "Tương lai",
-        "Bác sĩ",
-        "Bắt cóc",
-        "Máu me"
+        "trôn có lài",
+        "thô tục"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "np",
+        "1v1",
+        "oe",
+        "he",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Tội lỗi",
+        "Hôn nhân",
+        "Thanh mai trúc mã",
+        "Côn trùng"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "thô tục"
+      ],
+      "status": "Đã làm xong",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 0,
-      "summary": "1.Bạn thân là mẹ kế?\nHehe tác phẩm đầu tay còn nhiều sai xót mong các bạn chiếu cố.\nChu Hoài An:em\nTriệu Tử Vũ:anh\nTriệu Tần Phong:hắn\n__________\n1.Nửa đêm thay quần bị \"bố chồng tương lai\" nhìn thấy, được bố sờ lồn.\n              _____________________________\n        Tử Vũ và Hoài An vốn là hai người bạn thân từ hồi còn trong trứng, ngoài ra cũng có thể nói em và anh là thanh mai trúc mã của nhau",
       "link": "",
+      "summary": "1.Bạn thân là mẹ kế?\nHehe tác phẩm đầu tay còn nhiều sai xót mong các bạn chiếu cố.\nChu Hoài An:em\nTriệu Tử Vũ:anh\nTriệu Tần Phong:hắn\n__________\n1.Nửa đêm thay quần bị \"bố chồng tương lai\" nhìn thấy, được bố sờ lồn.\n              _____________________________\n        Tử Vũ và Hoài An vốn là hai người bạn thân từ hồi còn trong trứng, ngoài ra cũng có thể nói em và anh là thanh mai trúc mã của nhau",
+      "added": 1797398675524,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpord0g_o0ok.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxporebu_davu.epub",
       "epubName": "st.epub",
       "epubSize": 2957274,
-      "added": 1797398675524,
-      "sample": false,
       "id": "st_mxpori2sh1u2"
     }
   ]
