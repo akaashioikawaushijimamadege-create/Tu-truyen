@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:55:51.388Z",
+  "updatedAt": "2026-12-16T05:56:33.155Z",
   "totalStories": 144,
   "stories": [
     {
@@ -4581,38 +4581,39 @@
       "title": "Nhà Có Bé Ngoan – Thính Nguyên",
       "author": "<unknown>",
       "tags": [
-        "Quỷ",
-        "Yêu quái",
-        "Rồng",
-        "Linh hồn",
-        "Lập dị",
-        "Thiên tài",
-        "Mất trí nhớ",
-        "Hôn nhân",
-        "Trung niên",
-        "Thanh mai trúc mã",
-        "Thầy trò",
-        "Nhẹ nhàng",
-        "Hệ thống",
-        "Ngược",
         "Hài hước",
-        "Hiện đại",
-        "Tương lai",
-        "Lịch sử",
         "HE",
-        "Tiếp xúc thân mật"
+        "1v1",
+        "trọng sinh",
+        "Thiên tài",
+        "Thanh mai trúc mã",
+        "Nhẹ nhàng",
+        "Hiện đại"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Hài hước",
+        "HE",
+        "1v1",
+        "trọng sinh"
+      ],
+      "tagsRel": [
+        "Thiên tài",
+        "Thanh mai trúc mã",
+        "Nhẹ nhàng",
+        "Hiện đại"
+      ],
+      "tagsWarn": [],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 83,
-      "summary": "https://yuyu0108hoisinh.wordpress.com/wp-content/uploads/2022/08/moc-mac-don-gian-nguoi-an-chay-bia-sach-nau-an-1.jpg?w=642\nNhà Có Bé Ngoan – Thính Nguyên\nNhà Có Bé Ngoan\n家有乖仔\n\n\n\n\nTác giả: Thính Nguyên – 听原\n\n\n\n\nThể loại: thanh mai trúc mã, chung tình, HE, thụ kiên cường đáng yêu, công “con nhà người ta” giỏi giang chín chắn\n\n\n\n\nBản gốc: đã hoàn thành\n\n\n\n\nBản dịch: Cũng hoàn thành\n\n\n\n\nSố chương: 83",
       "link": "",
+      "summary": "https://yuyu0108hoisinh.wordpress.com/wp-content/uploads/2022/08/moc-mac-don-gian-nguoi-an-chay-bia-sach-nau-an-1.jpg?w=642\nNhà Có Bé Ngoan – Thính Nguyên\nNhà Có Bé Ngoan\n家有乖仔\n\n\n\n\nTác giả: Thính Nguyên – 听原\n\n\n\n\nThể loại: thanh mai trúc mã, chung tình, HE, thụ kiên cường đáng yêu, công “con nhà người ta” giỏi giang chín chắn\n\n\n\n\nBản gốc: đã hoàn thành\n\n\n\n\nBản dịch: Cũng hoàn thành\n\n\n\n\nSố chương: 83",
+      "added": 1797398544746,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpookrk_f2ef.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpoomol_07bm.epub",
       "epubName": "nhacobengoan.epub",
       "epubSize": 761909,
-      "added": 1797398544746,
-      "sample": false,
       "id": "st_mxpoop621qe2"
     },
     {
