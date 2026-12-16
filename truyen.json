@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:33:57.677Z",
+  "updatedAt": "2026-12-16T05:39:55.923Z",
   "totalStories": 145,
   "stories": [
     {
@@ -5072,39 +5072,42 @@
       "title": "[Song tính- Edit] Mỹ nhân quyến rũ và chó điên",
       "author": "Binhan10",
       "tags": [
+        "Hài hước",
+        "he",
+        "1x1",
+        "Mạt thế",
         "Nhân thú",
-        "Quỷ",
-        "Tang thi",
-        "Linh hồn",
-        "Cố chấp",
         "Phúc hắc",
         "Nhẹ nhàng",
+        "trôn có lài",
+        "H văn"
+      ],
+      "tagsMain": [
         "Hài hước",
-        "Hiện đại",
-        "Mạt thế",
-        "BE",
-        "Máu me",
-        "Tra tấn",
-        "Bạn giường",
+        "he",
         "1x1",
-        "doanvan",
-        "hiệnđại",
-        "hệ",
-        "matthe",
-        "thúnhân",
-        "đammỹ"
+        "Mạt thế"
+      ],
+      "tagsRel": [
+        "Nhân thú",
+        "Phúc hắc",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "H văn"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 9,
-      "summary": "Tác giả: Nhất Chỉ Cật Nhục Đích Đại Hôi Lang\nThể loại: Nguyên sang, Đam mỹ, Hiện đại, HE, Tình cảm, Mạt thế, H văn, Song tính, Nhẹ nhàng, Đoản văn.\nNguồn ảnh: #xinnguon\nNguồn cv: DuFengYu\nEditor: An Mập\nHố thứ 3!\n\nCẢNH BÁO: THỤ SONG TÍNH, CÓ MANG THAI + SẢN NHŨ\nTRUYỆN TOÀN H, các đồng răm vứt não đi nhe\nKhông reup",
       "link": "",
+      "summary": "Tác giả: Nhất Chỉ Cật Nhục Đích Đại Hôi Lang\nThể loại: Nguyên sang, Đam mỹ, Hiện đại, HE, Tình cảm, Mạt thế, H văn, Song tính, Nhẹ nhàng, Đoản văn.\nNguồn ảnh: #xinnguon\nNguồn cv: DuFengYu\nEditor: An Mập\nHố thứ 3!\n\nCẢNH BÁO: THỤ SONG TÍNH, CÓ MANG THAI + SẢN NHŨ\nTRUYỆN TOÀN H, các đồng răm vứt não đi nhe\nKhông reup",
+      "added": 1797398666542,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpor7y4_p2ar.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpor9g8_ue8r.epub",
       "epubName": "song-tinh-edit-my-nhan-quyen-ru-va-cho-ien_316509898.epub",
       "epubSize": 114781,
-      "added": 1797398666542,
-      "sample": false,
       "id": "st_mxporb5as3f9"
     },
     {
