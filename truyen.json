@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:24:35.524Z",
+  "updatedAt": "2026-12-16T05:25:28.367Z",
   "totalStories": 145,
   "stories": [
     {
@@ -3306,7 +3306,8 @@
         "Cố chấp",
         "Đối thủ",
         "Chữa lành",
-        "Nhẹ nhàng"
+        "Nhẹ nhàng",
+        "Câm"
       ],
       "tagsMain": [
         "1v1",
@@ -3317,15 +3318,16 @@
         "Cố chấp",
         "Đối thủ",
         "Chữa lành",
-        "Nhẹ nhàng"
+        "Nhẹ nhàng",
+        "Câm"
       ],
       "tagsWarn": [],
-      "status": "Đang làm",
+      "status": "Đã làm xong",
       "type": "",
       "sample": false,
       "chapters": 0,
       "link": "",
-      "summary": "",
+      "summary": "Lâm Tuần trải qua biến cố sinh tử để bước ra khỏi bóng tối và giành được cơ hội đứng phía sau Hoắc Đình Tiêu. Dù mang tình cảm đơn phương sâu đậm nhưng lặng lẽ, cậu lại thấy việc mình không thể cất lời phần nào giúp che giấu nỗi si mê kín đáo trong lòng. Mối quan hệ giữa hai người dần chuyển biến qua những màn giằng co cảm xúc và chữa lành lẫn nhau trước khi đi đến cái kết viên mãn",
       "added": 1797398317691,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpojnby_fkog.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpojpd6_fpop.epub",
