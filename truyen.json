@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:43:45.513Z",
+  "updatedAt": "2026-12-16T05:44:00.388Z",
   "totalStories": 145,
   "stories": [
     {
@@ -965,16 +965,32 @@
       "title": "[EDIT FULL] Beta Bình Thường Phân Hóa Lần Thứ Hai",
       "author": "_Jouriee65",
       "tags": [
+        "1v1",
+        "HE",
         "Đam mỹ",
         "hiện đại",
         "ABO",
         "học đường",
-        "H văm",
         "truyện ngắn",
-        "trôn có lài",
         "mang thai",
+        "trôn có lài",
+        "H văn"
+      ],
+      "tagsMain": [
         "1v1",
         "HE"
+      ],
+      "tagsRel": [
+        "Đam mỹ",
+        "hiện đại",
+        "ABO",
+        "học đường",
+        "truyện ngắn",
+        "mang thai"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "H văn"
       ],
       "status": "Đã làm xong",
       "type": "Đam mỹ",
