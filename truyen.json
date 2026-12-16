@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:42:18.631Z",
+  "updatedAt": "2026-12-16T05:42:46.152Z",
   "totalStories": 145,
   "stories": [
     {
@@ -1457,20 +1457,40 @@
       "title": "[H] [SONG TÍNH] CHỈ MUỐN SINH CON CHO VAI ÁC",
       "author": "hoadiemphung",
       "tags": [
+        "HE",
+        "1v1",
         "Nguyên sang",
         "Đam mỹ",
         "Hiện đại",
-        "HE",
         "Tình cảm",
         "H văn",
         "Song khiết",
         "Xuyên nhanh",
         "Xuyên thư",
         "mang thai",
-        "trôn có lài",
         "Chủ thụ",
-        "1v1",
-        "Vạn nhân mê."
+        "vạn nhân mê",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "HE",
+        "1v1"
+      ],
+      "tagsRel": [
+        "Nguyên sang",
+        "Đam mỹ",
+        "Hiện đại",
+        "Tình cảm",
+        "H văn",
+        "Song khiết",
+        "Xuyên nhanh",
+        "Xuyên thư",
+        "mang thai",
+        "Chủ thụ",
+        "vạn nhân mê"
+      ],
+      "tagsWarn": [
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
