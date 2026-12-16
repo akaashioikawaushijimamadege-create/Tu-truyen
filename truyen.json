@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:45:47.114Z",
+  "updatedAt": "2026-12-16T05:46:47.705Z",
   "totalStories": 145,
   "stories": [
     {
@@ -4824,38 +4824,54 @@
       "title": "Passion Novel (Hoàn thành) - Gấu Mèo Team",
       "author": "Yuuji",
       "tags": [
-        "Quỷ",
-        "Lập dị",
-        "Tội lỗi",
+        "Hài hước",
+        "1v1",
+        "Action",
+        "Hàn quốc",
+        "he",
+        "Hiện đại",
         "Thiên tài",
         "Đối thủ",
-        "Kẻ thù không đội trời chung",
-        "Anh em họ",
         "Nhẹ nhàng",
         "Lãng mạn",
-        "Hệ thống",
-        "Hài hước",
-        "Hiện đại",
         "Tương lai",
-        "Giảng viên",
-        "Bạo lực",
-        "Ép buộc",
         "Drama",
-        "Hành động",
         "Hoàn thành",
-        "Tiểu thuyết BL"
+        "Bạo lực",
+        "Ép buộc"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "Hài hước",
+        "1v1",
+        "Action",
+        "Hàn quốc",
+        "he",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Thiên tài",
+        "Đối thủ",
+        "Nhẹ nhàng",
+        "Lãng mạn",
+        "Tương lai",
+        "Drama",
+        "Hoàn thành"
+      ],
+      "tagsWarn": [
+        "Bạo lực",
+        "Ép buộc"
+      ],
+      "status": "Đã làm xong",
+      "type": "BL",
+      "sample": false,
       "chapters": 250,
-      "summary": "Thông Tin\nĐường Dẫn/URL Mục Lục: https://gaumeoteam.com/manga/passion-novel/\n\n\n                                            Donate hỗ trợ Team duy trì website và mua raw ở đây:\n\n\n\n \n\n \n\nTóm tắt cốt truyện Passion Novel:\n\nJung Taeui là một cựu quân nhân, em trai của thiên tài Jung Jaeui. So với người anh trai xuất chúng, Taeui luôn cảm thấy mình chỉ là một người bình thường, không có gì nổi bật. Mọi",
       "link": "",
+      "summary": "Thông Tin\nĐường Dẫn/URL Mục Lục: https://gaumeoteam.com/manga/passion-novel/\n\n\n                                            Donate hỗ trợ Team duy trì website và mua raw ở đây:\n\n\n\n \n\n \n\nTóm tắt cốt truyện Passion Novel:\n\nJung Taeui là một cựu quân nhân, em trai của thiên tài Jung Jaeui. So với người anh trai xuất chúng, Taeui luôn cảm thấy mình chỉ là một người bình thường, không có gì nổi bật. Mọi",
+      "added": 1797398596831,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpopp4q_othr.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpopqie_bkbp.epub",
       "epubName": "passion.epub",
       "epubSize": 1621788,
-      "added": 1797398596831,
-      "sample": false,
       "id": "st_mxpoptcvcn5k"
     },
     {
