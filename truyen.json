@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:38:49.743Z",
+  "updatedAt": "2026-12-17T12:40:42.577Z",
   "totalStories": 161,
   "stories": [
     {
@@ -5719,38 +5719,50 @@
       "title": "(Hoàn) ÁNH NGỌC TRONG ĐÊM - Ying Ying 95 - Wattpad",
       "author": "dammylimitless",
       "tags": [
-        "Quỷ",
-        "Rồng",
-        "Linh hồn",
-        "Y thuật",
-        "Tự ti",
-        "Mất trí nhớ",
-        "Chiếm hữu",
-        "Hiểu lầm",
-        "Nhẹ nhàng",
         "Trọng sinh",
-        "Ngụy trang",
         "Tu chân",
         "Ngược",
-        "Tương lai",
         "Tiên hiệp",
         "HE",
+        "Hiểu lầm",
+        "Nhẹ nhàng",
+        "Chiếm hữu",
         "Ép buộc",
         "Tra tấn",
         "Bạn giường",
-        "Thô tục"
+        "Thô tục",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "Trọng sinh",
+        "Tu chân",
+        "Ngược",
+        "Tiên hiệp",
+        "HE"
+      ],
+      "tagsRel": [
+        "Hiểu lầm",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Ép buộc",
+        "Tra tấn",
+        "Bạn giường",
+        "Thô tục",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 109,
-      "summary": "Văn Án\nTác phẩm: ÁNH NGỌC TRONG ĐÊM\nTác giả: Canh Thịt Mê Người\nEditor: Ying Ying\nThể loại: Đam mỹ, tiên hiệp tu chân, cao H, thô tục, trọng sinh, song tính thụ, 1x1, HE.\nCP: Bùi Lệnh công x Diệp Vô Tuyết thụ.\nCông kiếp trước cả đời chính nhân quân tử, kiếp này không thèm giả vờ nữa.\nThụ kiếp trước chết trong mơ hồ, kiếp này chỉ muốn cùng ca ca an ổn sống qua ngày nhưng lại bị biến thái nắm thóp.\n",
       "link": "",
+      "summary": "Văn Án\nTác phẩm: ÁNH NGỌC TRONG ĐÊM\nTác giả: Canh Thịt Mê Người\nEditor: Ying Ying\nThể loại: Đam mỹ, tiên hiệp tu chân, cao H, thô tục, trọng sinh, song tính thụ, 1x1, HE.\nCP: Bùi Lệnh công x Diệp Vô Tuyết thụ.\nCông kiếp trước cả đời chính nhân quân tử, kiếp này không thèm giả vờ nữa.\nThụ kiếp trước chết trong mơ hồ, kiếp này chỉ muốn cùng ca ca an ổn sống qua ngày nhưng lại bị biến thái nắm thóp.",
+      "added": 1797486590028,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxr53os1_ultk.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxr53pyy_x4uq.epub",
       "epubName": "(Hoàn) ÁNH NGỌC TRONG ĐÊM - Ying Ying 95 - Wattpad - dammylimitless.epub",
       "epubSize": 2048249,
-      "added": 1797486590028,
-      "sample": false,
       "id": "st_mxr53tccqs3u"
     },
     {
