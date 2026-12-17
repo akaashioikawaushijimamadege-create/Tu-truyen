@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:36:27.702Z",
+  "updatedAt": "2026-12-17T05:37:35.285Z",
   "totalStories": 136,
   "stories": [
     {
@@ -3984,26 +3984,44 @@
       "title": "[ĐM/NP/Song tính/Hoàng đế thụ] Hương trong trướng - Yu - Wattpad",
       "author": "donghaixiaoyu",
       "tags": [
-        "Quỷ",
-        "Rồng",
-        "Cố chấp",
+        "cổ đại",
+        "cung đình hầu tước",
+        "np",
+        "he",
+        "nhẹ nhàng",
+        "hiểu lầm",
+        "mang thai",
         "Chiếm hữu",
-        "Hiểu lầm",
-        "Nhẹ nhàng",
-        "Ép buộc",
-        "Thô tục"
+        "Thô tục",
+        "trôn có lài"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "cổ đại",
+        "cung đình hầu tước",
+        "np",
+        "he"
+      ],
+      "tagsRel": [
+        "nhẹ nhàng",
+        "hiểu lầm",
+        "mang thai"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Thô tục",
+        "trôn có lài"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 24,
-      "summary": "1. Hữu Tướng, trẫm ngứa chỗ này\nChương 1: Hữu Tướng, trẫm ngứa chỗ này \n\"A... sâu quá... á! Đừng mà!\"\nMỹ nhân tóc dài mắt tím uốn éo vòng eo, muốn trốn thoát khỏi người đàn ông phía sau, nhưng lại bị bàn tay to lớn đầy lực của hắn bóp chặt lấy eo, hung hăng ấn xuống!\nTiểu huyệt bị côn thịt đâm vào tận nơi sâu nhất co rút kịch liệt, thít chặt lại, giống như một cái miệng tham ăn, dường như muốn kẹp",
       "link": "",
+      "summary": "1. Hữu Tướng, trẫm ngứa chỗ này\nChương 1: Hữu Tướng, trẫm ngứa chỗ này \n\"A... sâu quá... á! Đừng mà!\"\nMỹ nhân tóc dài mắt tím uốn éo vòng eo, muốn trốn thoát khỏi người đàn ông phía sau, nhưng lại bị bàn tay to lớn đầy lực của hắn bóp chặt lấy eo, hung hăng ấn xuống!\nTiểu huyệt bị côn thịt đâm vào tận nơi sâu nhất co rút kịch liệt, thít chặt lại, giống như một cái miệng tham ăn, dường như muốn kẹp",
+      "added": 1797398409474,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpolppu_70nq.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpolqxd_7lvw.epub",
       "epubName": "hoangde.epub",
       "epubSize": 295228,
-      "added": 1797398409474,
-      "sample": false,
       "id": "st_mxpolssiz4av"
     },
     {
