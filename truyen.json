@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:40:42.577Z",
+  "updatedAt": "2026-12-17T12:41:52.871Z",
   "totalStories": 161,
   "stories": [
     {
@@ -5676,10 +5676,12 @@
       "title": "(End) [Song tính/Edit] Tôi hình như ngủ nhầm người rồi - lune - Cherryaz - Wattpad",
       "author": "cherryaz1206",
       "tags": [
-        "Quỷ",
-        "Thần tiên",
-        "Rồng",
-        "Cố chấp",
+        "Chính kịch",
+        "Hài hước",
+        "1v1",
+        "he",
+        "Hiện đại",
+        "Chủ công",
         "Pháo hôi",
         "Thụ bình thường",
         "Tội lỗi",
@@ -5688,31 +5690,46 @@
         "Công nhỏ tuổi hơn",
         "Hiểu lầm",
         "Chữa lành",
-        "Nhẹ nhàng",
-        "Ngược",
+        "song khiết",
+        "Bạo lực",
+        "Giam cầm",
+        "Song tính"
+      ],
+      "tagsMain": [
         "Chính kịch",
         "Hài hước",
-        "Cổ đại",
-        "Hiện đại",
-        "Tương lai",
-        "Lịch sử",
         "1v1",
-        "Tổng giám đốc",
-        "Bác sĩ",
+        "he",
+        "Hiện đại",
+        "Chủ công"
+      ],
+      "tagsRel": [
+        "Pháo hôi",
+        "Thụ bình thường",
+        "Tội lỗi",
+        "Học bá",
+        "Hôn nhân",
+        "Công nhỏ tuổi hơn",
+        "Hiểu lầm",
+        "Chữa lành",
+        "song khiết"
+      ],
+      "tagsWarn": [
         "Bạo lực",
-        "Giam cầm"
+        "Giam cầm",
+        "Song tính"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 30,
-      "summary": "Giới thiệu\nTRUYỆN EDIT BỞI CHERRYAZ1206\n[1v1 Hoàn] 《【Chủ công】Tôi hình như ngủ nhầm người rồi (song khiết, công nhỏ tuổi hơn, song tính)》\nTác giả: lune\nNguyên tác / Nam-nam / Hiện đại / Cao H / Chính kịch / Mỹ công cường thụ / Nhẹ nhàng\nTôi là một công pháo hôi trong một bộ truyện tra công tiện thụ. Theo cốt truyện, tôi sẽ thay tra công hành đi hành lại thụ song tính tiện này, làm y mang thai rồi ",
       "link": "",
+      "summary": "Giới thiệu\nTRUYỆN EDIT BỞI CHERRYAZ1206\n[1v1 Hoàn] 《【Chủ công】Tôi hình như ngủ nhầm người rồi (song khiết, công nhỏ tuổi hơn, song tính)》\nTác giả: lune\nNguyên tác / Nam-nam / Hiện đại / Cao H / Chính kịch / Mỹ công cường thụ / Nhẹ nhàng\nTôi là một công pháo hôi trong một bộ truyện tra công tiện thụ. Theo cốt truyện, tôi sẽ thay tra công hành đi hành lại thụ song tính tiện này, làm y mang thai rồi",
+      "added": 1797486581545,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxr53ivu_qvlr.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxr53kmv_u0v7.epub",
       "epubName": "(End) [Song tính_Edit] Tôi hình như ngủ nhầm người rồi - lune - Cherryaz - Wattpad - cherryaz1206.epub",
       "epubSize": 280737,
-      "added": 1797486581545,
-      "sample": false,
       "id": "st_mxr53msph93r"
     },
     {
