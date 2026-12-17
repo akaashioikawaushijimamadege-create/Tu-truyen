@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:31:57.303Z",
+  "updatedAt": "2026-12-17T05:32:56.126Z",
   "totalStories": 136,
   "stories": [
     {
@@ -3710,29 +3710,40 @@
       "title": "[BL/Full] Người máy của bạn thân",
       "author": "Betrayal2026",
       "tags": [
+        "HE",
+        "Hiện đại",
+        "np",
         "Người máy",
-        "Thiên tài",
-        "Hiểu lầm",
         "Nhẹ nhàng",
         "Lãng mạn",
-        "Hệ thống",
-        "Tương lai",
-        "Lịch sử",
-        "HE",
-        "tươnglai",
-        "đammỹ"
+        "Hài hước",
+        "truyện có sếch"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "HE",
+        "Hiện đại",
+        "np"
+      ],
+      "tagsRel": [
+        "Người máy",
+        "Nhẹ nhàng",
+        "Lãng mạn",
+        "Hài hước"
+      ],
+      "tagsWarn": [
+        "truyện có sếch"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Tác giả: W Tòng Tinh\nNhân vật chính: Công bạn thân / Công người máy × Thụ ngốc bạch ngọt\nTag: Tương lai, ngắn, 3P, HE, truyện H nhưng nó lạ lắm =))\nĐộ dài: 12 chương",
       "link": "",
+      "summary": "Tác giả: W Tòng Tinh\nNhân vật chính: Công bạn thân / Công người máy × Thụ ngốc bạch ngọt\nTag: Tương lai, ngắn, 3P, HE, truyện H nhưng nó lạ lắm =))\nĐộ dài: 12 chương",
+      "added": 1797398373964,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpokyes_ry0v.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpokzpu_q1dv.epub",
       "epubName": "blfull-nguoi-may-cua-ban-than_408966586.epub",
       "epubSize": 86625,
-      "added": 1797398373964,
-      "sample": false,
       "id": "st_mxpol1e4uy3q"
     },
     {
