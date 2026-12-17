@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T12:45:37.240Z",
-  "totalStories": 161,
+  "updatedAt": "2026-12-17T12:46:18.322Z",
+  "totalStories": 162,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -6410,6 +6410,40 @@
       "epubName": "[ HOÀN_ĐM ] MỸ NHÂN MỌT SÁCH LẠI BỊ TRÙM TRƯỜNG BẮT NẠT - zhuyulin.epub",
       "epubSize": 129571,
       "id": "st_mxr55vwvbk44"
+    },
+    {
+      "title": "[ NP/Song] Côn thịt phu quân như thế nào lại thay đổi",
+      "author": "TTrDip",
+      "tags": [
+        "Quỷ",
+        "Thần tiên",
+        "Hồ ly",
+        "Rồng",
+        "Linh hồn",
+        "Pháo hôi",
+        "Tội lỗi",
+        "Hôn nhân",
+        "Hiểu lầm",
+        "Thanh mai trúc mã",
+        "Nhẹ nhàng",
+        "Ngụy trang",
+        "Cổ đại",
+        "Hiện đại",
+        "Tương lai",
+        "Tra tấn"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 26,
+      "summary": "Hán việt: Phu quân đích nhục bổng chẩm ma biến liễu cá dạng\n\nTác giả: •̀ᴗ•́ ̑̑ Bạch Nhật Mộng Công Hán Hán Trường\n\nTình trạng gốc: hoàn thành\n\nEdit:Bông Hoa Lài Cắm Bãi Kim Cương\n\nTình trạng edit: hoàn thành \n\nThể loại: Nguyên sang, Đam mỹ, Cổ đại, HE, Tình cảm, H văn, Xuyên thư, Song tính",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxrjzb49_rido.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxrjzcm9_euz4.epub",
+      "epubName": "[ NP_Song] Côn thịt phu quân như thế nào lại thay đổi - TTrDip.epub",
+      "epubSize": 171957,
+      "added": 1797511578322,
+      "sample": false,
+      "id": "st_mxrjzefm9lqf"
     }
   ]
 }
