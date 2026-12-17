@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:41:52.871Z",
+  "updatedAt": "2026-12-17T12:42:56.605Z",
   "totalStories": 161,
   "stories": [
     {
@@ -5637,39 +5637,52 @@
       "title": "(EDIT) [EABO/CAOH] Hoa Hồng Ủ Rượu",
       "author": "BeliaFergis",
       "tags": [
-        "Quỷ",
-        "Người máy",
-        "Rồng",
-        "Linh hồn",
-        "Tội lỗi",
-        "Phúc hắc",
-        "Trung niên",
+        "EABO",
+        "AxA",
+        "he",
+        "Hiện đại",
+        "1v1",
         "Đối thủ",
-        "Hiểu lầm",
         "Thầm mến",
         "Yêu đơn phương",
         "Nhẹ nhàng",
-        "Hệ thống",
-        "Tương lai",
-        "Giáo sư",
-        "Giảng viên",
-        "Bác sĩ",
-        "Bắt cóc",
-        "Ép buộc",
-        "Tra tấn",
-        "Bdsm"
+        "quân đội",
+        "Bdsm",
+        "H văn",
+        "thô tục",
+        "truyện có sếch"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "EABO",
+        "AxA",
+        "he",
+        "Hiện đại",
+        "1v1"
+      ],
+      "tagsRel": [
+        "Đối thủ",
+        "Thầm mến",
+        "Yêu đơn phương",
+        "Nhẹ nhàng",
+        "quân đội"
+      ],
+      "tagsWarn": [
+        "Bdsm",
+        "H văn",
+        "thô tục",
+        "truyện có sếch"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 16,
-      "summary": "Tác giả: dchgs2001\nThể loại: Đam mỹ, hiện đại, EABO, cao H, ngọt sủng, quân đội, cường cường, 1v1, HE.\nTình trạng: bản convert đã hoàn, bản edit đã lết xong :> \nSố chương: 16 chương chính văn + 4 ngoại truyện\nNguồn raw: Web SosadFun (raw được tải bởi chị Tu Anh Nguyen (ZEVREV) :3)\nEdit + beta: Belia♡\n\nTóm tắt bởi editor: Một câu chuyện ngọt ngào (và không kém phần nóng bỏng) của hai vợ chồng Enigma và Alpha :3\n\n- Truyện mình tự edit từ bản raw với sự trợ giúp của công cụ qt và gg dịch, không có sự đồng ý từ tác giả. Bị mấy web lậu reup thì mình không ý kiến vì mình cũng là làm lậu và bị reup là điều không thể tránh khỏi nhưng CẤM ai lấy bản edit của mình về chuyển ver hoặc đăng lên acc bản thân nói là tự edit 🙂\n- Bản edit có lẽ chỉ giống 70% - 80% so với bản gốc, mong mọi người thông cảm vì mình không biết tiếng Trung và trình độ edit còn non, nhưng mình sẽ cố để bản edit mượt nhất, mong được ủng hộ ạ ♡",
       "link": "",
+      "summary": "Tác giả: dchgs2001\nThể loại: Đam mỹ, hiện đại, EABO, cao H, ngọt sủng, quân đội, cường cường, 1v1, HE.\nTình trạng: bản convert đã hoàn, bản edit đã lết xong :> \nSố chương: 16 chương chính văn + 4 ngoại truyện\nNguồn raw: Web SosadFun (raw được tải bởi chị Tu Anh Nguyen (ZEVREV) :3)\nEdit + beta: Belia♡\n\nTóm tắt bởi editor: Một câu chuyện ngọt ngào (và không kém phần nóng bỏng) của hai vợ chồng Enigma và Alpha :3\n\n- Truyện mình tự edit từ bản raw với sự trợ giúp của công cụ qt và gg dịch, không có sự đồng ý từ tác giả. Bị mấy web lậu reup thì mình không ý kiến vì mình cũng là làm lậu và bị reup là điều không thể tránh khỏi nhưng CẤM ai lấy bản edit của mình về chuyển ver hoặc đăng lên acc bản thân nói là tự edit 🙂\n- Bản edit có lẽ chỉ giống 70% - 80% so với bản gốc, mong mọi người thông cảm vì mình không biết tiếng Trung và trình độ edit còn non, nhưng mình sẽ cố để bản edit mượt nhất, mong được ủng hộ ạ ♡",
+      "added": 1797486574145,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxr53dqt_gfcf.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxr53ezt_382y.epub",
       "epubName": "(EDIT) [EABO_CAOH] Hoa Hồng Ủ Rượu - BeliaFergis (2).epub",
       "epubSize": 426265,
-      "added": 1797486574145,
-      "sample": false,
       "id": "st_mxr53h35ws4a"
     },
     {
