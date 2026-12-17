@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:30:57.123Z",
+  "updatedAt": "2026-12-17T12:32:34.567Z",
   "totalStories": 161,
   "stories": [
     {
@@ -5820,40 +5820,48 @@
       "title": "(Hoàn) Học Bá Xinh Đẹp Cứ Tưởng Đã Thôi Miên Được Tôi",
       "author": "LibranaTran1995",
       "tags": [
-        "Quỷ",
-        "Tội lỗi",
+        "Hiện đại",
+        "he",
+        "1v1",
+        "Vườn trường",
         "Học bá",
-        "Mất trí nhớ",
-        "Chiếm hữu",
-        "Hiểu lầm",
-        "Người yêu cũ",
         "Nhẹ nhàng",
         "Hài hước",
-        "Hiện đại",
-        "Tương lai",
-        "HE",
-        "SE",
-        "Giảng viên",
+        "Chiếm hữu",
         "Bỏ trốn",
         "Thô tục",
         "Tiếp xúc thân mật",
-        "caoh",
-        "hiệnđại",
-        "songtính",
-        "thôtục",
-        "đammỹ"
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "Hiện đại",
+        "he",
+        "1v1",
+        "Vườn trường"
+      ],
+      "tagsRel": [
+        "Học bá",
+        "Nhẹ nhàng",
+        "Hài hước"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Bỏ trốn",
+        "Thô tục",
+        "Tiếp xúc thân mật",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Tác phẩm: Học Bá Xinh Đẹp Cứ Tưởng Đã Thôi Miên Được Tôi\nTác giả: baba\nEditor: Librana Tran 1995\nThể loại: Đam mỹ, hiện đại, hài hước, cao H, thô tục, song tính thụ, 1x1, HE.",
       "link": "",
+      "summary": "Tác phẩm: Học Bá Xinh Đẹp Cứ Tưởng Đã Thôi Miên Được Tôi\nTác giả: baba\nEditor: Librana Tran 1995\nThể loại: Đam mỹ, hiện đại, hài hước, cao H, thô tục, song tính thụ, 1x1, HE.",
+      "added": 1797486616083,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxr54a3t_u8g6.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxr54blu_wbky.epub",
       "epubName": "(Hoàn) Học Bá Xinh Đẹp Cứ Tưởng Đã Thôi Miên Được Tôi - LibranaTran1995.epub",
       "epubSize": 249698,
-      "added": 1797486616083,
-      "sample": false,
       "id": "st_mxr54dg3smog"
     },
     {
