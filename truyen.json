@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:01:28.681Z",
+  "updatedAt": "2026-12-17T05:30:17.781Z",
   "totalStories": 136,
   "stories": [
     {
@@ -4185,37 +4185,41 @@
       "title": "[Hoàn] Những Tháng Ngày Liếm Cẩu Ở Tận Thế - Khinh Giác - Sâm - Wattpad",
       "author": "Khinh Giác",
       "tags": [
-        "Quỷ",
-        "Tang thi",
-        "Rồng",
-        "Cố chấp",
-        "Tội lỗi",
-        "Vạn nhân mê",
-        "Trung niên",
-        "Hiểu lầm",
-        "Anh em họ",
-        "Nhẹ nhàng",
-        "Xuyên không",
-        "Hệ thống",
-        "Tương lai",
-        "Mạt thế",
         "NP",
         "HE",
-        "Bạo lực",
-        "Bắt cóc",
-        "Bỏ trốn"
+        "Mạt thế",
+        "Tang thi",
+        "Vạn nhân mê",
+        "Hiểu lầm",
+        "Nhẹ nhàng",
+        "truyện có sếch"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "NP",
+        "HE",
+        "Mạt thế"
+      ],
+      "tagsRel": [
+        "Tang thi",
+        "Vạn nhân mê",
+        "Hiểu lầm",
+        "Nhẹ nhàng",
+        "Mạt thế"
+      ],
+      "tagsWarn": [
+        "truyện có sếch"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 72,
-      "summary": "[ Những Tháng Ngày Liếm Cẩu Ở Tận Thế ]\n  \n  Tác giả: Khinh Giác\n  \n  Editor: Sâm Sâm\n  \n  Wordpress: tumosam.home.blog\n  \n  Thể loại: Đam mỹ, tận thế, chủ thụ, NP, 1X4, HE\n  \n  Nhân vật chính: Tô Ngự (thụ) x Phó Niên Xuyên, Thiệu Tĩnh Trì, Quan Nghiên Bạch, Lục Phó Hành.\n  \n  Tình trạng bản gốc: Hoàn 72 chương + 1 phiên ngoại\n  \n  Tình trạng bản edit: Hoàn òi ~\n  \n  Những chuỗi ngày thụ đi theo các anh công giết cương thi và nói chuyện yêu đương.All Rights ReservedRead more",
       "link": "",
+      "summary": "[ Những Tháng Ngày Liếm Cẩu Ở Tận Thế ]\n  \n  Tác giả: Khinh Giác\n  \n  Editor: Sâm Sâm\n  \n  Wordpress: tumosam.home.blog\n  \n  Thể loại: Đam mỹ, tận thế, chủ thụ, NP, 1X4, HE\n  \n  Nhân vật chính: Tô Ngự (thụ) x Phó Niên Xuyên, Thiệu Tĩnh Trì, Quan Nghiên Bạch, Lục Phó Hành.\n  \n  Tình trạng bản gốc: Hoàn 72 chương + 1 phiên ngoại\n  \n  Tình trạng bản edit: Hoàn òi ~\n  \n  Những chuỗi ngày thụ đi theo các anh công giết cương thi và nói chuyện yêu đương.All Rights ReservedRead more",
+      "added": 1797398461690,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpomtku_64sd.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpomutt_rkbo.epub",
       "epubName": "liemcau.epub",
       "epubSize": 1076314,
-      "added": 1797398461690,
-      "sample": false,
       "id": "st_mxpomx2y6llk"
     },
     {
