@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:32:56.126Z",
+  "updatedAt": "2026-12-17T05:34:03.610Z",
   "totalStories": 136,
   "stories": [
     {
@@ -3750,35 +3750,40 @@
       "title": "cuộc sống dâm loạn ở bộ lạc - - Wattpad",
       "author": "Hoaquynhu",
       "tags": [
-        "Quỷ",
-        "Thần tiên",
-        "Hồ ly",
-        "Linh hồn",
-        "Cố chấp",
-        "Chiếm hữu",
-        "Đối thủ",
-        "Nhẹ nhàng",
         "Xuyên không",
-        "Trọng sinh",
-        "Ngược",
-        "Tương lai",
-        "Bạo lực",
-        "Bỏ trốn",
-        "Giam cầm",
-        "Tra tấn",
-        "Tiếp xúc thân mật"
+        "np",
+        "cổ đại",
+        "nhân thú",
+        "côn trùng",
+        "Chiếm hữu",
+        "Tiếp xúc thân mật",
+        "trôn có lài"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Xuyên không",
+        "np",
+        "cổ đại"
+      ],
+      "tagsRel": [
+        "nhân thú",
+        "côn trùng"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Tiếp xúc thân mật",
+        "trôn có lài"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 3,
-      "summary": "chap 1\n\nMùa xuân đến khiến vạn vật sinh trưởng, đồng thời là mùa động dục để bộ lạc thú nhân duy trì nòi giống.\nVân Lạc biến thành hình thú vì đang động dục, hoa huyệt sưng đỏ chảy nước dâm ròng ròng và hậu huyệt ướt đẫm, cậu vừa đi từng bước mệt nhọc trong rừng rậm vừa cất tiếng gọi với hy vọng có thể tìm được người giao phối với mình.\nKhá buồn khi phải nói rằng kể từ lúc xuyên đến bộ lạc thú nhâ",
       "link": "",
+      "summary": "Mùa xuân đến khiến vạn vật sinh trưởng, đồng thời là mùa động dục để bộ lạc thú nhân duy trì nòi giống.\nVân Lạc biến thành hình thú vì đang động dục, hoa huyệt sưng đỏ chảy nước dâm ròng ròng và hậu huyệt ướt đẫm, cậu vừa đi từng bước mệt nhọc trong rừng rậm vừa cất tiếng gọi với hy vọng có thể tìm được người giao phối với mình.\nKhá buồn khi phải nói rằng kể từ lúc xuyên đến bộ lạc thú nhân",
+      "added": 1797398380049,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxpol35h_wou0.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxpol4be_l8n5.epub",
       "epubName": "cuuossong.epub",
       "epubSize": 168607,
-      "added": 1797398380049,
-      "sample": false,
       "id": "st_mxpol635ruff"
     },
     {
