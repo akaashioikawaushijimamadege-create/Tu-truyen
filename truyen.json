@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:53:31.482Z",
+  "updatedAt": "2026-12-17T05:54:12.290Z",
   "totalStories": 161,
   "stories": [
     {
@@ -5359,23 +5359,36 @@
       "title": "( H Văn Song Tính ) Sư Huynh Không Cần A~",
       "author": "D_Faiint",
       "tags": [
+        "tu chân",
         "Nhẹ nhàng",
-        "Tra tấn",
         "1x1",
         "3p",
-        "hvan"
+        "Tra tấn",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "tu chân"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "1x1",
+        "3p"
+      ],
+      "tagsWarn": [
+        "Tra tấn",
+        "trôn có lài"
       ],
       "status": "Đang làm",
-      "type": "",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 5,
-      "summary": "Tác giả : Vi Tri\n\nSố chương : 5\n\n\nCao H,  H văn song tính,  thô tục ( 1x1, 3p ) \n\n\n- Bối cảnh trong chùa\n\n- Không logic\n\n- Đều là thịt, thụ SONG TÍNH",
       "link": "",
+      "summary": "Tác giả : Vi Tri\n\nSố chương : 5\n\n\nCao H,  H văn song tính,  thô tục ( 1x1, 3p ) \n\n\n- Bối cảnh trong chùa\n\n- Không logic\n\n- Đều là thịt, thụ SONG TÍNH",
+      "added": 1797486529907,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxr52f9d_0b4a.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxr52h39_zwh5.epub",
       "epubName": "( H Văn Song Tính ) Sư Huynh Không Cần A~ - D_Faiint.epub",
       "epubSize": 137030,
-      "added": 1797486529907,
-      "sample": false,
       "id": "st_mxr52iybphdr"
     },
     {
