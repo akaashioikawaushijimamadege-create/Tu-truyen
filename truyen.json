@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:10:23.625Z",
+  "updatedAt": "2026-12-18T05:11:25.515Z",
   "totalStories": 180,
   "stories": [
     {
@@ -6829,42 +6829,56 @@
       "title": "[Cao h, Np] Không giam cầm, ngươi liền không vui sao?",
       "author": "makelovenow",
       "tags": [
-        "Nhân thú",
-        "Người cá",
-        "Quỷ",
-        "Linh hồn",
-        "Tội lỗi",
-        "Chiếm hữu",
-        "Trung niên",
-        "Nhẹ nhàng",
         "Hệ thống",
         "Hài hước",
+        "np",
+        "he",
+        "vô hạn lưu",
+        "Nhân thú",
+        "Người cá",
+        "Linh hồn",
+        "Nhẹ nhàng",
         "Hiện đại",
         "Tương lai",
+        "Chiếm hữu",
         "Bạo lực",
-        "Bỏ trốn",
-        "Ép buộc",
-        "Giam cầm",
         "Tra tấn",
         "Thô tục",
-        "caoh",
-        "giamcầm",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "Hệ thống",
+        "Hài hước",
         "np",
-        "sm",
-        "songtính",
-        "xuyênnhanh"
+        "he",
+        "vô hạn lưu"
+      ],
+      "tagsRel": [
+        "Nhân thú",
+        "Người cá",
+        "Linh hồn",
+        "Nhẹ nhàng",
+        "Hiện đại",
+        "Tương lai"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Bạo lực",
+        "Tra tấn",
+        "Thô tục",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Thô tục. thô tục \n\n...\nTố Ngôn không phải người bình thường, bề ngoài nhu nhược như thỏ con, thực chất có kích thích chứng.\n\nKhông sợ máu, càng không sợ chết, càng kích thích liền sẽ càng hưng phấn. \n\nCậu được nhận vào trong truyện ngược, trở thành pháo hôi. Bên cạnh toàn là một bầy chó điên, thích chơi giam cầm, ngược luyến.\n\nCậu vui vẻ chơi cùng bọn họ.\n\n...\nThế giới xuyên nhanh có một câu truyền lưu: ngày nào đó thấy một thiếu niên yếu đuối, chớ coi thường, hắn là chủ nhân của bầy chó điên.\n\nThế giới 1: thánh tử sa đọa (biến song tính, mang thai, np, nhiều chủng loài)",
       "link": "",
+      "summary": "Thô tục. thô tục \n\n...\nTố Ngôn không phải người bình thường, bề ngoài nhu nhược như thỏ con, thực chất có kích thích chứng.\n\nKhông sợ máu, càng không sợ chết, càng kích thích liền sẽ càng hưng phấn. \n\nCậu được nhận vào trong truyện ngược, trở thành pháo hôi. Bên cạnh toàn là một bầy chó điên, thích chơi giam cầm, ngược luyến.\n\nCậu vui vẻ chơi cùng bọn họ.\n\n...\nThế giới xuyên nhanh có một câu truyền lưu: ngày nào đó thấy một thiếu niên yếu đuối, chớ coi thường, hắn là chủ nhân của bầy chó điên.\n\nThế giới 1: thánh tử sa đọa (biến song tính, mang thai, np, nhiều chủng loài)",
+      "added": 1797511669062,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxrk19d8_5wt1.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxrk1asu_8icr.epub",
       "epubName": "[Cao h, Np] Không giam cầm, ngươi liền không vui sao_ - makelovenow.epub",
       "epubSize": 147006,
-      "added": 1797511669062,
-      "sample": false,
       "id": "st_mxrk1cg6kx3m"
     },
     {
