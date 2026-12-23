@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-23T08:04:54.639Z",
-  "posts": {},
+  "updatedAt": "2026-12-23T08:05:32.822Z",
+  "posts": {
+    "post_1798013132821_mkvhf": {
+      "id": "post_1798013132821_mkvhf",
+      "title": "Cập nhật",
+      "icon": "📢",
+      "tag": "Thông báo",
+      "content": "tag lỗi đang rà soát lại",
+      "author": "Chủ sốp",
+      "role": "EDITOR",
+      "avatar": "",
+      "pinned": true,
+      "createdAt": 1798013132821,
+      "updatedAt": 1798013132821
+    }
+  },
   "comments": {},
   "likes": {}
 }
