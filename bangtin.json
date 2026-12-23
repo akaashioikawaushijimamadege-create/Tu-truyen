@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T08:05:32.822Z",
+  "updatedAt": "2026-12-23T08:09:48.898Z",
   "posts": {
     "post_1798013132821_mkvhf": {
       "id": "post_1798013132821_mkvhf",
@@ -15,6 +15,17 @@
       "updatedAt": 1798013132821
     }
   },
-  "comments": {},
+  "comments": {
+    "post_1798013132821_mkvhf": {
+      "cmt_1798013388897_konke": {
+        "id": "cmt_1798013388897_konke",
+        "author": "Chủ sốp",
+        "text": "ok",
+        "parentId": null,
+        "isAdmin": true,
+        "createdAt": 1798013388896
+      }
+    }
+  },
   "likes": {}
 }
