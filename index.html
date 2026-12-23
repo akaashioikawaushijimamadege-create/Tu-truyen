@@ -602,7 +602,7 @@ details>.row{padding-bottom:8px}
       <h2>☁ Lưu bangtin.json lên GitHub</h2>
       <div class="bt-field">
         <label for="btGhRepo">Repository (dạng ten-user/ten-repo)</label>
-        <input class="bt-input" id="btGhRepo" type="text" placeholder="chuchuu/tu-truyen">
+        <input class="bt-input" id="btGhRepo" type="text" placeholder="chủ sốp/tu-truyen">
       </div>
       <div class="bt-field">
         <label for="btGhBranch">Nhánh (Branch)</label>
@@ -1418,7 +1418,7 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
           </div>
           <p id="ghStatus" class="hint" style="color:var(--accent);font-weight:600"></p>
           <div class="two">
-            <label>Tên tài khoản GitHub<input id="ghOwner" placeholder="vd: chuchuu"></label>
+            <label>Tên tài khoản GitHub<input id="ghOwner" placeholder="vd: chủ sốp"></label>
             <label>Tên Repository<input id="ghRepo" placeholder="vd: tu-truyen"></label>
           </div>
           <label>GitHub Token (chỉ lưu trên trình duyệt này)<input id="ghToken" type="password" placeholder="ghp_..."></label>
@@ -1817,14 +1817,14 @@ render();
   const BT_CONFIG = {
     mode: 'github', // Đổi thành 'firebase' để lưu bình luận & tim của tất cả người đọc trực tuyến
 
-    adminName: 'Chuchuu',
+    adminName: 'Chủ sốp',
     adminRole: 'EDITOR',
     adminAvatar: '',
 
     jsonUrl: './bangtin.json',
     githubPath: 'bangtin.json',
 
-    // Mật khẩu dự phòng cho Chủ web khi chưa nối GitHub Token (SHA-256 của "chuchuu2026")
+    // Mật khẩu dự phòng cho Chủ web khi chưa nối GitHub Token (SHA-256 của "tutruyen")
     localAdminPasswordHash: 'e6980d718b5d6d7a4f2ed7c7719a7faecb7a00b04cc12f73378cde941c2fb959',
 
     firebase: {
@@ -1836,7 +1836,7 @@ render();
     commentCooldownMs: 4000
   };
 
-  const FALLBACK_DATA = {"updatedAt": "2026-12-23T14:00:00+07:00", "posts": {"post_1764644400000": {"id": "post_1764644400000", "title": "GÓC BÁO LỖI", "tag": "Báo lỗi", "icon": "📢", "content": "Trong quá trình đọc truyện mọi người gặp bug nào làm gián đoạn hay có tính năng nào muốn cải thiện / bổ sung thì báo với mình ở đây nha. Chúc mọi người đọc truyện vui vẻ \\(｡> ᵕ < )/♡", "author": "Chuchuu", "role": "EDITOR", "avatar": "", "pinned": true, "createdAt": 1796180400000, "updatedAt": 1796180400000}}, "comments": {"post_1764644400000": {"cmt_1764664200000": {"id": "cmt_1764664200000", "author": "Zytrix", "text": "Web quá đã lun bà ơiiii", "parentId": null, "isAdmin": false, "createdAt": 1796200200000}, "cmt_1766296800000": {"id": "cmt_1766296800000", "author": "Robin", "text": "Giao diện đẹp với dễ sử dụng ghê luôn á. Cảm ơn chủ nhà nha :3", "parentId": null, "isAdmin": false, "createdAt": 1797832800000}}}, "likes": {"p_post_1764644400000": {"v_seed_1": true, "v_seed_2": true, "v_seed_3": true, "v_seed_4": true}, "c_cmt_1764664200000": {"v_seed_1": true}, "c_cmt_1766296800000": {"v_seed_2": true}}};
+  const FALLBACK_DATA = {"updatedAt": "2026-12-23T14:00:00+07:00", "posts": {"post_1764644400000": {"id": "post_1764644400000", "title": "GÓC BÁO LỖI", "tag": "Báo lỗi", "icon": "📢", "content": "Trong quá trình đọc truyện mọi người gặp bug nào làm gián đoạn hay có tính năng nào muốn cải thiện / bổ sung thì báo với mình ở đây nha. Chúc mọi người đọc truyện vui vẻ \\(｡> ᵕ < )/♡", "author": "Admin", "role": "EDITOR", "avatar": "", "pinned": true, "createdAt": 1796180400000, "updatedAt": 1796180400000}}, "comments": {"post_1764644400000": {"cmt_1764664200000": {"id": "cmt_1764664200000", "author": "Zytrix", "text": "Web quá đã lun bà ơiiii", "parentId": null, "isAdmin": false, "createdAt": 1796200200000}, "cmt_1766296800000": {"id": "cmt_1766296800000", "author": "Robin", "text": "Giao diện đẹp với dễ sử dụng ghê luôn á. Cảm ơn chủ nhà nha :3", "parentId": null, "isAdmin": false, "createdAt": 1797832800000}}}, "likes": {"p_post_1764644400000": {"v_seed_1": true, "v_seed_2": true, "v_seed_3": true, "v_seed_4": true}, "c_cmt_1764664200000": {"v_seed_1": true}, "c_cmt_1766296800000": {"v_seed_2": true}}};
 
   const LS_EXTRAS_KEY = 'TuTruyen_BT_LocalExtras_v1';
   const LS_OWNER_DRAFT_KEY = 'TuTruyen_BT_OwnerDraft_v1';
@@ -2392,7 +2392,7 @@ render();
     bt$('btLoginFirebaseFields').style.display = isFb ? 'block' : 'none';
     bt$('btLoginHint').innerHTML = isFb
       ? 'Đăng nhập bằng tài khoản Firebase Auth có UID khớp <code>adminUid</code> để đăng, sửa, ghim hoặc xóa thông báo.'
-      : 'Mẹo: bấm <b>⚙️ Kết nối GitHub</b> trên thanh menu để tự mở khóa quyền Chủ web và lưu thẳng <code>bangtin.json</code>. Hoặc đăng nhập mật khẩu dự phòng (demo: <code>chuchuu2026</code>).';
+      : 'Mẹo: bấm <b>⚙️ Kết nối GitHub</b> trên thanh menu để tự mở khóa quyền Chủ web và lưu thẳng <code>bangtin.json</code>. Hoặc đăng nhập mật khẩu dự phòng (demo: <code>tutruyen</code>).';
     openModal('btLoginModal');
     setTimeout(() => (isFb ? bt$('btAdminEmail') : bt$('btAdminPassword')).focus(), 60);
   });
