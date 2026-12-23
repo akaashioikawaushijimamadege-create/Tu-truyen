@@ -1,29 +1,6 @@
 {
-  "updatedAt": "2026-12-23T07:55:10.177Z",
-  "posts": {
-    "post_1764644400000": {
-      "id": "post_1764644400000",
-      "title": "GÓC BÁO LỖI",
-      "icon": "📢",
-      "tag": "Báo lỗi",
-      "content": "đăng cập nhập",
-      "author": "Chuchuu",
-      "role": "EDITOR",
-      "avatar": "",
-      "pinned": true,
-      "createdAt": 1796180400000,
-      "updatedAt": 1798012510176
-    }
-  },
-  "comments": {
-    "post_1764644400000": {}
-  },
-  "likes": {
-    "p_post_1764644400000": {
-      "v_seed_1": true,
-      "v_seed_2": true,
-      "v_seed_3": true,
-      "v_seed_4": true
-    }
-  }
+  "updatedAt": "2026-12-23T08:04:54.639Z",
+  "posts": {},
+  "comments": {},
+  "likes": {}
 }
