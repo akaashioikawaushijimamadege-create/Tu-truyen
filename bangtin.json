@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-23T07:54:38.365Z",
+  "updatedAt": "2026-12-23T07:55:10.177Z",
   "posts": {
     "post_1764644400000": {
       "id": "post_1764644400000",
       "title": "GÓC BÁO LỖI",
-      "tag": "Báo lỗi",
       "icon": "📢",
-      "content": "Trong quá trình đọc truyện mọi người gặp bug nào làm gián đoạn hay có tính năng nào muốn cải thiện / bổ sung thì báo với mình ở đây nha. Chúc mọi người đọc truyện vui vẻ \\(｡> ᵕ < )/♡",
+      "tag": "Báo lỗi",
+      "content": "đăng cập nhập",
       "author": "Chuchuu",
       "role": "EDITOR",
       "avatar": "",
       "pinned": true,
       "createdAt": 1796180400000,
-      "updatedAt": 1796180400000
+      "updatedAt": 1798012510176
     }
   },
   "comments": {
