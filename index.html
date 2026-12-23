@@ -1231,6 +1231,15 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
     return res.status === 204 ? null : res.json();
   }
 
+  async function ghRaw(path) {
+    const cfg = getConfig();
+    const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, {
+      headers: { "Accept": "application/vnd.github.raw+json", "Authorization": `Bearer ${cfg.token}` }
+    });
+    if (!res.ok) { const err = new Error("GH_ERR_" + res.status); err.status = res.status; throw err; }
+    return res.text();
+  }
+
   window.ghStorageHelper = {
     getConfig,
     saveConfig,
@@ -1248,9 +1257,11 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
     const cfg = getConfig();
     try {
       if (cfg.owner && cfg.repo && cfg.token) {
-        const data = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`);
+        const data = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers: { "Accept": "application/vnd.github.object+json" } });
         latestSha = data.sha;
-        const parsed = JSON.parse(base64ToUtf8(data.content));
+        // File trên 1 MB: GitHub trả content rỗng, phải đọc bản raw (tối đa 100 MB)
+        const text = data.content ? base64ToUtf8(data.content) : (data.size ? await ghRaw(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`) : "[]");
+        const parsed = JSON.parse(text);
         cachedStories = Array.isArray(parsed) ? parsed : (parsed.stories || []);
         localStorage.setItem(CACHE_KEY, JSON.stringify(cachedStories));
         notify();
@@ -1815,7 +1826,7 @@ render();
 // ===== PHẦN 2: BẢNG TIN THÔNG BÁO (CHỈ CHỦ WEB ĐĂNG, KHÁCH BÌNH LUẬN & THẢ TIM) =====
 (() => {
   const BT_CONFIG = {
-    mode: 'firebase', // Đổi thành 'firebase' để lưu bình luận & tim của tất cả người đọc trực tuyến
+    mode: 'firebase', // 'firebase': bình luận & tim của mọi người lưu trực tuyến | 'github': chỉ chủ web ghi bangtin.json
 
     adminName: 'Chủ sốp',
     adminRole: 'EDITOR',
@@ -1962,13 +1973,35 @@ render();
   function getCanonicalOwnerData() { return normalizeData(deepClone(state.ownerDraft || state.remote)); }
 
   function dbBase() { return BT_CONFIG.firebase.databaseURL.replace(/\/+$/, ''); }
+  // Token Firebase chỉ sống 1 giờ -> dùng refreshToken để lấy token mới, không bắt đăng nhập lại.
+  function saveFbSession(idToken, refreshToken, expiresInSec, uid) {
+    state.firebaseToken = idToken; state.fbRefresh = refreshToken || state.fbRefresh;
+    state.fbExpiresAt = Date.now() + (Number(expiresInSec) || 3600) * 1000;
+    try { sessionStorage.setItem(SS_AUTH_KEY, JSON.stringify({ token: idToken, refresh: state.fbRefresh, exp: state.fbExpiresAt, uid: uid || state.firebaseUid })); } catch {}
+  }
+  async function refreshFbToken() {
+    if (!state.fbRefresh) return false;
+    try {
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(BT_CONFIG.firebase.apiKey)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(state.fbRefresh)}`
+      });
+      const d = await res.json();
+      if (!res.ok || !d.id_token) return false;
+      saveFbSession(d.id_token, d.refresh_token, d.expires_in, d.user_id);
+      return true;
+    } catch { return false; }
+  }
   async function fbRequest(path, options = {}, withAuth = false) {
     const sep = path.includes('?') ? '&' : '?';
-    const authParam = (withAuth && state.firebaseToken) ? `${sep}auth=${encodeURIComponent(state.firebaseToken)}` : '';
-    const res = await fetch(`${dbBase()}${path}${authParam}`, options);
+    if (withAuth && state.fbRefresh && state.fbExpiresAt && Date.now() > state.fbExpiresAt - 60000) await refreshFbToken();
+    const doFetch = () => fetch(`${dbBase()}${path}${(withAuth && state.firebaseToken) ? `${sep}auth=${encodeURIComponent(state.firebaseToken)}` : ''}`, options);
+    let res = await doFetch();
+    if (res.status === 401 && withAuth && await refreshFbToken()) res = await doFetch();
     if (res.status === 401 && withAuth) {
-      logoutAdmin();
-      throw new Error('Phiên đăng nhập Firebase đã hết hạn, vui lòng đăng nhập lại.');
+      const t = await res.text().catch(() => '');
+      if (/expired|invalid/i.test(t)) { logoutAdmin(); throw new Error('Phiên đăng nhập Firebase đã hết hạn, vui lòng đăng nhập lại.'); }
+      throw new Error('Firebase từ chối quyền ghi (Permission denied). Hãy kiểm tra Rules và UID Chủ web.');
     }
     if (!res.ok) {
       const errText = await res.text().catch(() => '');
@@ -2002,7 +2035,7 @@ render();
         if (e.status === 404) {
           state.remoteSha = null;
           state.remoteRepoKey = repoKey;
-          state.remote = normalizeData(deepClone(FALLBACK_DATA));
+          state.remote = normalizeData({});
           return;
         }
       }
@@ -2012,7 +2045,7 @@ render();
       const res = await fetch(`${BT_CONFIG.jsonUrl}?t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) { state.remote = normalizeData(await res.json()); return; }
     } catch {}
-    state.remote = normalizeData(deepClone(FALLBACK_DATA));
+    state.remote = normalizeData({});
   }
 
   async function commitToGitHub(dataObj, overrideRepo = null) {
@@ -2196,6 +2229,7 @@ render();
         const saved = JSON.parse(sessionStorage.getItem(SS_AUTH_KEY) || 'null');
         if (saved && saved.token && saved.uid === BT_CONFIG.firebase.adminUid) {
           state.isAdmin = true; state.firebaseToken = saved.token; state.firebaseUid = saved.uid;
+          state.fbRefresh = saved.refresh || null; state.fbExpiresAt = saved.exp || 0;
         }
       } catch {}
       return;
@@ -2204,7 +2238,7 @@ render();
   }
 
   function logoutAdmin() {
-    state.firebaseToken = null; state.firebaseUid = null;
+    state.firebaseToken = null; state.firebaseUid = null; state.fbRefresh = null; state.fbExpiresAt = 0;
     sessionStorage.removeItem(SS_AUTH_KEY);
     if (BT_CONFIG.mode === 'firebase' || !state.viaGithubToken) { state.isAdmin = false; }
     else { toast('Đang đăng nhập bằng GitHub Token — bấm "Ngắt kết nối" trong ⚙️ GitHub để thoát quyền Chủ web.'); return; }
@@ -2259,8 +2293,8 @@ render();
         const data = await res.json();
         if (!res.ok) throw new Error(data?.error?.message || 'Đăng nhập Firebase thất bại.');
         if (data.localId !== BT_CONFIG.firebase.adminUid) throw new Error('Tài khoản này không khớp UID Chủ web.');
-        state.isAdmin = true; state.firebaseToken = data.idToken; state.firebaseUid = data.localId;
-        sessionStorage.setItem(SS_AUTH_KEY, JSON.stringify({ token: data.idToken, uid: data.localId }));
+        state.isAdmin = true; state.firebaseUid = data.localId;
+        saveFbSession(data.idToken, data.refreshToken, data.expiresIn, data.localId);
       } else {
         if ((await sha256Hex(pw)) !== BT_CONFIG.localAdminPasswordHash) throw new Error('Mật khẩu chưa đúng.');
         state.isAdmin = true;
@@ -2320,6 +2354,10 @@ render();
       return;
     }
     const savedName = escapeHtml(localStorage.getItem(LS_NAME_KEY) || '');
+    const drafts = {};
+    listEl.querySelectorAll('.bt-cmt-form').forEach(f => { drafts[f.dataset.postId] = { a: f.author.value, t: f.text.value }; });
+    const ae = document.activeElement;
+    const focusSpot = (ae && listEl.contains(ae) && ae.form && ae.form.dataset && ae.form.dataset.postId) ? { id: ae.form.dataset.postId, name: ae.name } : null;
     listEl.innerHTML = postsArr.map((post) => {
       const pKey = 'p_' + post.id;
       const likeCount = Object.keys(eff.likes[pKey] || {}).length;
@@ -2375,6 +2413,14 @@ render();
           </form>
         </article>`;
     }).join('');
+    listEl.querySelectorAll('.bt-cmt-form').forEach(f => {
+      const d = drafts[f.dataset.postId];
+      if (d) { f.author.value = d.a; f.text.value = d.t; }
+    });
+    if (focusSpot) {
+      const f = [...listEl.querySelectorAll('.bt-cmt-form')].find(x => x.dataset.postId === focusSpot.id);
+      if (f && f.elements[focusSpot.name]) f.elements[focusSpot.name].focus();
+    }
   }
 
   bt$('btFilters').addEventListener('click', (e) => {
@@ -2496,7 +2542,9 @@ render();
     if (editPostBtn && state.isAdmin) {
       const post = getCanonicalOwnerData().posts[editPostBtn.dataset.postId]; if (!post) return;
       state.editingPostId = post.id; bt$('btPostModalTitle').textContent = '✎ Sửa thông báo'; bt$('btPostSubmit').textContent = 'Lưu thay đổi';
-      bt$('btPostIcon').value = post.icon || '📢'; bt$('btPostTitle').value = post.title || ''; bt$('btPostTag').value = post.tag || 'Thông báo';
+      bt$('btPostIcon').value = post.icon || '📢'; bt$('btPostTitle').value = post.title || ''; const tagSel = bt$('btPostTag');
+      if (post.tag && ![...tagSel.options].some(o => o.value === post.tag)) tagSel.add(new Option(post.tag, post.tag));
+      tagSel.value = post.tag || 'Thông báo';
       bt$('btPostContent').value = post.content || ''; bt$('btPostPinned').checked = !!post.pinned;
       openModal('btPostModal'); return;
     }
@@ -2534,7 +2582,7 @@ render();
     const submitBtn = form.querySelector('button[type="submit"]'); submitBtn.disabled = true;
     try {
       const where = await persistComment(postId, commentObj);
-      state.lastCommentAt = now; delete state.replyTarget[postId]; updateAdminUI(); render();
+      state.lastCommentAt = now; form.text.value = ''; delete state.replyTarget[postId]; updateAdminUI(); render();
       toast(where === 'github' ? 'Đã trả lời & lưu bangtin.json lên GitHub!' : 'Đã gửi bình luận!');
     } catch (err) { toast(err.message || 'Không gửi được bình luận.'); }
     finally { submitBtn.disabled = false; }
@@ -2553,7 +2601,7 @@ render();
   (async () => {
     restoreSession(); updateAdminUI();
     try { await loadData(); }
-    catch { state.remote = normalizeData(deepClone(FALLBACK_DATA)); toast('Chưa kết nối được máy chủ, đang hiển thị bản mẫu.'); }
+    catch { state.remote = normalizeData({}); toast('Chưa kết nối được máy chủ bảng tin. Hãy bấm Làm mới hoặc tải lại trang.'); }
     updateAdminUI(); render();
   })();
 })();
