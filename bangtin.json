@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:07:17.029Z",
+  "updatedAt": "2026-12-23T09:07:26.240Z",
   "posts": {
     "post_1798013132821_mkvhf": {
       "id": "post_1798013132821_mkvhf",
@@ -32,6 +32,14 @@
         "parentId": null,
         "isAdmin": true,
         "createdAt": 1798016837029
+      },
+      "cmt_1798016846240_fp76k": {
+        "id": "cmt_1798016846240_fp76k",
+        "author": "Chủ sốp",
+        "text": "kh thâyd đc",
+        "parentId": null,
+        "isAdmin": true,
+        "createdAt": 1798016846240
       }
     }
   },
