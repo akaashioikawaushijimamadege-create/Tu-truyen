@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T11:24:49.792Z",
-  "totalStories": 216,
+  "updatedAt": "2026-12-24T11:24:57.631Z",
+  "totalStories": 217,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -8530,6 +8530,34 @@
       "added": 1798111489792,
       "sample": false,
       "id": "st_my1h5l34i9cm"
+    },
+    {
+      "title": "Tuyển tập đam mỹ cao H",
+      "author": "Kh_An26",
+      "tags": [
+        "Quỷ",
+        "Hôn nhân",
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "Hiện đại",
+        "Vườn trường",
+        "HE",
+        "Bác sĩ",
+        "Tra tấn",
+        "caoh"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 0,
+      "summary": "H , cao H , H nặng",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h5nwd_8b6a.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h5pd7_5eab.epub",
+      "epubName": "Tuyển tập đam mỹ cao H - Kh_An26.epub",
+      "epubSize": 220120,
+      "added": 1798111497630,
+      "sample": false,
+      "id": "st_my1h5r4up00t"
     }
   ]
 }
