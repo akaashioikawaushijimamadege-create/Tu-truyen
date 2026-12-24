@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:31:19.469Z",
+  "updatedAt": "2026-12-24T11:32:48.773Z",
   "totalStories": 248,
   "stories": [
     {
@@ -7527,30 +7527,50 @@
       "title": "Hai Con Người, Một Cuộc Đời",
       "author": "ThoNttBi",
       "tags": [
-        "Quỷ",
+        "Ngược",
+        "HE",
+        "1×1",
+        "hệ",
+        "Hiện đại",
         "Cố chấp",
-        "Trung niên",
         "Hiểu lầm",
         "Thầm mến",
-        "Nhẹ nhàng",
-        "Ngược",
-        "Hiện đại",
         "Đô thị",
-        "HE",
-        "Tổng giám đốc",
+        "tra công",
+        "tiện thụ",
         "Giam cầm"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Ngược",
+        "HE",
+        "1×1",
+        "hệ",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Cố chấp",
+        "Hiểu lầm",
+        "Thầm mến",
+        "Hiện đại",
+        "Đô thị",
+        "tra công",
+        "tiện thụ",
+        "Ngược"
+      ],
+      "tagsWarn": [
+        "Giam cầm"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Hai Con Người, Một Cuộc Đời\nHai Con Người, Một Cuộc Đời\n\nTác giả: Vạn Sắc\nThể loại: Hiện đại đô thị, H cao, 1×1, ( trá hình) Tra công x Tiện thụ, Ngược tâm, HE\nSố chương: 194\nVăn án:\nMột lần say rượu, hắn cùng người đàn ông mình thầm yêu mười năm lên giường. Sau khi tỉnh lại lại bị hiểu lầm là MB (call boy), một ký kết bao dưỡng làm cho hai người bắt đầu cuộc sống cùng nhau, cam tâm tình nguyện vì",
       "link": "",
+      "summary": "Hai Con Người, Một Cuộc Đời\nHai Con Người, Một Cuộc Đời\n\nTác giả: Vạn Sắc\nThể loại: Hiện đại đô thị, H cao, 1×1, ( trá hình) Tra công x Tiện thụ, Ngược tâm, HE\nSố chương: 194\nVăn án:\nMột lần say rượu, hắn cùng người đàn ông mình thầm yêu mười năm lên giường. Sau khi tỉnh lại lại bị hiểu lầm là MB (call boy), một ký kết bao dưỡng làm cho hai người bắt đầu cuộc sống cùng nhau, cam tâm tình nguyện vì",
+      "added": 1798111262552,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h0m84_70em.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h0npc_n87g.epub",
       "epubName": "Hai Con Người, Một Cuộc Đời - ThoNttBi.epub",
       "epubSize": 395458,
-      "added": 1798111262552,
-      "sample": false,
       "id": "st_my1h0pqw5im5"
     },
     {
