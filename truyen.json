@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T11:22:45.472Z",
-  "totalStories": 200,
+  "updatedAt": "2026-12-24T11:22:52.654Z",
+  "totalStories": 201,
   "stories": [
     {
       "title": "Mỹ Nhân Song Tính Xuyên Đến Thế Giới ABO - Hương Lee - Wattpad",
@@ -8009,6 +8009,34 @@
       "added": 1798111365472,
       "sample": false,
       "id": "st_my1h2x5szr5i"
+    },
+    {
+      "title": "[ĐM/CAOH] HÀNH TRÌNH PHÁ TRINH",
+      "author": "an11162",
+      "tags": [
+        "Nhẹ nhàng",
+        "Xuyên không",
+        "Hệ thống",
+        "Giảng viên",
+        "caoh",
+        "chủcông",
+        "hỗcông",
+        "mỹthụ",
+        "songtính",
+        "thôtục"
+      ],
+      "status": "Đang làm",
+      "type": "",
+      "chapters": 12,
+      "summary": "Giang Dục bất ngờ được kết nối với một hệ thống xuyên không. Và nhiệm vụ của hắn là phá trinh của những chàng thẳng nam.",
+      "link": "",
+      "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h2zsz_kkoz.jpg",
+      "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h31bo_1q6g.epub",
+      "epubName": "[ĐM_CAOH] HÀNH TRÌNH PHÁ TRINH - an11162.epub",
+      "epubSize": 99976,
+      "added": 1798111372654,
+      "sample": false,
+      "id": "st_my1h32paj523"
     }
   ]
 }
