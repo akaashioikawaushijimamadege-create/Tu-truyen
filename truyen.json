@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T10:51:57.377Z",
+  "updatedAt": "2026-12-24T10:52:57.045Z",
   "totalStories": 180,
   "stories": [
     {
@@ -7053,30 +7053,42 @@
       "title": "[CAO H/SONG TÍNH] Chú Ơi Đến Đây Đi",
       "author": "XiaoXiao_88",
       "tags": [
-        "Thần tiên",
+        "1×1",
+        "he",
+        "Hiện đại",
         "Nhẹ nhàng",
-        "Tổng giám đốc",
-        "bl",
-        "caoh",
-        "dammy",
-        "hiệnđại",
-        "hnặng",
-        "hvan",
-        "songtính",
-        "thôtục",
-        "đammỹ"
+        "lãng mạn",
+        "Cao H",
+        "thô tục",
+        "trôn có lài",
+        "H văn"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "1×1",
+        "he",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "lãng mạn",
+        "Cao H"
+      ],
+      "tagsWarn": [
+        "thô tục",
+        "trôn có lài",
+        "H văn"
+      ],
+      "status": "Đã làm xong",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 11,
-      "summary": "Thể loại: BL, song tính, cao H, niên thượng, thô tục\n\nTruyện mình viết ra hoàn toàn hư cấu và phi logic, trong truyện có sử dụng các từ ngữ THÔ TỤC thuần Việt. Dưới 18 có thể vào xem nhưng chủ nhà sẽ không chịu trách nhiệm.\n\nGiới thiệu: Đứa cháu dâm đãng và ông chú gian manh",
       "link": "",
+      "summary": "Thể loại: BL, song tính, cao H, niên thượng, thô tục\n\nTruyện mình viết ra hoàn toàn hư cấu và phi logic, trong truyện có sử dụng các từ ngữ THÔ TỤC thuần Việt. Dưới 18 có thể vào xem nhưng chủ nhà sẽ không chịu trách nhiệm.\n\nGiới thiệu: Đứa cháu dâm đãng và ông chú gian manh",
+      "added": 1797511709323,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxrk250z_9kxj.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxrk265g_cwma.epub",
       "epubName": "[CAO H_SONG TÍNH] Chú Ơi Đến Đây Đi - XiaoXiao_88.epub",
       "epubSize": 86868,
-      "added": 1797511709323,
-      "sample": false,
       "id": "st_mxrk27ij0dd8"
     },
     {
