@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:52:30.405Z",
+  "updatedAt": "2026-12-24T11:53:19.098Z",
   "totalStories": 246,
   "stories": [
     {
@@ -6150,7 +6150,8 @@
         "he",
         "oe",
         "sản nhũ",
-        "Song tính"
+        "Chủ công",
+        "trôn có lài"
       ],
       "tagsMain": [
         "NP",
@@ -6159,10 +6160,11 @@
         "oe"
       ],
       "tagsRel": [
-        "sản nhũ"
+        "sản nhũ",
+        "Chủ công"
       ],
       "tagsWarn": [
-        "Song tính"
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
