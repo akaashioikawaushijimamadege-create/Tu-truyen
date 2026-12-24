@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:02:00.504Z",
+  "updatedAt": "2026-12-24T11:03:00.946Z",
   "totalStories": 180,
   "stories": [
     {
@@ -6783,23 +6783,38 @@
       "title": "[BL25+] Ngài Ý và cậu quản gia đáng yêu của ngài ấy",
       "author": "thexanhreuuu",
       "tags": [
-        "Linh hồn",
-        "Chiếm hữu",
+        "he",
+        "1×1",
+        "Hiện đại",
         "Nhẹ nhàng",
-        "Bác sĩ",
+        "hắc bang",
+        "Chiếm hữu",
         "Tra tấn"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "he",
+        "1×1",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "hắc bang"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Tra tấn"
+      ],
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
+      "sample": false,
       "chapters": 0,
-      "summary": "TÁC GIẢ: NONAME\nĐộ dài: 15 chương + 1 bonus\nĐÃ CÓ PER 🌹\n\nThể loại: BL, ngọt sủng, niên thượng (35 x 23), liên giới tính, sex 25+, hai bên thích nhau.\n\nÔng chủ đạo mạo đen tối biến thái công x bé quản gia liên giới tính đáng iu damdang thụ\n\nTruyện không nội dung không bối cảnh, có cũng chỉ làm nền để ngài Ý chơi 7749 trò biến thái với cậu quản gia. Đề nghị đọc truyện dùng thận không dùng não, củm ơn.",
       "link": "",
+      "summary": "TÁC GIẢ: NONAME\nĐộ dài: 15 chương + 1 bonus\nĐÃ CÓ PER 🌹\n\nThể loại: BL, ngọt sủng, niên thượng (35 x 23), liên giới tính, sex 25+, hai bên thích nhau.\n\nÔng chủ đạo mạo đen tối biến thái công x bé quản gia liên giới tính đáng iu damdang thụ\n\nTruyện không nội dung không bối cảnh, có cũng chỉ làm nền để ngài Ý chơi 7749 trò biến thái với cậu quản gia. Đề nghị đọc truyện dùng thận không dùng não, củm ơn.",
+      "added": 1797511654596,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxrk0y69_x43l.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxrk0zl4_01tq.epub",
       "epubName": "[BL25+] Ngài Ý và cậu quản gia đáng yêu của ngài ấy - thexanhreuuu.epub",
       "epubSize": 117557,
-      "added": 1797511654596,
-      "sample": false,
       "id": "st_mxrk11acpv9h"
     },
     {
