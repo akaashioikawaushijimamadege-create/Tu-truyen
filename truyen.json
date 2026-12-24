@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:44:21.584Z",
+  "updatedAt": "2026-12-24T11:45:17.479Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8014,28 +8014,44 @@
       "title": "[ĐM/CAOH] HÀNH TRÌNH PHÁ TRINH",
       "author": "an11162",
       "tags": [
-        "Nhẹ nhàng",
         "Xuyên không",
         "Hệ thống",
-        "Giảng viên",
-        "caoh",
-        "chủcông",
-        "hỗcông",
-        "mỹthụ",
-        "songtính",
-        "thôtục"
+        "Chủ công",
+        "1×1",
+        "np",
+        "vô hạn lưu",
+        "khẩu vị nặng",
+        "H văn",
+        "thô tục",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "Xuyên không",
+        "Hệ thống",
+        "Chủ công",
+        "1×1",
+        "np",
+        "vô hạn lưu"
+      ],
+      "tagsRel": [
+        "khẩu vị nặng"
+      ],
+      "tagsWarn": [
+        "H văn",
+        "thô tục",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 12,
-      "summary": "Giang Dục bất ngờ được kết nối với một hệ thống xuyên không. Và nhiệm vụ của hắn là phá trinh của những chàng thẳng nam.",
       "link": "",
+      "summary": "Giang Dục bất ngờ được kết nối với một hệ thống xuyên không. Và nhiệm vụ của hắn là phá trinh của những chàng thẳng nam.",
+      "added": 1798111372654,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h2zsz_kkoz.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h31bo_1q6g.epub",
       "epubName": "[ĐM_CAOH] HÀNH TRÌNH PHÁ TRINH - an11162.epub",
       "epubSize": 99976,
-      "added": 1798111372654,
-      "sample": false,
       "id": "st_my1h32paj523"
     },
     {
