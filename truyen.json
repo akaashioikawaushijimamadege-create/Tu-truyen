@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:39:20.277Z",
+  "updatedAt": "2026-12-24T11:40:11.479Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8609,31 +8609,48 @@
       "title": "[Song Tính/DM] Ngắn",
       "author": "caphemuoinhomnhom",
       "tags": [
+        "oe",
+        "1×1",
+        "np",
+        "he",
+        "Hiện đại",
         "Nhẹ nhàng",
-        "Bỏ trốn",
+        "khẩu vị nặng",
         "Thô tục",
-        "21",
-        "htuc",
-        "hvan",
-        "loanluân",
         "ntr",
-        "short",
-        "songtính",
-        "sẽ",
-        "tonghop",
-        "vụngtrom"
+        "H văn",
+        "trôn có lài",
+        "vườntrường"
+      ],
+      "tagsMain": [
+        "oe",
+        "1×1",
+        "np",
+        "he",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "khẩu vị nặng"
+      ],
+      "tagsWarn": [
+        "Thô tục",
+        "ntr",
+        "H văn",
+        "trôn có lài",
+        "vườntrường"
       ],
       "status": "Đang làm",
-      "type": "",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 0,
-      "summary": "1 số mẩu truyện ngẫu hứng, tục nha mấy mom lưu ý nha tr!!\n\nH tục, trôn có lài và vứt não xin cân nhắc trc khi đọc!",
       "link": "",
+      "summary": "1 số mẩu truyện ngẫu hứng, tục nha mấy mom lưu ý nha tr!!\n\nH tục, trôn có lài và vứt não xin cân nhắc trc khi đọc!",
+      "added": 1798111512822,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h607r_tnmi.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h61me_1t48.epub",
       "epubName": "[Song Tính_DM] Ngắn - caphemuoinhomnhom.epub",
       "epubSize": 59400,
-      "added": 1798111512822,
-      "sample": false,
       "id": "st_my1h62uuve0d"
     },
     {
