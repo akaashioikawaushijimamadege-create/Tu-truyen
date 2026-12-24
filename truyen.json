@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:33:33.832Z",
+  "updatedAt": "2026-12-24T11:34:56.230Z",
   "totalStories": 248,
   "stories": [
     {
@@ -7595,32 +7595,40 @@
       "title": "[ĐM/NTR/Tục] Thầy Dạy Nhảy Và Anh Chồng May Mắn",
       "author": "Yunineee",
       "tags": [
-        "Quỷ",
-        "Yêu quái",
-        "Hồ ly",
+        "oe",
+        "he",
+        "1×1",
+        "Hiện đại",
         "Tội lỗi",
-        "Đối thủ",
         "Nhẹ nhàng",
-        "Hệ thống",
-        "Ngược",
-        "côngngoạitình",
-        "dammy",
         "ntr",
-        "thôtục",
-        "xuatquy",
-        "đammỹ"
+        "trôn có lài"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "oe",
+        "he",
+        "1×1",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "Tội lỗi",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [
+        "ntr",
+        "trôn có lài"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 2,
-      "summary": "Trích 1 phần phiên ngoại của bộ Lão công đội nón xanh cho tôi",
       "link": "",
+      "summary": "Trích 1 phần phiên ngoại của bộ Lão công đội nón xanh cho tôi",
+      "added": 1798111269161,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h0s4x_zl11.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h0te8_jhrr.epub",
       "epubName": "[ĐM_NTR_Tục] Thầy Dạy Nhảy Và Anh Chồng May Mắn - Yunineee.epub",
       "epubSize": 75676,
-      "added": 1798111269161,
-      "sample": false,
       "id": "st_my1h0uuhq3vy"
     },
     {
