@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:03:00.946Z",
+  "updatedAt": "2026-12-24T11:04:30.577Z",
   "totalStories": 180,
   "stories": [
     {
@@ -6478,25 +6478,44 @@
       "title": "[ Song Tính, Cao H, Thô Tục ] Dục Vọng Câm Lặng",
       "author": "Lynglig",
       "tags": [
-        "Chiếm hữu",
-        "Bác sĩ",
+        "np",
         "1×1",
-        "dammy",
+        "he",
+        "oe",
+        "Hiện đại",
         "futa",
-        "ngọt",
-        "thôtục"
+        "Thô tục",
+        "Chiếm hữu",
+        "trôn có lài",
+        "H văn"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "np",
+        "1×1",
+        "he",
+        "oe",
+        "Hiện đại"
+      ],
+      "tagsRel": [
+        "futa",
+        "Thô tục"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "trôn có lài",
+        "H văn"
+      ],
+      "status": "Đã làm xong",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 0,
-      "summary": "Thể loại: futa, cao H, thô tục ngọt, HE\n10 chương mỗi chương 1 chỗ play",
       "link": "",
+      "summary": "Thể loại: futa, cao H, thô tục ngọt, HE\n10 chương mỗi chương 1 chỗ play",
+      "added": 1797511591011,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxrjzl4c_qpgb.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxrjzmmx_qn1x.epub",
       "epubName": "[ Song Tính, Cao H, Thô Tục ] Dục Vọng Câm Lặng - Lynglig.epub",
       "epubSize": 71375,
-      "added": 1797511591011,
-      "sample": false,
       "id": "st_mxrjzo83kjku"
     },
     {
