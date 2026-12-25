@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:44:24.114Z",
+  "updatedAt": "2026-12-25T06:50:11.400Z",
   "totalStories": 246,
   "stories": [
     {
@@ -9269,34 +9269,42 @@
       "title": "[ĐM -EDIT] Hệ thống thu gom quả phu - Lam - Wattpad",
       "author": "lamlam28701",
       "tags": [
-        "Quỷ",
-        "Hồ ly",
-        "Rồng",
-        "Cố chấp",
-        "Bạch nguyệt quang",
-        "Nhẹ nhàng",
         "Hệ thống",
-        "Ngụy trang",
+        "HE",
+        "1×1",
+        "Nhẹ nhàng",
         "Cổ đại",
         "Hiện đại",
         "Tương lai",
         "Cung đấu",
-        "Lịch sử",
+        "Thô tục"
+      ],
+      "tagsMain": [
+        "Hệ thống",
         "HE",
-        "Diễn viên",
+        "1×1"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "Hiện đại",
+        "Tương lai",
+        "Cung đấu"
+      ],
+      "tagsWarn": [
         "Thô tục"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 39,
-      "summary": "CẢNH BÁO REUP!!!\nDưới dây là trang web reup truyện chưa qua sự đồng ý của mình.\nhttps://truyen.buitrieu.com/doc-truyen/dm-edit-he-thong-thu-gom-qua-phu-201817745.html\nhttps://img.wattpad.com/1bb2fe8d7d9b371051b5292ed9aff7bd91dbbb50/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f776174747061642d6d656469612d736572766963652f53746f7279496d6167652f4b44744e336e596a37594a4636513d3d2d383636383739323533",
       "link": "",
+      "summary": "",
+      "added": 1798111608475,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h813j_w92u.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h82en_8ab5.epub",
       "epubName": "[ĐM -EDIT] Hệ thống thu gom quả phu - Lam - Wattpad - lamlam28701.epub",
       "epubSize": 697672,
-      "added": 1798111608475,
-      "sample": false,
       "id": "st_my1h84nvstnp"
     },
     {
