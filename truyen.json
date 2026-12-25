@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:43:06.062Z",
+  "updatedAt": "2026-12-25T12:44:11.444Z",
   "totalStories": 246,
   "stories": [
     {
@@ -187,24 +187,42 @@
       "title": "Xuyên Thành Vú Em (Hoàn)",
       "author": "Vô Quan Phong Nguyệt",
       "tags": [
+        "1v1",
+        "HE",
         "Nhẹ nhàng",
         "Cổ đại",
-        "Thô tục",
-        "Tiếp xúc thân mật",
-        "1v1",
-        "trôn có lài",
         "có sữa",
         "Xuyên Việt",
+        "Thô tục",
+        "Tiếp xúc thân mật",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "1v1",
         "HE"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "có sữa",
+        "Xuyên Việt"
+      ],
+      "tagsWarn": [
+        "Thô tục",
+        "Tiếp xúc thân mật",
+        "trôn có lài"
       ],
       "status": "Đã làm xong",
       "type": "Đam mỹ",
       "sample": false,
       "chapters": 25,
       "link": "https://bevitngudong.wordpress.com/xuyen-thanh-vu-em-chua-hoan/",
-      "summary": "",
+      "summary": "Cố Viễn là một đại thiếu gia cành vàng lá ngọc được gia đình nuông chiều của thế kỷ 21.\n\nBỗng một ngày nào đó, cậu xuyên qua một triều đại nghèo nàn, thay tỷ bán mình vào vương phủ trở thành vú em.\n\nKhi cậu mơ màng tỉnh dậy vì bộ ngực đau đớn một cách bất thường, thì thấy một nha hoàn mặc bộ xiêm y màu xanh lá đứng ở mép giường, nàng lễ phép nói: “Cố vú em, Vương gia đang ở phòng ngủ chờ ngài, mời ngài tắm rửa sạch sẽ rồi qua đó.”\n\nCố Viễn:?\n\nĐi cái quần què!\n\nChuồn lẹ!\n\n***\n\nLận Kính Trầm là một vương gia mang tiếng ác đồn xa của triều Đại Kinh, cơ thể hắn bị trúng độc, độc này chỉ có thể giải bằng cách bú sữa của đàn bà.\n\nLão quản gia tốn công tìm cho hắn một tên vú em, nhưng đều bị Lận Kính Trầm đỏ bừng mắt phất tay đuổi ra ngoài, “Cho dù có chết! Bổn vương tuyệt đối sẽ không chịu uy hiếp từ đám gian thần đó! Chịu nhục nhã bị bọn chúng giẫm đạp!”\n\n“Báo! Vương gia! Bắt được một tên vú em đang trèo tường muốn chạy trốn khỏi vương phủ!”\n\nLận Kính Trầm ngẩng đầu thì thấy, là một thiếu niên thanh tú trắng nõn, trên khuôn mặt nhỏ nhắn có vài vệt tro đen, đôi mắt vừa trong vừa sáng, bướng bỉnh giống như một con bò nhỏ, hai mắt rưng rưng trừng mắt nhìn hắn.\n\nTừng tế bào máu trong cơ thể bị độc tố dày vò làm hắn đau đớn khôn nguôi, hắn thong thả hỏi: “….. Ngươi vừa nói gì, hắn là ai?”\n\n“Báo cáo, là vú em của ngài.”\n\n***\n\nBan đầu:\n\nLận Kính Trầm: Dù bổn vương có chết, cũng nhất định sẽ không ——\n\nSau đó:\n\nCố Viễn nhỏ giọng nức nở, “Núm vú bị cắn hư rồi, đau quá, huhu —— ngài nhẹ một chút.”",
       "added": 1797173776877,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlyv3on_hpkd.jpg",
+      "epub": "",
+      "epubName": "",
+      "epubSize": 0,
       "id": "st_mxlyv565hja0"
     },
     {
