@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T05:34:15.019Z",
+  "updatedAt": "2026-12-25T05:35:50.932Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8890,31 +8890,48 @@
       "title": "[SONG TÍNH/THÔ TỤC] Người Câm - Nhất Cá Cảnh Trực Đích QJF",
       "author": "Bay_acc",
       "tags": [
-        "Thần tiên",
-        "Tội lỗi",
-        "Y thuật",
+        "Câm",
+        "cổ đại",
+        "1×1",
+        "he",
         "Tự ti",
         "Nhẹ nhàng",
+        "tráng thụ",
+        "vú bự",
         "Chiếm hữu",
         "Ép buộc",
-        "dammy",
-        "hvan",
-        "mỹnhâncông",
-        "songtính",
-        "thôtục",
-        "trángthụ"
+        "thô tục",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "Câm",
+        "cổ đại",
+        "1×1",
+        "he"
+      ],
+      "tagsRel": [
+        "Tự ti",
+        "Nhẹ nhàng",
+        "tráng thụ",
+        "vú bự"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Ép buộc",
+        "thô tục",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 4,
-      "summary": "Tên truyện: Người Câm\nTác giả: Nhất Cá Cảnh Trực Đích QJF\n-----\nNgạo kiều độc miệng mỹ nhân công x song tính vú bự người câm thụ. (Tráng thụ, thụ da đen.)\n\nChuyện về mỹ nhân ngoan độc bức gian người câm thành thật đáng thương.\n-----\nThứ nhất, tui không phải editor, chỉ đơn giản là đọc xong thích bộ này nên đăng lên đây rồi chỉnh sửa câu cú lại tí cho dễ đọc thôi, khẩu vị của tui thích tục nên ghi lại cũng tục.\n\nTui không phải editor, không phải editor, không phải editor!!!! Chuyện quan trọng nhắc ba lần!!!\n\nThứ hai, miệng công rất tục, đẹp mà miệng tiện dữ lắm nên ai không đọc được thì suy nghĩ khi nhảy.",
       "link": "",
+      "summary": "Tên truyện: Người Câm\nTác giả: Nhất Cá Cảnh Trực Đích QJF\n-----\nNgạo kiều độc miệng mỹ nhân công x song tính vú bự người câm thụ. (Tráng thụ, thụ da đen.)\n\nChuyện về mỹ nhân ngoan độc bức gian người câm thành thật đáng thương.\n-----\nThứ nhất, tui không phải editor, chỉ đơn giản là đọc xong thích bộ này nên đăng lên đây rồi chỉnh sửa câu cú lại tí cho dễ đọc thôi, khẩu vị của tui thích tục nên ghi lại cũng tục.\n\nTui không phải editor, không phải editor, không phải editor!!!! Chuyện quan trọng nhắc ba lần!!!\n\nThứ hai, miệng công rất tục, đẹp mà miệng tiện dữ lắm nên ai không đọc được thì suy nghĩ khi nhảy.",
+      "added": 1798111543464,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h6njk_iwfz.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h6p2y_4ysl.epub",
       "epubName": "[SONG TÍNH_THÔ TỤC] Người Câm - Nhất Cá Cảnh Trực Đích QJF - Bay_acc.epub",
       "epubSize": 76606,
-      "added": 1798111543464,
-      "sample": false,
       "id": "st_my1h6qi006ly"
     },
     {
