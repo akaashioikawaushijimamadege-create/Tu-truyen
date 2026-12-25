@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:24:40.452Z",
+  "updatedAt": "2026-12-25T06:25:31.169Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8588,28 +8588,44 @@
       "title": "[Song tính, Thô tục] Tập hợp Oneshot",
       "author": "anthitkhongcotoi",
       "tags": [
+        "1×1",
+        "np",
+        "oe",
+        "he",
+        "Hiện đại",
+        "cổ đại",
+        "Tương lai",
         "Nhân thú",
         "Nhẹ nhàng",
-        "Tương lai",
-        "Showbiz",
-        "Diễn viên",
-        "Bỏ trốn",
-        "caoh",
-        "songtính",
-        "thôtục",
-        "đammỹ"
+        "trôn có lài"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "1×1",
+        "np",
+        "oe",
+        "he",
+        "Hiện đại",
+        "cổ đại",
+        "Tương lai"
+      ],
+      "tagsRel": [
+        "Nhân thú",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [
+        "trôn có lài"
+      ],
+      "status": "Đã làm xong",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 0,
-      "summary": "Tác giả: Ăn Thịt Vô Tội\n\nThể loại: Đam mỹ, tập hợp nhiều đoản văn, cao H, song tính, THÔ TỤC.\n\nĐây là tổng hợp các đoản H được chủ nhà hít cần viết ra để thỏa mãn đam mê biến thái của mình là chính. \n\nToàn văn sử dụng rất nhiều từ ngữ thô tục, ai không nuốt nổi mời lặng lẽ rời đi đừng nói lời cay đắng~",
       "link": "",
+      "summary": "Tác giả: Ăn Thịt Vô Tội\n\nThể loại: Đam mỹ, tập hợp nhiều đoản văn, cao H, song tính, THÔ TỤC.\n\nĐây là tổng hợp các đoản H được chủ nhà hít cần viết ra để thỏa mãn đam mê biến thái của mình là chính. \n\nToàn văn sử dụng rất nhiều từ ngữ thô tục, ai không nuốt nổi mời lặng lẽ rời đi đừng nói lời cay đắng~",
+      "added": 1798111464554,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h4ylv_2tcc.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h4zv8_3us8.epub",
       "epubName": "[Song tính, Thô tục] Tập hợp Oneshot - anthitkhongcotoi.epub",
       "epubSize": 76600,
-      "added": 1798111464554,
-      "sample": false,
       "id": "st_my1h51m29rym"
     },
     {
