@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T05:32:20.742Z",
+  "updatedAt": "2026-12-25T05:33:25.132Z",
   "totalStories": 246,
   "stories": [
     {
@@ -9776,35 +9776,52 @@
       "title": "[Thô tục/Song/nhiều CP] Nhân Thê Tình Sự",
       "author": "LewdError",
       "tags": [
-        "Hồ ly",
-        "Linh hồn",
-        "Hôn nhân",
-        "Trung niên",
-        "Nhẹ nhàng",
         "Ngụy trang",
         "Ngược",
         "Hài hước",
-        "Cổ đại",
-        "Bác sĩ",
+        "np",
+        "1×1",
+        "Hiện đại",
+        "cổ đại",
+        "Trung niên",
+        "Nhẹ nhàng",
         "Tra tấn",
         "Thô tục",
-        "caoh",
-        "dammy",
-        "danmei",
-        "songtính",
-        "thôtục"
+        "trôn có lài",
+        "H văn",
+        "khẩu vị nặng"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Ngụy trang",
+        "Ngược",
+        "Hài hước",
+        "np",
+        "1×1",
+        "Hiện đại",
+        "cổ đại"
+      ],
+      "tagsRel": [
+        "Trung niên",
+        "Nhẹ nhàng"
+      ],
+      "tagsWarn": [
+        "Tra tấn",
+        "Thô tục",
+        "trôn có lài",
+        "H văn",
+        "khẩu vị nặng"
+      ],
+      "status": "Đã làm xong",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Tác giả: Viễn Thượng Bạch Vân Gian\n\nNày tác phẩm liệt vào hạn chế cấp, không đầy 18 tuổi chi người đọc không được đọc.\n\nThịt văn hợp tập, chịu toàn bộ là song tính, hiện đại cổ đại đều có, độc nhất vô nhị phát biểu hải đường văn hóa trang web, thỉnh duy trì chính bản, cảm ơn ( *^▽^* )\n\nTam quan bất chính, thích nhất viết ntr nhân thê hệ liệt, xin đừng nhân thân công kích, cảm ơn bút tâm.",
       "link": "",
+      "summary": "Tác giả: Viễn Thượng Bạch Vân Gian\n\nNày tác phẩm liệt vào hạn chế cấp, không đầy 18 tuổi chi người đọc không được đọc.\n\nThịt văn hợp tập, chịu toàn bộ là song tính, hiện đại cổ đại đều có, độc nhất vô nhị phát biểu hải đường văn hóa trang web, thỉnh duy trì chính bản, cảm ơn ( *^▽^* )\n\nTam quan bất chính, thích nhất viết ntr nhân thê hệ liệt, xin đừng nhân thân công kích, cảm ơn bút tâm.",
+      "added": 1798111723478,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1hahiu_5h4m.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1haitm_9o8q.epub",
       "epubName": "[Thô tục_Song_nhiều CP] Nhân Thê Tình Sự - LewdError.epub",
       "epubSize": 2145691,
-      "added": 1798111723478,
-      "sample": false,
       "id": "st_my1haleec4mi"
     },
     {
