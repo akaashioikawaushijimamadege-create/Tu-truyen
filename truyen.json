@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:56:36.128Z",
+  "updatedAt": "2026-12-25T06:58:47.625Z",
   "totalStories": 246,
   "stories": [
     {
@@ -257,14 +257,34 @@
       "tags": [
         "Hệ thống",
         "Hài hước",
+        "1v1",
         "Cổ đại",
         "Hiện đại",
         "Dân quốc",
         "Mạt thế",
         "Vườn trường",
         "Đô thị",
-        "1v1",
-        "Cao H"
+        "CV",
+        "Cao H",
+        "thô tục"
+      ],
+      "tagsMain": [
+        "Hệ thống",
+        "Hài hước",
+        "1v1"
+      ],
+      "tagsRel": [
+        "Cổ đại",
+        "Hiện đại",
+        "Dân quốc",
+        "Mạt thế",
+        "Vườn trường",
+        "Đô thị",
+        "CV"
+      ],
+      "tagsWarn": [
+        "Cao H",
+        "thô tục"
       ],
       "status": "Đã làm xong",
       "type": "Đam mỹ",
@@ -274,6 +294,9 @@
       "summary": "Văn Ngọc Thư là giới giải trí nổi danh thanh quý công tử, kỹ thuật diễn hảo, tác phong thân sĩ, đáng tiếc một hồi ngoài ý muốn bất hạnh gặp nạn, bị hệ thống quải đi các loại thời xưa ngôn tình thế giới làm nhiệm vụ, vả mặt ngược tra liêu nam chủ.\n\nNhặt được hảo ký chủ hệ thống mỹ tư tư: Ngươi có cái gì yêu cầu, ta đều có thể thỏa mãn ngươi, sống lại cũng đúng.\n\nĐược xưng thanh quý công tử chịu bang kỉ cho nó quỳ, nước mắt lưng tròng: \"Ta liền một cái yêu cầu, chỉ cần có thể đem ta di động kia hơn một trăm G xóa, đừng nói 996, 007 ta đều làm!\"\n\nHệ thống:????\n\nTan xương nát thịt hồn không sợ, muốn lưu trong sạch ở nhân gian!\n\nTổng chịu tỷ muội văn, ngụy cưỡng chế, liêu thẳng nam nam chủ\n\nNữ chính nhân vật có tốt có xấu.",
       "added": 1797173786915,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlyvble_1jzr.jpg",
+      "epub": "",
+      "epubName": "",
+      "epubSize": 0,
       "id": "st_mxlyvcwz7ero"
     },
     {
