@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:22:38.932Z",
+  "updatedAt": "2026-12-25T06:22:46.414Z",
   "totalStories": 246,
   "stories": [
     {
@@ -1612,17 +1612,32 @@
       "title": "[SONG TÍNH/THÔ TỤC/ABO/AB]Chiếm đoạt người thành thật",
       "author": "gangsterhomiee",
       "tags": [
-        "Đam mỹ",
+        "1v1",
+        "HE",
         "Nguyên sang",
         "Hiện đại",
         "Xuyên nhanh",
-        "Ép yêu",
         "mang thai",
         "ABO",
-        "trôn có lài",
         "H văn",
+        "Ép yêu",
+        "trôn có lài"
+      ],
+      "tagsMain": [
         "1v1",
         "HE"
+      ],
+      "tagsRel": [
+        "Nguyên sang",
+        "Hiện đại",
+        "Xuyên nhanh",
+        "mang thai",
+        "ABO",
+        "H văn"
+      ],
+      "tagsWarn": [
+        "Ép yêu",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
