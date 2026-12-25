@@ -497,7 +497,7 @@
     { terms: ['đa công', 'đa thụ', 'hậu cung', '3p', '4p', 'nhiều người', 'tam giác', 'tứ giác', 'nhiều công'], tags: ['np'] },
 
     // Cảnh báo & 18+ (cho cả nhu cầu tìm lẫn nhu cầu loại trừ "không 18+")
-    { terms: ['18+', 'r18', 'nsfw', 'smut', 'cao h', 'h+', 'có thịt', 'xôi thịt', 'cảnh nóng', 'cảnh h', 'nóng bỏng', 'người lớn', 'đam h', 'sếch', 'sex', 'đụ', 'thịt nhiều', 'nhiều thịt'], tags: SENSITIVE_EXPLICIT_TAGS, isOr: true, isSensitiveBundle: true },
+    { terms: ['18+', 'r18', 'nsfw', 'smut', 'cao h', 'h+', 'có thịt', 'xôi thịt', 'cảnh nóng', 'cảnh h', 'nóng bỏng', 'người lớn', 'đam h', 'sếch', 'sex', 'đụ', 'thịt nhiều', 'nhiều thịt', 'trôn có lài', 'song tính'], tags: SENSITIVE_EXPLICIT_TAGS, isOr: true, isSensitiveBundle: true },
     { terms: ['bạo lực', 'đánh đập', 'giết chóc', 'máu me', 'kinh tởm', 'đẫm máu', 'chặt chém', 'gore'], tags: ['bạo lực', 'máu me'], isOr: true },
     { terms: ['cưỡng chế', 'ép buộc', 'cưỡng bức', 'cưỡng ép', 'cưỡng thủ hào đoạt', 'rape', 'hiếp', 'bức hiếp', 'non-con', 'xâm hại', 'dubcon'], tags: ['ép buộc', 'ép yêu', 'công rape thụ', 'xâm hại tình dục'], isOr: true },
     { terms: ['giam cầm', 'bắt cóc', 'nhốt', 'giam lỏng', 'cầm tù', 'xích'], tags: ['giam cầm', 'bắt cóc', 'ngục tù'], isOr: true },
