@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T05:30:05.528Z",
+  "updatedAt": "2026-12-25T05:31:28.479Z",
   "totalStories": 246,
   "stories": [
     {
@@ -6449,29 +6449,48 @@
       "title": "[ SONG TÍNH /5P ] GIAO DỊCH TIỀN SẮC ( chương bị thiếu )",
       "author": "cHn929",
       "tags": [
-        "Chiếm hữu",
+        "np",
+        "he",
+        "Hiện đại",
+        "Tương lai",
         "Hôn nhân",
+        "tội lỗi",
+        "thụ tồi",
+        "Chiếm hữu",
         "Bạo lực",
         "Ép buộc",
         "Tra tấn",
-        "hdày",
-        "hnặng",
-        "hvan",
+        "trôn có lài"
+      ],
+      "tagsMain": [
         "np",
-        "songtính",
-        "thôtục"
+        "he",
+        "Hiện đại",
+        "Tương lai"
+      ],
+      "tagsRel": [
+        "Hôn nhân",
+        "tội lỗi",
+        "thụ tồi"
+      ],
+      "tagsWarn": [
+        "Chiếm hữu",
+        "Bạo lực",
+        "Ép buộc",
+        "Tra tấn",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 0,
-      "summary": "Mình có thích 1 bộ truyện song tính cực hay là GDTS. Truyện được Vườn nấm dịch trên wattpad á mn. Nhưng có một chương em thụ ẻm cọ trên dây mà mình đọc không thấy. Mình sẽ đăng cái chap bị thiếu lên wattpad để mình đọc được dễ hơn, bạn nào muốn đọc thì có thể vào đọc cho dễ.",
       "link": "",
+      "summary": "Mình có thích 1 bộ truyện song tính cực hay là GDTS. Truyện được Vườn nấm dịch trên wattpad á mn. Nhưng có một chương em thụ ẻm cọ trên dây mà mình đọc không thấy. Mình sẽ đăng cái chap bị thiếu lên wattpad để mình đọc được dễ hơn, bạn nào muốn đọc thì có thể vào đọc cho dễ.",
+      "added": 1797511584115,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxrjzg7f_dwmm.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxrjzhg1_fzqx.epub",
       "epubName": "[ SONG TÍNH _5P ] GIAO DỊCH TIỀN SẮC ( chương bị thiếu ) - cHn929.epub",
       "epubSize": 61383,
-      "added": 1797511584115,
-      "sample": false,
       "id": "st_mxrjziwjkjvs"
     },
     {
