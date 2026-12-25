@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:50:34.863Z",
+  "updatedAt": "2026-12-25T06:51:21.140Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8697,29 +8697,40 @@
       "title": "[DONE/ĐM/ST] Nông Phu Cùng Xà - Dạ Vũ Thu Đăng",
       "author": "bevitlangthang",
       "tags": [
-        "Quỷ",
-        "Yêu quái",
-        "Hồ ly",
-        "Mất trí nhớ",
-        "Hiểu lầm",
-        "Thanh mai trúc mã",
-        "Nhẹ nhàng",
         "Hài hước",
-        "Bắt cóc",
-        "Tra tấn",
-        "Thô tục"
+        "1×1",
+        "he",
+        "Nhẹ nhàng",
+        "nhân thú",
+        "2jj",
+        "Thô tục",
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "Hài hước",
+        "1×1",
+        "he"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "nhân thú",
+        "2jj"
+      ],
+      "tagsWarn": [
+        "Thô tục",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 41,
-      "summary": "Tên truyện: Nông Phu Cùng Xà\n\nTác giả: Dạ Vũ Thu Đăng\n\nEditor + Bìa: bevitlangthang\n\nConvert: Khoá luận tốt nghiệp được 9 điểm\n\nSố Chương: 41 + 8 Trứng Màu\n\nThể loại: Đam mỹ, cổ đại, tình cảm, h văn, thú nhân,  song jj công x song tính thụ, HE\n\nNhân vật chính: Hoài Tân x Lý Toàn\n         Sắc tình xà tinh công x ngốc manh nông phu thụ\n\nTình trạng: Chưa hoàn\n\n-6.11.22-\n\nVăn án:\n\nLý Toàn, nhũ danh là đại tráng, trên thực tế cậu  không quá cường tráng, ngược lại gầy teo và nhỏ nhắn.\n\n Tâm địa cậu thiện lương và đầu óc có hơi ngu ngốc, lúc tuyết rơi nhiều cậu cứu được một con rắn nhỏ trong đất mang về nhà, nào biết được con rắn này có chim vừa thô vừa cực to.\n\n\"Cứu mạng...... Đại Tiên...... Đừng, Đừng ăn ta......\"\n\n\"Không ăn ngươi cũng được, nhưng ngươi quấy rầy giấc ngủ của ta, nên bồi thường a?\"\n\n\"Được được, chỉ cần không ăn ta, ngươi muốn ta làm gì cũng được!\"\n\n\"Ta đây đành phải thao chết ngươi!\"\n\n\" Hả?!\"\n\n* BẢN EDIT THÔ TỤC.",
       "link": "",
+      "summary": "Tên truyện: Nông Phu Cùng Xà\n\nTác giả: Dạ Vũ Thu Đăng\n\nEditor + Bìa: bevitlangthang\n\nConvert: Khoá luận tốt nghiệp được 9 điểm\n\nSố Chương: 41 + 8 Trứng Màu\n\nThể loại: Đam mỹ, cổ đại, tình cảm, h văn, thú nhân,  song jj công x song tính thụ, HE\n\nNhân vật chính: Hoài Tân x Lý Toàn\n         Sắc tình xà tinh công x ngốc manh nông phu thụ\n\nTình trạng: Chưa hoàn\n\n-6.11.22-\n\nVăn án:\n\nLý Toàn, nhũ danh là đại tráng, trên thực tế cậu  không quá cường tráng, ngược lại gầy teo và nhỏ nhắn.\n\n Tâm địa cậu thiện lương và đầu óc có hơi ngu ngốc, lúc tuyết rơi nhiều cậu cứu được một con rắn nhỏ trong đất mang về nhà, nào biết được con rắn này có chim vừa thô vừa cực to.\n\n\"Cứu mạng...... Đại Tiên...... Đừng, Đừng ăn ta......\"\n\n\"Không ăn ngươi cũng được, nhưng ngươi quấy rầy giấc ngủ của ta, nên bồi thường a?\"\n\n\"Được được, chỉ cần không ăn ta, ngươi muốn ta làm gì cũng được!\"\n\n\"Ta đây đành phải thao chết ngươi!\"\n\n\" Hả?!\"\n\n* BẢN EDIT THÔ TỤC.",
+      "added": 1798111480785,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h5a6e_e41v.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h5bmx_pflx.epub",
       "epubName": "[DONE_ĐM_ST] Nông Phu Cùng Xà - Dạ Vũ Thu Đăng - bevitlangthang.epub",
       "epubSize": 419887,
-      "added": 1798111480785,
-      "sample": false,
       "id": "st_my1h5e4xc0ua"
     },
     {
