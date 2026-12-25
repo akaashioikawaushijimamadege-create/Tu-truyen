@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:16:08.602Z",
+  "updatedAt": "2026-12-25T11:17:05.112Z",
   "totalStories": 246,
   "stories": [
     {
@@ -419,17 +419,28 @@
       "tags": [
         "Hệ thống",
         "HE",
+        "Xuyên sách",
+        "1v1",
         "trôn có lài",
-        "có cảnh sếch",
+        "có cảnh sếch"
+      ],
+      "tagsMain": [
+        "Hệ thống",
+        "HE",
         "Xuyên sách",
         "1v1"
+      ],
+      "tagsRel": [],
+      "tagsWarn": [
+        "trôn có lài",
+        "có cảnh sếch"
       ],
       "status": "Đang làm",
       "type": "",
       "sample": false,
       "chapters": 7,
       "link": "",
-      "summary": "",
+      "summary": "Lý Từ xuyên thành vai lót đường độc ác cùng tên trong truyện Ta được ông xã yêu chiều hết mực theo thỏa thuận hệ thống để chữa bệnh, tìm đường về thế giới cũ và xử lý Giải Dĩ Thời.",
       "added": 1797174918765,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_mxlzjktx_eaxf.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_mxmwc93m_nd6s.epub",
