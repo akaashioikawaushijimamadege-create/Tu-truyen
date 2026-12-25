@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:50:11.400Z",
+  "updatedAt": "2026-12-25T06:50:34.863Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8757,28 +8757,42 @@
       "title": "Tuyển tập đam mỹ cao H",
       "author": "Kh_An26",
       "tags": [
-        "Quỷ",
+        "HE",
         "Hôn nhân",
         "Nhẹ nhàng",
         "Cổ đại",
         "Hiện đại",
         "Vườn trường",
-        "HE",
         "Bác sĩ",
-        "Tra tấn",
+        "caoh",
+        "Tra tấn"
+      ],
+      "tagsMain": [
+        "HE"
+      ],
+      "tagsRel": [
+        "Hôn nhân",
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "Hiện đại",
+        "Vườn trường",
+        "Bác sĩ",
         "caoh"
       ],
+      "tagsWarn": [
+        "Tra tấn"
+      ],
       "status": "Đang làm",
-      "type": "",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 0,
-      "summary": "H , cao H , H nặng",
       "link": "",
+      "summary": "H , cao H , H nặng",
+      "added": 1798111497630,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h5nwd_8b6a.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h5pd7_5eab.epub",
       "epubName": "Tuyển tập đam mỹ cao H - Kh_An26.epub",
       "epubSize": 220120,
-      "added": 1798111497630,
-      "sample": false,
       "id": "st_my1h5r4up00t"
     },
     {
