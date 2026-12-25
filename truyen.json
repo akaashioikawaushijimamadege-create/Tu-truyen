@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:40:16.995Z",
+  "updatedAt": "2026-12-25T06:40:36.339Z",
   "totalStories": 246,
   "stories": [
     {
@@ -10047,6 +10047,9 @@
       "title": "[FULL] Bi chich boi cap quy song sinh [SONG TÍNH, THÔ TỤC, 3P]",
       "author": "mmm141414",
       "tags": [
+        "he",
+        "Hiện đại",
+        "np",
         "Quỷ",
         "Cố chấp",
         "Mất trí nhớ",
@@ -10062,17 +10065,40 @@
         "Sextoy",
         "Tiếp xúc thân mật"
       ],
+      "tagsMain": [
+        "he",
+        "Hiện đại",
+        "np"
+      ],
+      "tagsRel": [
+        "Quỷ",
+        "Cố chấp",
+        "Mất trí nhớ",
+        "Đối thủ",
+        "Anh em song sinh",
+        "Chữa lành",
+        "Nhẹ nhàng",
+        "Tương lai"
+      ],
+      "tagsWarn": [
+        "Bỏ trốn",
+        "Chiếm hữu",
+        "Ép buộc",
+        "Tra tấn",
+        "Sextoy",
+        "Tiếp xúc thân mật"
+      ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 8,
-      "summary": "Trần Thiên Minh vào một ngày đẹp trời bỗng dưng bị bám theo bởi một cặp quỷ.\n\nTrời ơi hu hu em lạy anh wp :.....)))) Bị ảnh gõ một gậy sảng giữa đêm 🥲",
       "link": "",
+      "summary": "Trần Thiên Minh vào một ngày đẹp trời bỗng dưng bị bám theo bởi một cặp quỷ.\n\nTrời ơi hu hu em lạy anh wp :.....)))) Bị ảnh gõ một gậy sảng giữa đêm 🥲",
+      "added": 1798111746671,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1hb0l3_iqtp.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1hb1s3_xekk.epub",
       "epubName": "[FULL] Bi chich boi cap quy song sinh [SONG TÍNH, THÔ TỤC, 3P] - mmm141414.epub",
       "epubSize": 82266,
-      "added": 1798111746671,
-      "sample": false,
       "id": "st_my1hb3an4ibd"
     },
     {
