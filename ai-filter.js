@@ -1758,15 +1758,15 @@ CHỈ chọn tối đa 10 thẻ phù hợp nhất từ danh sách TAGS được 
 
   // ---- Render UI Thanh AI Lọc Truyện ----
   const PRESETS = [
-    { label: '🍵 Ngọt chữa lành', q: 'ngọt sủng chữa lành HE đã hoàn không ngược' },
-    { label: '😂 Hài giải trí', q: 'hài hước sảng văn HE không ngược' },
-    { label: '💍 Cưới trước yêu sau', q: 'cưới trước yêu sau hoặc hợp đồng hôn nhân' },
-    { label: '⚔️ Cổ đại tu tiên', q: 'cổ đại hoặc tiên hiệp hoặc tu chân' },
-    { label: '💔 Ngược sảng HE', q: 'ngược hoặc đường trộn thủy tinh HE' },
-    { label: '🎒 Vườn trường', q: 'vườn trường thanh xuân hoặc thanh mai trúc mã' },
-    { label: '🕵️ Trinh thám / Vô hạn', q: 'trinh thám hoặc vô hạn lưu hoặc kinh dị' },
-    { label: '⚡ Đoản văn (<35c)', q: 'đoản văn dưới 35 chương đã hoàn' },
-    { label: '🚫 Thanh thủy (không 18+)', q: 'thanh thủy nhẹ nhàng không 18+ không ngược' }
+    { label: 'Ngọt chữa lành', q: 'ngọt sủng chữa lành HE đã hoàn không ngược' },
+    { label: 'Hài giải trí', q: 'hài hước sảng văn HE không ngược' },
+    { label: 'Cưới trước yêu sau', q: 'cưới trước yêu sau hoặc hợp đồng hôn nhân' },
+    { label: ' Cổ đại tu tiên', q: 'cổ đại hoặc tiên hiệp hoặc tu chân' },
+    { label: 'Ngược sảng HE', q: 'ngược hoặc đường trộn thủy tinh HE' },
+    { label: 'Vườn trường', q: 'vườn trường thanh xuân hoặc thanh mai trúc mã' },
+    { label: 'Trinh thám / Vô hạn', q: 'trinh thám hoặc vô hạn lưu hoặc kinh dị' },
+    { label: 'Đoản văn (<35c)', q: 'đoản văn dưới 35 chương đã hoàn' },
+    { label: 'Thanh thủy (không 18+)', q: 'thanh thủy nhẹ nhàng không 18+ không ngược' }
   ];
 
   let lastResult = null;
