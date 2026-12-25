@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:58:47.625Z",
+  "updatedAt": "2026-12-25T06:58:57.308Z",
   "totalStories": 246,
   "stories": [
     {
@@ -222,21 +222,44 @@
       "title": "[Xuyên nhanh/NP] Quyển 1: Ở tổng thụ văn cướp lấy vai chính công",
       "author": "LewdError",
       "tags": [
-        "Pháo hôi",
-        "Trung niên",
-        "Nhẹ nhàng",
         "Hệ thống",
         "Ngụy trang",
         "Ngược",
         "Hài hước",
+        "np",
+        "Pháo hôi",
+        "Trung niên",
+        "Nhẹ nhàng",
         "Cổ đại",
         "Dân quốc",
         "Mạt thế",
         "Vườn trường",
         "Đô thị",
-        "np",
+        "H văn",
+        "CV",
+        "thô tục"
+      ],
+      "tagsMain": [
+        "Hệ thống",
+        "Ngụy trang",
+        "Ngược",
+        "Hài hước",
+        "np"
+      ],
+      "tagsRel": [
+        "Pháo hôi",
+        "Trung niên",
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "Dân quốc",
+        "Mạt thế",
+        "Vườn trường",
+        "Đô thị",
         "H văn",
         "CV"
+      ],
+      "tagsWarn": [
+        "thô tục"
       ],
       "status": "Đang làm",
       "type": "",
