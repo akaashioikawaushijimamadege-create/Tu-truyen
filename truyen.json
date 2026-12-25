@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:37:37.791Z",
+  "updatedAt": "2026-12-25T06:38:14.681Z",
   "totalStories": 246,
   "stories": [
     {
@@ -7733,30 +7733,48 @@
       "title": "SONG TÍNH | XUYÊN VÀO TRÒ CHƠI CUỒNG CƯỠNG HIẾP",
       "author": "meizangg",
       "tags": [
+        "Hệ thống",
+        "np",
         "Quỷ",
         "Tội lỗi",
         "Vạn nhân mê",
         "Đối thủ",
         "Chữa lành",
         "Nhẹ nhàng",
-        "Hệ thống",
         "Mạt thế",
         "Bạo lực",
         "Bắt cóc",
-        "np",
-        "songtính"
+        "trôn có lài"
+      ],
+      "tagsMain": [
+        "Hệ thống",
+        "np"
+      ],
+      "tagsRel": [
+        "Quỷ",
+        "Tội lỗi",
+        "Vạn nhân mê",
+        "Đối thủ",
+        "Chữa lành",
+        "Nhẹ nhàng",
+        "Mạt thế"
+      ],
+      "tagsWarn": [
+        "Bạo lực",
+        "Bắt cóc",
+        "trôn có lài"
       ],
       "status": "Đang làm",
       "type": "",
+      "sample": false,
       "chapters": 3,
-      "summary": "Bạch Du - cậu chàng song tính xinh đẹp bỗng dưng rơi vào trò chơi xuyên nhanh qua nhiều thế giới, đặc điểm chung là thế giới nào cậu cũng bị người người bắt nạt thê thảm.\nCậu đáng thương xoa chiếc bướm sưng húp, chưa kịp thở một hơi đã bị thứ gì khác đè lại hiếp rồi! Cứu với!",
       "link": "",
+      "summary": "Bạch Du - cậu chàng song tính xinh đẹp bỗng dưng rơi vào trò chơi xuyên nhanh qua nhiều thế giới, đặc điểm chung là thế giới nào cậu cũng bị người người bắt nạt thê thảm.\nCậu đáng thương xoa chiếc bướm sưng húp, chưa kịp thở một hơi đã bị thứ gì khác đè lại hiếp rồi! Cứu với!",
+      "added": 1798111284662,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h140o_boai.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h15d9_9cyw.epub",
       "epubName": "SONG TÍNH _ XUYÊN VÀO TRÒ CHƠI CUỒNG CƯỠNG HIẾP - meizangg.epub",
       "epubSize": 47028,
-      "added": 1798111284662,
-      "sample": false,
       "id": "st_my1h16t2mo53"
     },
     {
