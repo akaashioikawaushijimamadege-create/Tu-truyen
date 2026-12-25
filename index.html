@@ -394,7 +394,7 @@ details>.row{padding-bottom:8px}
       </button>
     </div>
     <div class="app-nav-right" id="navRightActions">
-      <button type="button" id="secRelockBtn" hidden title="Khóa lại nội dung nhạy cảm">🔒 Khóa khongtruyenba</button>
+      <button type="button" id="secRelockBtn" hidden title="Khóa lại nội dung nhạy cảm">🔒 Khóa 18+</button>
     </div>
   </div>
 </nav>
@@ -1516,7 +1516,7 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
     rememberHours: 12,
 
     enableSensitiveLock: true,
-    sensitivePassword: "khongtruyenba",
+    sensitivePassword: "18+",
     sensitiveTags: [
       ...(GROUPS["cưỡng chế"] || []),
       ...(GROUPS["nhạy cảm"] || []),
@@ -2994,16 +2994,25 @@ body.mode-bangtin .app-tab-count.hl-warn{color:#fcd34d}
 (() => {
 "use strict";
 const $h = id => document.getElementById(id);
-const SEV = { high: 0, med: 1, low: 2 }, SEV_LABEL = { all: "Tất cả", high: "Nghiêm trọng", med: "Cần bổ sung", low: "Nhẹ" };
+const SEV = { high: 0, med: 1, low: 2 }, SEV_LABEL = { all: "Tất cả", high: "Nghiêm trọng", med: "Cần bổ sung", low: "Nhẹ", done: "Đã xử lý" };
 let memo = null, sevFilter = "all", shown = 60;
+// Mục đã đánh dấu xong chỉ nhớ trên máy này (không ghi vào truyen.json). Nếu lỗi của truyện thay đổi, mục tự hiện lại.
+const DK = "TuTruyen_Health_Done"; let DONE = {};
+try { DONE = JSON.parse(localStorage.getItem(DK) || "{}") || {}; } catch (e) { DONE = {}; }
+const KK = "TuTruyen_Health_DoneKind"; let KIND = {}; // "fixed" = đã sửa xong, "skip" = không cần sửa
+try { KIND = JSON.parse(localStorage.getItem(KK) || "{}") || {}; } catch (e) { KIND = {}; }
+const saveDone = () => { try { localStorage.setItem(DK, JSON.stringify(DONE)); localStorage.setItem(KK, JSON.stringify(KIND)); } catch (e) {} memo = null; paint(); };
+const KIND_LABEL = { fixed: "✓ Đã sửa xong", skip: "🚫 Không cần sửa" };
+const mark = (s, sig, kind) => { DONE[s.id] = sig; KIND[s.id] = kind; saveDone(); toast((kind === "skip" ? "Đã bỏ qua “" : "Đã đánh dấu xong “") + (s.title || "truyện") + "”."); };
+const unmark = id => { delete DONE[id]; delete KIND[id]; saveDone(); };
 
 function health() {
   if (memo && memo.stories === stories) return memo.r;
   const valid = new Set(Object.values(GROUPS).flat().map(key)), cnt = new Map();
-  let total = 0, penalty = 0; const issues = [];
+  let total = 0, penalty = 0; const issues = [], doneList = [];
   stories.forEach(s => { total += Math.max(0, Number(s.chapters) || 0); const k = normTitle(s.title); if (k) cnt.set(k, (cnt.get(k) || 0) + 1); });
   stories.forEach(s => {
-    const why = [], tags = tagsOf(s), ch = Number(s.chapters) || 0; let sev = "low";
+    const why = [], tags = tagsOf(s), ch = Number(s.chapters) || 0; let sev = "low"; const before = penalty;
     const up = v => { if (SEV[v] < SEV[sev]) sev = v; };
     if (ch <= 0) { why.push("Thiếu số chương"); up("high"); penalty += 10; }
     if (!tags.length) { why.push("Chưa gắn tag"); up("high"); penalty += 10; }
@@ -3016,11 +3025,14 @@ function health() {
     if (!String(s.author || "").trim()) { why.push("Chưa có tác giả"); penalty += 1; }
     if (!coverUrl(s)) { why.push("Chưa có ảnh bìa"); penalty += 1; }
     if (s.status === "Đã làm xong" && ch > 0 && ch < 5) { why.push("Đánh dấu xong nhưng dưới 5 chương"); penalty += 2; }
-    if (why.length) issues.push({ s, sev, why });
+    if (why.length) {
+      const sig = why.join("|");
+      if (DONE[s.id] === sig) { penalty = before; doneList.push({ s, sev, why, sig, kind: KIND[s.id] === "skip" ? "skip" : "fixed" }); } else issues.push({ s, sev, why, sig });
+    }
   });
   issues.sort((a, b) => SEV[a.sev] - SEV[b.sev]);
   const max = Math.max(20, stories.length * 16);
-  const r = { total, issues, score: stories.length ? Math.max(0, Math.round(100 - penalty / max * 100)) : 100 };
+  const r = { total, issues, done: doneList, score: stories.length ? Math.max(0, Math.round(100 - penalty / max * 100)) : 100 };
   memo = { stories, r }; return r;
 }
 
@@ -3052,17 +3064,23 @@ function paint() {
   const card = (l, v, c) => el("div", { className: "hl-card" }, el("small", { textContent: l }), el("b", { textContent: v, style: c ? "color:" + c : "" }));
   stats.replaceChildren(card("Tổng số truyện", stories.length), card("Tổng số chương", r.total.toLocaleString("vi-VN")), card("Điểm sức khỏe kho", r.score + "%", col), card("Mục cần bổ sung", r.issues.length));
   filt.replaceChildren(...Object.entries(SEV_LABEL).map(([k, l]) => {
-    const n = k === "all" ? r.issues.length : r.issues.filter(i => i.sev === k).length;
+    const n = k === "all" ? r.issues.length : k === "done" ? r.done.length : r.issues.filter(i => i.sev === k).length;
     const b = el("button", { type: "button", className: "chip" + (sevFilter === k ? " in" : ""), textContent: l, onclick: () => { sevFilter = k; shown = 60; paint(); } }, el("small", { textContent: n }));
     b.setAttribute("aria-pressed", String(sevFilter === k)); return b;
   }));
-  const rows = r.issues.filter(i => sevFilter === "all" || i.sev === sevFilter);
+  const isDone = sevFilter === "done", rows = isDone ? r.done : r.issues.filter(i => sevFilter === "all" || i.sev === sevFilter);
   list.replaceChildren();
   if (!stories.length) list.append(el("div", { className: "empty", textContent: "Tủ đang trống nên chưa có gì để kiểm tra." }));
-  else if (!rows.length) list.append(el("div", { className: "empty", textContent: "Kho truyện rất gọn gàng! Không có mục nào trong nhóm này." }));
+  else if (!rows.length) list.append(el("div", { className: "empty", textContent: isDone ? "Chưa đánh dấu truyện nào là đã sửa hoặc không cần sửa." : "Kho truyện rất gọn gàng! Không có mục nào trong nhóm này." }));
+  if (isDone && rows.length) list.append(el("button", { type: "button", className: "link", textContent: "Bỏ đánh dấu tất cả", onclick: () => { DONE = {}; KIND = {}; saveDone(); } }));
   rows.slice(0, shown).forEach(i => list.append(el("div", { className: "hl-item sev-" + i.sev },
-    el("div", { style: "min-width:0;flex:1" }, el("strong", { textContent: i.s.title || "(Không tên)" }), el("div", { className: "hl-why" }, ...i.why.map(w => el("span", { className: "badge", textContent: w })))),
-    owner ? el("button", { type: "button", className: "primary", textContent: "Sửa ngay", onclick: () => goEdit(i.s) }) : el("span", { className: "hint", textContent: "Chủ web kết nối GitHub để sửa" }))));
+    el("div", { style: "min-width:0;flex:1" }, el("strong", { textContent: i.s.title || "(Không tên)" }), el("div", { className: "hl-why" }, ...(isDone ? [el("span", { className: "badge", style: "border-color:var(--accent);color:var(--accent)", textContent: KIND_LABEL[i.kind] || KIND_LABEL.fixed })] : []), ...i.why.map(w => el("span", { className: "badge", textContent: w })))),
+    el("div", { className: "row" },
+      ...(isDone
+        ? [el("button", { type: "button", textContent: "↩ Hoàn tác", onclick: () => unmark(i.s.id) })]
+        : [el("button", { type: "button", textContent: KIND_LABEL.fixed, title: "Đã sửa rồi: ẩn mục này khỏi danh sách (nếu lỗi đổi, mục tự hiện lại)", onclick: () => mark(i.s, i.sig, "fixed") }),
+           el("button", { type: "button", textContent: KIND_LABEL.skip, title: "Truyện này không cần sửa: ẩn mục này khỏi danh sách (nếu lỗi đổi, mục tự hiện lại)", onclick: () => mark(i.s, i.sig, "skip") })]),
+      ...(owner ? [el("button", { type: "button", className: "primary", textContent: "Sửa ngay", onclick: () => goEdit(i.s) })] : [])))));
   if (rows.length > shown) list.append(el("button", { type: "button", textContent: "Hiện thêm " + Math.min(60, rows.length - shown) + " mục (còn " + (rows.length - shown) + ")", onclick: () => { shown += 60; paint(); } }));
 }
 
@@ -3085,6 +3103,6 @@ window.render = function () { const r = baseR.apply(this, arguments); paint(); r
 paint(); if (location.hash === "#suc-khoe") enter(false);
 })();
 </script>
-
+<script src="./ai-filter.js"></script>
 </body>
 </html>
