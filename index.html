@@ -394,7 +394,7 @@ details>.row{padding-bottom:8px}
       </button>
     </div>
     <div class="app-nav-right" id="navRightActions">
-      <button type="button" id="secRelockBtn" hidden title="Khóa lại nội dung nhạy cảm">🔒 Khóa khongtruyenba</button>
+      <button type="button" id="secRelockBtn" hidden title="Khóa lại nội dung nhạy cảm">🔒 Khóa 18+</button>
     </div>
   </div>
 </nav>
@@ -1136,6 +1136,7 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
   let authChangeListeners = [];
   let cachedStories = [];
   let latestSha = null;
+  let loadedFresh = false; // chỉ cho ghi khi đã đọc được bản mới nhất từ GitHub
   let writeQueue = Promise.resolve();
 
   function detectRepoFromUrl() {
@@ -1258,7 +1259,7 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
     try {
       if (cfg.owner && cfg.repo && cfg.token) {
         const data = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers: { "Accept": "application/vnd.github.object+json" } });
-        latestSha = data.sha;
+        latestSha = data.sha; loadedFresh = true;
         // File trên 1 MB: GitHub trả content rỗng, phải đọc bản raw (tối đa 100 MB)
         const text = data.content ? base64ToUtf8(data.content) : (data.size ? await ghRaw(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`) : "[]");
         const parsed = JSON.parse(text);
@@ -1269,7 +1270,7 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
       }
     } catch (e) {
       if (e.status === 404) {
-        latestSha = null;
+        latestSha = null; loadedFresh = true;
         cachedStories = [];
         notify();
         return;
@@ -1303,6 +1304,7 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
         throw new Error("NO_TOKEN");
       }
 
+      if (!loadedFresh) throw new Error("Chưa tải được dữ liệu mới nhất từ GitHub nên tạm chặn lưu để không ghi đè mất truyện. Hãy tải lại trang rồi thử lại.");
       const payload = JSON.stringify({
         updatedAt: new Date().toISOString(),
         totalStories: nextList.length,
@@ -1324,11 +1326,9 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
         latestSha = res.content.sha;
       } catch (e) {
         if (e.status === 409 || e.status === 422) {
-          try {
-            const cur = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}`);
-            latestSha = cur.sha;
-          } catch (_) { latestSha = null; }
-          const res = await putFile(latestSha);
+          const cur = await ghRequest(`contents/truyen.json?ref=${encodeURIComponent(cfg.branch)}`);
+          if (cur.sha !== latestSha) throw new Error("Dữ liệu trên GitHub vừa được thay đổi ở nơi khác. Hãy tải lại trang rồi thử lại, truyện cũ vẫn an toàn.");
+          const res = await putFile(cur.sha);
           latestSha = res.content.sha;
         } else {
           throw e;
@@ -1516,7 +1516,7 @@ $("bDel").onclick=async()=>{if(!picked.size){$("selMsg").textContent="Chưa ch�
     rememberHours: 12,
 
     enableSensitiveLock: true,
-    sensitivePassword: "khongtruyenba",
+    sensitivePassword: "18+",
     sensitiveTags: [
       ...(GROUPS["cưỡng chế"] || []),
       ...(GROUPS["nhạy cảm"] || []),
@@ -2606,5 +2606,485 @@ render();
   })();
 })();
 </script>
+<!-- ===== BOT LỌC TRUYỆN =====
+Dán nguyên khối này vào file web, NGAY TRƯỚC thẻ </body> (sau </script> cuối cùng). -->
+<style>
+.bot-box{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 12px;display:grid;gap:8px}
+.bot-box summary{font-weight:700;font-size:14px;cursor:pointer;padding:0}
+.bot-box form{display:grid;gap:8px;margin-top:8px}
+.bot-box textarea{resize:vertical;min-height:58px;font-size:14px}
+.bot-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bot-ex{font-size:12px;padding:1px 9px;border-radius:99px;color:var(--mute)}
+.bot-say{margin:0;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.bot-say b{color:var(--accent)}
+.bot-sug{display:flex;flex-wrap:wrap;gap:6px}
+.bot-sug h4{flex-basis:100%;margin:2px 0 0;font-size:12px;color:var(--mute);font-weight:600}
+.bot-ai{font-size:12.5px;display:flex;gap:6px;align-items:center}
+.bot-ai{flex-wrap:wrap}.bot-ai input[type=checkbox]{width:auto}.bot-ai input[type=password]{flex:1 1 100%}
+</style>
+<script>
+(() => {
+"use strict";
+/*PARSE_START*/
+const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const NEG = new Set(["khong","ko","k","tru","loai","bo","tranh","dung","chang","hok","hong"]);
+const STOP = new Set(["co","va","voi","them","muon","gom","kem","cung","thich"]);
+const NOISE = new Set("truyen tim cho minh toi muon co va la nhung cac mot ve kieu dang loai bo hay giup loc the tag nao nhe nha di a voi ma duoc thich doc xem bot oi ban gi kiem em anh".split(" "));
+const tagFold = t => fold(t).replace(/[^a-z0-9+ ]+/g, " ").replace(/\s+/g, " ").trim();
+
+// Hiểu một câu tiếng Việt thành bộ lọc. vocab: [{k,t,f,n}] đã sắp xếp theo độ dài f giảm dần.
+function parse(raw, vocab, warnKeys) {
+  const out = { type: "", status: "", sort: "", inc: [], exc: [], kw: "", minCh: 0, maxCh: 0 };
+  const inc = new Set(), exc = new Set(), low = raw.toLowerCase();
+  let s = " " + fold(raw.replace(/>=?/g, " tren ").replace(/<=?/g, " duoi ").replace(/(\d)\s*[-–]\s*(\d)/g, "$1 den $2")).replace(/[,;.!?\/]+/g, " , ").replace(/[^a-z0-9+, ]+/g, " ")
+    .replace(/\b(khong|ko|k)\s+co\b/g, "$1").replace(/\s+/g, " ") + " ";
+  s = s.replace(/(\d+)\s*(?:-|den|toi)\s*(\d+)\s*(chuong)/g, "$1 den $2 $3");
+  const fill = (a, b) => { s = s.slice(0, a) + "§".repeat(b - a) + s.slice(b); };
+  const neg = i => {
+    for (const t of s.slice(0, i).trim().split(/\s+/).slice(-5).reverse()) {
+      if (NEG.has(t)) return true;
+      if (STOP.has(t) || t === ",") return false;
+    }
+    return false;
+  };
+  const shortOk = t => new RegExp("(?<![\\p{L}\\p{N}])" + esc(t.toLowerCase()) + "(?![\\p{L}\\p{N}])", "u").test(low);
+  // 1) thẻ khớp nguyên cụm (dài trước, ngắn sau)
+  for (const v of vocab) {
+    if (!v.f) continue;
+    const re = new RegExp("(?<![a-z0-9§+])" + esc(v.f) + "(?![a-z0-9§+])", "g");
+    let m;
+    while ((m = re.exec(s))) {
+      const at = m.index, end = at + v.f.length;
+      if (v.f.length <= 2 && !shortOk(v.t)) { re.lastIndex = end; continue; }
+      (neg(at) ? exc : inc).add(v.k);
+      fill(at, end); re.lastIndex = end;
+    }
+  }
+  // 2) "không 18+", "trong sáng", "sạch" => loại cả nhóm cảnh báo
+  s = s.replace(/(?<![a-z0-9§])(?:(?:khong|ko|k|tranh|tru|loai|bo)\s+(?:r18|18\+?|h van|h|nang|nhay cam|sech|sex)|trong sang|sach se|an toan|lanh manh)(?![a-z0-9§+])/g,
+    m => { warnKeys.forEach(k => exc.add(k)); return "§".repeat(m.length); });
+  // 3) phân loại, tình trạng, sắp xếp
+  const grab = re => { const m = re.exec(s); if (!m) return false; fill(m.index, m.index + m[0].length); return true; };
+  const B = "(?<![a-z0-9§])", E = "(?![a-z0-9§])";
+  if (grab(new RegExp(B + "dam my" + E))) out.type = "Đam mỹ";
+  else if (grab(new RegExp(B + "tinh trai" + E))) out.type = "Tình trai";
+  else if (grab(new RegExp(B + "bl" + E))) out.type = "BL";
+  if (grab(new RegExp(B + "(?:da lam xong|lam xong|hoan thanh|hoan|full|complete)" + E))) out.status = "Đã làm xong";
+  else if (grab(new RegExp(B + "(?:dang lam|chua xong|dang dich|dang edit)" + E))) out.status = "Đang làm";
+  else if (grab(new RegExp(B + "(?:da xuat ban|xuat ban|ra sach)" + E))) out.status = "Đã xuất bản";
+  if (grab(new RegExp(B + "(?:moi nhat|moi them)" + E))) out.sort = "new";
+  else if (grab(new RegExp(B + "cu nhat" + E))) out.sort = "old";
+  else if (grab(new RegExp(B + "(?:(?:dai\\s+)?nhieu chuong|dai nhat|dai)" + E))) out.sort = "ch";
+  else if (grab(new RegExp(B + "(?:theo ten|a-z)" + E))) out.sort = "az";
+  { // số chương: "từ 50 đến 100 chương", "trên 100 chương", "dưới 30 chương"
+    const r = [[/(?<![a-z0-9§])(?:tu\s+)?(\d+) den (\d+)\s*chuong/, m => [+m[1], +m[2]]],
+      [/(?<![a-z0-9§])(?:tren|hon|it nhat|toi thieu)\s*(\d+)\s*(?:chuong)?/, m => [+m[1], 0]],
+      [/(?<![a-z0-9§])(?:duoi|it hon|toi da)\s*(\d+)\s*(?:chuong)?/, m => [0, +m[1]]]];
+    for (const [re, f] of r) { const m = re.exec(s); if (m) { [out.minCh, out.maxCh] = f(m); fill(m.index, m.index + m[0].length); break; } }
+  }
+  // 4) từ lẻ: đoán thẻ gần nhất (chỉ khi có 1-3 thẻ chứa từ đó, lấy thẻ nhiều truyện nhất)
+  for (const m of [...s.matchAll(/[a-z0-9]{4,}/g)]) {
+    const w = m[0]; if (NOISE.has(w) || NEG.has(w) || STOP.has(w)) continue;
+    const c = vocab.filter(v => v.f.split(" ").includes(w));
+    if (!c.length || c.length > 3) continue;
+    c.sort((a, b) => b.n - a.n || a.f.length - b.f.length);
+    (neg(m.index) ? exc : inc).add(c[0].k); fill(m.index, m.index + w.length);
+  }
+  // 5) phần còn lại thành từ khóa tìm
+  out.kw = s.replace(/§+/g, " ").split(/[\s,]+/).filter(w => w && !NOISE.has(w) && !NEG.has(w) && !STOP.has(w)).join(" ");
+  out.exc = [...exc]; out.inc = [...inc].filter(k => !exc.has(k));
+  return out;
+}
+/*PARSE_END*/
+
+// ---------- giao diện ----------
+const $b = id => document.getElementById(id);
+const label = k => (typeof shownTags !== "undefined" && shownTags.get(k)) || k;
+const WARN = () => [...(GROUPS["cưỡng chế"] || []), ...(GROUPS["nhạy cảm"] || [])].map(key);
+
+function vocab() {
+  const m = new Map(), n = new Map();
+  stories.forEach(s => tagsOf(s).forEach(t => { const k = key(t); n.set(k, (n.get(k) || 0) + 1); if (!m.has(k)) m.set(k, t); }));
+  Object.values(GROUPS).flat().forEach(t => { const k = key(t); if (!m.has(k)) m.set(k, t); });
+  return [...m].map(([k, t]) => ({ k, t, f: tagFold(t), n: n.get(k) || 0 })).filter(v => v.f).sort((a, b) => b.f.length - a.f.length);
+}
+
+const box = el("details", { className: "bot-box", open: true });
+const input = el("textarea", { id: "botQ", rows: 2, placeholder: "Nói bot bạn muốn đọc gì. VD: đam mỹ đã làm xong, trọng sinh, ngọt, không ngược, không 18+", maxLength: 300 });
+input.setAttribute("aria-label", "Mô tả truyện muốn tìm");
+const say = el("p", { className: "bot-say", role: "status" });
+const sug = el("div", { className: "bot-sug" });
+const goBtn = el("button", { type: "submit", className: "primary", textContent: "Lọc giúp tôi" });
+const undoBtn = el("button", { type: "button", textContent: "Hoàn tác", hidden: true });
+const aiBox = el("input", { type: "checkbox", id: "botAI" });
+const aiRow = el("label", { className: "bot-ai", hidden: true }, aiBox, "Dùng AI hiểu câu phức tạp (cần khóa Gemini)");
+const ex = ["đam mỹ đã làm xong, trọng sinh, ngọt, không ngược", "cổ đại xuyên không he, không 18+", "truyện dài nhiều chương, sủng thụ"]
+  .map(t => el("button", { type: "button", className: "link bot-ex", textContent: t, onclick: () => { input.value = t; form.requestSubmit(); } }));
+const form = el("form", {}, input, el("div", { className: "bot-row" }, goBtn, undoBtn), aiRow, el("div", { className: "bot-row" }, ...ex), say,
+  el("button", { type: "button", className: "link", textContent: "⬇ Sao lưu tủ truyện (JSON)", onclick: () => {
+    const b = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), totalStories: stories.length, stories }, null, 2)], { type: "application/json" });
+    const u = URL.createObjectURL(b), a = el("a", { href: u, download: "truyen-backup.json" }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  } }));
+box.append(el("summary", { textContent: "🤖 Bot lọc truyện" }), form, sug);
+$("filters").children[0].after(box);
+
+let snap = null, chR = { min: 0, max: 0 };
+const baseFiltered = window.filtered;
+window.filtered = function () {
+  const r = baseFiltered.apply(this, arguments);
+  return (chR.min || chR.max) ? r.filter(s => (s.chapters || 0) >= chR.min && (!chR.max || (s.chapters || 0) <= chR.max)) : r;
+};
+const rangeTxt = () => chR.min && chR.max ? chR.min + "–" + chR.max + " chương" : chR.min ? "từ " + chR.min + " chương" : "tối đa " + chR.max + " chương";
+const take = () => ({ inc: [...inc], exc: [...exc], ty, st, q: $("q").value, sort: $("sort").value, chR: { ...chR } });
+function put(p) {
+  inc = new Set(p.inc); exc = new Set(p.exc); ty = p.ty || ""; st = p.st || "";
+  chR = p.chR || { min: 0, max: 0 };
+  $("q").value = p.q || ""; $("sort").value = p.sort || "new"; mode = "in"; pick = null; render(); saveFilterState();
+}
+function describe(p) {
+  const bits = [];
+  if (p.type) bits.push("phân loại " + p.type);
+  if (p.status) bits.push("tình trạng " + p.status);
+  if (p.inc.length) bits.push("có: " + p.inc.map(label).join(", "));
+  if (p.exc.length > 8) bits.push("loại trừ " + p.exc.length + " thẻ cảnh báo/nhạy cảm");
+  else if (p.exc.length) bits.push("trừ: " + p.exc.map(label).join(", "));
+  if (p.minCh || p.maxCh) bits.push("số chương " + (p.minCh && p.maxCh ? p.minCh + "–" + p.maxCh : p.minCh ? "từ " + p.minCh : "tối đa " + p.maxCh));
+  if (p.kw) bits.push("từ khóa “" + p.kw + "”");
+  return bits.length ? bits.join(" · ") : "";
+}
+function relax() {
+  const list = [];
+  for (const k of [...inc]) { inc.delete(k); const n = filtered().length; inc.add(k); if (n) list.push([k, n]); }
+  list.sort((a, b) => b[1] - a[1]);
+  return list.slice(0, 3).map(([k, n]) => el("button", { type: "button", className: "chip", textContent: "Bỏ “" + label(k) + "” → " + n + " truyện", onclick: () => { inc.delete(k); render(); saveFilterState(); report(null, true); } }));
+}
+function report(p, quiet) {
+  const n = filtered().length;
+  say.replaceChildren();
+  if (p) { const d = describe(p); say.append(d ? "Đã hiểu: " + d + ". " : "Mình chưa nhận ra điều kiện nào, thử nói rõ tên thẻ hơn nhé. "); }
+  say.append(el("b", { textContent: "Tìm thấy " + n + " truyện." }));
+  if (!n) { const r = relax(); if (r.length) say.append(" Thử nới điều kiện: ", el("span", { className: "bot-sug" }, ...r)); }
+}
+
+const KEYK = "TuTruyen_Bot_Gemini", getKey = () => { try { return localStorage.getItem(KEYK) || ""; } catch (e) { return ""; } };
+let ai = null;
+const keyIn = el("input", { type: "password", placeholder: "Khóa Gemini (tùy chọn, chỉ lưu trên máy này)", autocomplete: "off", value: getKey(),
+  onchange: () => { try { keyIn.value.trim() ? localStorage.setItem(KEYK, keyIn.value.trim()) : localStorage.removeItem(KEYK); } catch (e) {} } });
+aiRow.hidden = false; aiRow.append(keyIn);
+if (window.claude && claude.use) claude.use("sample").then(x => { if (x) ai = x; }).catch(() => {});
+async function askJSON(prompt) {
+  if (ai) return ai.json(prompt);
+  const key = getKey(); if (!key) throw new Error("no key");
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.1 } }) });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const t = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  return JSON.parse((t.match(/\{[\s\S]*\}/) || ["{}"])[0]);
+}
+async function aiParse(text, v) {
+  const top = [...v].sort((a, b) => b.n - a.n).slice(0, 300).map(x => x.k).join("; ");
+  const r = await askJSON(
+    "Bạn là bot lọc truyện chữ tiếng Việt. Chuyển yêu cầu của người đọc thành bộ lọc. CHỈ dùng thẻ có trong danh sách, chép đúng chính tả.\n" +
+    "Danh sách thẻ: " + top + "\nYêu cầu: " + text.slice(0, 300) +
+    '\nChỉ trả về JSON: {"type":"Đam mỹ|Tình trai|BL|","status":"Đang làm|Đã làm xong|Đã xuất bản|","include":[],"exclude":[],"keyword":"","sort":"new|old|az|ch|","minCh":0,"maxCh":0}');
+  const ok = new Set(v.map(x => x.k)), pk = a => (Array.isArray(a) ? a : []).map(key).filter(k => ok.has(k));
+  const exc2 = pk(r.exclude);
+  return { type: TYPES.includes(r.type) ? r.type : "", status: STATUS.includes(r.status) ? r.status : "",
+    sort: ["new","old","az","ch"].includes(r.sort) ? r.sort : "", inc: pk(r.include).filter(k => !exc2.includes(k)), exc: exc2,
+    kw: String(r.keyword || "").slice(0, 60), minCh: Math.max(0, +r.minCh || 0), maxCh: Math.max(0, +r.maxCh || 0) };
+}
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const text = input.value.trim(); if (!text) return;
+  goBtn.disabled = true; say.textContent = "Đang hiểu yêu cầu…";
+  const v = vocab(); let p = null, note = "";
+  if (aiBox.checked && (ai || getKey())) { try { p = await aiParse(text, v); } catch (err) { note = "AI chưa dùng được (thiếu khóa hoặc lỗi mạng), mình lọc bằng cách thường. "; } }
+  if (!p) p = parse(text, v, WARN());
+  snap = take(); undoBtn.hidden = false;
+  put({ inc: p.inc, exc: p.exc, ty: p.type, st: p.status, q: p.kw, sort: p.sort || "new", chR: { min: p.minCh || 0, max: p.maxCh || 0 } });
+  report(p); if (note) say.prepend(note);
+  goBtn.disabled = false;
+};
+undoBtn.onclick = () => { if (!snap) return; put(snap); snap = null; undoBtn.hidden = true; say.textContent = "Đã trả về bộ lọc trước đó."; };
+
+$("reset").addEventListener("click", () => { chR = { min: 0, max: 0 }; render(); });
+// Gợi ý thẻ để thu hẹp kết quả hiện tại
+function suggest() {
+  sug.replaceChildren();
+  if (chR.min || chR.max) sug.append(el("button", { type: "button", className: "chip in", textContent: "Số chương: " + rangeTxt() + " ×", onclick: () => { chR = { min: 0, max: 0 }; render(); } }));
+  const res = filtered(); if (res.length < 2) return;
+  const cnt = new Map();
+  res.forEach(s => new Set(tagsOf(s).map(key)).forEach(k => { if (!inc.has(k) && !exc.has(k)) cnt.set(k, (cnt.get(k) || 0) + 1); }));
+  const top = [...cnt].filter(([, n]) => n < res.length).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  if (!top.length) return;
+  sug.append(el("h4", { textContent: "Gợi ý thu hẹp (thẻ hay đi cùng kết quả hiện tại)" }),
+    ...top.map(([k, n]) => el("button", { type: "button", className: "chip", onclick: () => { inc.add(k); pick = null; render(); saveFilterState(); } }, label(k), el("small", { textContent: n }))));
+}
+let tm = 0; const baseRender = window.render;
+window.render = function () { baseRender.apply(this, arguments); if (box.open) { clearTimeout(tm); tm = setTimeout(suggest, 80); } };
+box.addEventListener("toggle", () => box.open && suggest());
+
+// ---------- AI: gợi ý truyện hợp gu + đề xuất thẻ khi thêm truyện ----------
+const needAI = () => { if (ai || getKey()) return true; say.textContent = "Cần dán khóa Gemini ở ô bên trên để dùng tính năng AI này."; return false; };
+const recSay = el("p", { className: "bot-say", role: "status" }), recList = el("div", { className: "bot-sug" });
+const recIn = el("input", { type: "text", maxLength: 200, placeholder: "Nhờ AI gợi ý: tôi thích truyện chữa lành, nhẹ nhàng, không ngược" });
+const recBtn = el("button", { type: "submit", textContent: "✨ Gợi ý truyện" });
+const recForm = el("form", {}, recIn, el("div", { className: "bot-row" }, recBtn), recSay, recList);
+box.insertBefore(recForm, sug);
+recForm.onsubmit = async e => {
+  e.preventDefault(); const want = recIn.value.trim(); if (!want || !needAI()) return;
+  recList.replaceChildren(); recBtn.disabled = true; recSay.textContent = "AI đang chọn truyện trong tủ…";
+  try {
+    const lock = window.secLockHelper;
+    const pool = filtered().filter(s => !(lock && lock.isLockedForStory(s))).slice(0, 120);
+    if (!pool.length) { recSay.textContent = "Không còn truyện nào trong bộ lọc hiện tại để gợi ý."; return; }
+    const data = pool.map(s => ({ id: s.id, ten: s.title, the: tagsOf(s).slice(0, 8), tt: String(s.summary || "").slice(0, 100) }));
+    const r = await askJSON("Bạn là thủ thư giúp chọn truyện. Chỉ chọn truyện trong danh sách JSON dưới đây, tối đa 5 truyện hợp nhất với yêu cầu, mỗi truyện kèm lý do một câu tiếng Việt.\nDanh sách: " + JSON.stringify(data) + "\nYêu cầu: " + want +
+      '\nChỉ trả về JSON: {"picks":[{"id":"","reason":""}]}');
+    const byId = new Map(pool.map(s => [s.id, s]));
+    const picks = (Array.isArray(r.picks) ? r.picks : []).filter(p => byId.has(p.id)).slice(0, 5);
+    recSay.textContent = picks.length ? "AI gợi ý " + picks.length + " truyện (chọn trong " + pool.length + " truyện đang hiện):" : "AI chưa tìm được truyện hợp, thử mô tả khác nhé.";
+    picks.forEach(p => recList.append(el("div", { style: "flex-basis:100%" },
+      el("button", { type: "button", className: "chip in", textContent: byId.get(p.id).title, onclick: () => openStoryDetail(byId.get(p.id)) }),
+      el("span", { className: "hint", textContent: " " + String(p.reason || "").slice(0, 160) }))));
+  } catch (err) { recSay.textContent = "AI chưa trả lời được (kiểm tra khóa Gemini hoặc mạng)."; }
+  finally { recBtn.disabled = false; }
+};
+
+const aiTagBtn = el("button", { type: "button", textContent: "✨ AI gợi ý thẻ" }), aiTagMsg = el("span", { className: "hint", role: "status" });
+$("cancel").before(aiTagBtn, aiTagMsg);
+aiTagBtn.onclick = async () => {
+  const sum = $("fSum").value.trim(), title = $("fTitle").value.trim();
+  if (!sum && !title) { aiTagMsg.textContent = "Nhập tên hoặc tóm tắt truyện trước đã."; return; }
+  if (!needAI()) { aiTagMsg.textContent = "Cần khóa Gemini (dán ở khung Bot lọc truyện)."; return; }
+  aiTagBtn.disabled = true; aiTagMsg.textContent = "AI đang đọc tóm tắt…";
+  try {
+    const v = vocab().sort((a, b) => b.n - a.n).slice(0, 500), byK = new Map(v.map(x => [x.k, x.t]));
+    const r = await askJSON("Gắn thẻ cho truyện chữ. CHỈ dùng thẻ có trong danh sách, chép đúng chính tả, tối đa 10 thẻ, chỉ chọn thẻ thật sự thể hiện qua nội dung; nếu có yếu tố bạo lực/18+ thì gắn thẻ cảnh báo tương ứng.\nThẻ: " + v.map(x => x.k).join("; ") +
+      "\nTên: " + title.slice(0, 150) + "\nTóm tắt: " + sum.slice(0, 1200) + '\nChỉ trả về JSON: {"tags":[]}');
+    const M = new Set(optsOf(MAIN_GROUPS).map(key)), W = new Set(optsOf(WARN_GROUPS).map(key));
+    const ks = [...new Set((Array.isArray(r.tags) ? r.tags : []).map(key).filter(k => byK.has(k)))].slice(0, 10);
+    const have = new Set([...pickMain.get(), ...pickRel.get(), ...pickWarn.get()].map(key));
+    const add = ks.filter(k => !have.has(k));
+    pickMain.set([...pickMain.get(), ...add.filter(k => M.has(k)).map(k => byK.get(k))]);
+    pickWarn.set([...pickWarn.get(), ...add.filter(k => W.has(k)).map(k => byK.get(k))]);
+    pickRel.set([...pickRel.get(), ...add.filter(k => !M.has(k) && !W.has(k)).map(k => byK.get(k))]);
+    aiTagMsg.textContent = add.length ? "Đã thêm " + add.length + " thẻ, hãy kiểm tra lại trước khi lưu." : "AI không đề xuất thêm thẻ mới.";
+  } catch (err) { aiTagMsg.textContent = "AI chưa trả lời được (kiểm tra khóa Gemini hoặc mạng)."; }
+  finally { aiTagBtn.disabled = false; }
+};
+
+// Giảm giật khi gõ ô tìm truyện và ô tìm thẻ
+const deb = (f, ms) => { let t; return e => { clearTimeout(t); t = setTimeout(() => f(e), ms); }; };
+$("q").oninput = deb($("q").oninput, 180);
+$("tagQ").oninput = deb($("tagQ").oninput, 180);
+render();
+})();
+</script>
+
+<!-- ===== NÂNG CẤP HIỆN ĐẠI: tăng tốc, giao diện sáng/tối, chia sẻ link lọc, phím tắt, báo offline ===== -->
+<style>
+#list article{content-visibility:auto;contain-intrinsic-size:auto 240px}
+.mx-fab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:42px;height:42px;border-radius:50%;padding:0;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.25);background:var(--accent);color:var(--on);border-color:var(--accent)}
+.mx-offline{position:fixed;top:0;left:0;right:0;z-index:99997;text-align:center;font-size:13px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:#b3261e;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<script>
+(() => {
+"use strict";
+const $m = id => document.getElementById(id), root = document.documentElement;
+const safe = f => { try { return f(); } catch (e) { return undefined; } };
+
+// 1) Nhớ kết quả lọc: không tính lại cả tủ mỗi lần chỉ lật trang hoặc mở bảng gợi ý
+const baseF = window.filtered; let memo = null;
+window.filtered = function () {
+  const sig = JSON.stringify([$m("q").value, $m("sort").value, ty, st, [...inc], [...exc]]);
+  if (memo && memo.stories === stories && memo.sig === sig) return memo.res;
+  const res = baseF.apply(this, arguments); memo = { stories, sig, res }; return res;
+};
+// 2) Không dựng lại cả cột thẻ nếu thẻ, bộ lọc, ô tìm thẻ không đổi
+const baseTags = window.renderTags; let tSig = "", tSt = null;
+window.renderTags = function () {
+  const s = JSON.stringify([[...inc], [...exc], openGroup, $m("tagQ").value, stories.length]);
+  if (s === tSig && tSt === stories && $m("tags").children.length) return;
+  tSig = s; tSt = stories; return baseTags.apply(this, arguments);
+};
+// render: xóa nhớ đệm để mọi thay đổi (kể cả số chương của bot) đều tính lại đúng
+const baseR = window.render; let urlT = 0;
+window.render = function () { memo = null; const r = baseR.apply(this, arguments); clearTimeout(urlT); urlT = setTimeout(syncURL, 350); return r; };
+
+// 3) Ảnh bìa giải mã nền, không chặn giao diện
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.querySelectorAll && n.querySelectorAll("img.cover,img.sd-cover").forEach(i => { i.decoding = "async"; })))).observe(document.body, { childList: true, subtree: true });
+
+// 4) Giao diện sáng/tối (nhớ lựa chọn)
+const TK = "TuTruyen_Theme", sys = () => safe(() => matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+const saved = safe(() => localStorage.getItem(TK)); if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+const cur = () => root.dataset.theme || sys();
+const themeBtn = el("button", { type: "button", title: "Đổi giao diện sáng/tối", onclick: () => {
+  const n = cur() === "dark" ? "light" : "dark"; root.dataset.theme = n; safe(() => localStorage.setItem(TK, n)); paint(); } });
+const paint = () => { themeBtn.textContent = cur() === "dark" ? "☀️" : "🌙"; themeBtn.setAttribute("aria-label", cur() === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"); };
+paint();
+
+// 5) Chia sẻ link kèm bộ lọc hiện tại
+function syncURL() {
+  const p = new URLSearchParams();
+  if ($m("q").value.trim()) p.set("q", $m("q").value.trim());
+  if (ty) p.set("t", ty); if (st) p.set("s", st);
+  if (inc.size) p.set("i", [...inc].join("|")); if (exc.size) p.set("x", [...exc].join("|"));
+  if ($m("sort").value && $m("sort").value !== "new") p.set("o", $m("sort").value);
+  const qs = p.toString(), u = location.pathname + (qs ? "?" + qs : "") + location.hash;
+  if (u !== location.pathname + location.search + location.hash) safe(() => history.replaceState(null, "", u));
+}
+const toast = msg => { const t = $m("btToast"); if (!t) return; t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
+const shareBtn = el("button", { type: "button", textContent: "🔗 Chia sẻ bộ lọc", title: "Sao chép link kèm bộ lọc hiện tại", onclick: async () => {
+  syncURL();
+  try { await navigator.clipboard.writeText(location.href); toast("Đã sao chép link bộ lọc!"); }
+  catch (e) { prompt("Sao chép link này:", location.href); } } });
+$m("navRightActions").prepend(shareBtn, themeBtn);
+safe(() => {
+  const p = new URLSearchParams(location.search); if (![...p.keys()].length) return;
+  const list = v => (v || "").split("|").filter(Boolean);
+  if (p.has("i")) inc = new Set(list(p.get("i"))); if (p.has("x")) exc = new Set(list(p.get("x")));
+  if (p.has("t") && TYPES.includes(p.get("t"))) ty = p.get("t"); if (p.has("s") && STATUS.includes(p.get("s"))) st = p.get("s");
+  if (p.has("q")) $m("q").value = p.get("q").slice(0, 200);
+  if (["new", "old", "az", "ch"].includes(p.get("o"))) $m("sort").value = p.get("o");
+});
+
+// 6) Phím tắt + nút lên đầu trang + báo offline
+const typing = t => t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !typing(e.target) && !e.ctrlKey && !e.metaKey && !$m("tabTuTruyen").hidden) { e.preventDefault(); $m("q").focus(); $m("q").select(); }
+  else if (e.key === "Escape") { const d = $m("storyDetailModal"); if (d && !d.hidden) d.hidden = true; }
+});
+$m("q").placeholder = "Tìm tên, tác giả, nội dung  (bấm / để tìm nhanh)";
+const topBtn = el("button", { type: "button", className: "mx-fab", textContent: "↑", hidden: true, title: "Lên đầu trang", onclick: () => scrollTo({ top: 0, behavior: "smooth" }) });
+topBtn.setAttribute("aria-label", "Lên đầu trang"); document.body.append(topBtn);
+addEventListener("scroll", () => { topBtn.hidden = scrollY < 700; }, { passive: true });
+const off = el("div", { className: "mx-offline", role: "status", hidden: true, textContent: "Bạn đang offline. Đang hiển thị bản tủ truyện đã lưu trên máy." });
+document.body.append(off);
+const net = () => { off.hidden = navigator.onLine; };
+addEventListener("online", net); addEventListener("offline", net); net();
+
+render();
+})();
+</script>
+
+<!-- ===== SỨC KHỎE KHO TRUYỆN: tab mới rà soát truyện thiếu dữ liệu, trùng tên, thẻ ngoài chuẩn ===== -->
+<style>
+.hl-wrap{max-width:1100px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.hl-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.hl-head h1{font:700 28px/1.2 var(--disp);margin:0 0 4px}
+.hl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.hl-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.hl-card small{display:block;font-size:12.5px;color:var(--mute)}
+.hl-card b{display:block;font:700 30px/1.3 var(--disp);font-variant-numeric:tabular-nums}
+.hl-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.hl-list{display:grid;gap:10px}
+.hl-item{background:var(--card);border:1px solid var(--line);border-left:4px solid #5b8def;border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hl-item.sev-high{border-left-color:var(--no)}.hl-item.sev-med{border-left-color:#e0a030}
+.hl-item strong{overflow-wrap:anywhere}
+.hl-why{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.hl-why .badge{background:var(--soft);overflow-wrap:anywhere}
+.app-tab-count.hl-warn{background:rgba(224,160,48,.25);color:#b9770e}
+body.mode-bangtin .app-tab-count.hl-warn{color:#fcd34d}
+</style>
+<script>
+(() => {
+"use strict";
+const $h = id => document.getElementById(id);
+const SEV = { high: 0, med: 1, low: 2 }, SEV_LABEL = { all: "Tất cả", high: "Nghiêm trọng", med: "Cần bổ sung", low: "Nhẹ" };
+let memo = null, sevFilter = "all", shown = 60;
+
+function health() {
+  if (memo && memo.stories === stories) return memo.r;
+  const valid = new Set(Object.values(GROUPS).flat().map(key)), cnt = new Map();
+  let total = 0, penalty = 0; const issues = [];
+  stories.forEach(s => { total += Math.max(0, Number(s.chapters) || 0); const k = normTitle(s.title); if (k) cnt.set(k, (cnt.get(k) || 0) + 1); });
+  stories.forEach(s => {
+    const why = [], tags = tagsOf(s), ch = Number(s.chapters) || 0; let sev = "low";
+    const up = v => { if (SEV[v] < SEV[sev]) sev = v; };
+    if (ch <= 0) { why.push("Thiếu số chương"); up("high"); penalty += 10; }
+    if (!tags.length) { why.push("Chưa gắn tag"); up("high"); penalty += 10; }
+    if (cnt.get(normTitle(s.title)) > 1) { why.push("Trùng tên truyện"); up("high"); penalty += 12; }
+    if (!String(s.summary || "").trim()) { why.push("Thiếu tóm tắt / văn án"); up("med"); penalty += 5; }
+    if (!s.epub && !String(s.link || "").trim()) { why.push("Thiếu cả link EPUB và nguồn"); up("med"); penalty += 4; }
+    else if (s.link && !/^https?:\/\//.test(s.link)) { why.push("Link đọc không hợp lệ"); up("med"); penalty += 3; }
+    const odd = tags.filter(t => !valid.has(key(t)));
+    if (odd.length) { why.push("Thẻ riêng ngoài danh sách chuẩn: " + odd.join(", ")); penalty += 1; }
+    if (!String(s.author || "").trim()) { why.push("Chưa có tác giả"); penalty += 1; }
+    if (!coverUrl(s)) { why.push("Chưa có ảnh bìa"); penalty += 1; }
+    if (s.status === "Đã làm xong" && ch > 0 && ch < 5) { why.push("Đánh dấu xong nhưng dưới 5 chương"); penalty += 2; }
+    if (why.length) issues.push({ s, sev, why });
+  });
+  issues.sort((a, b) => SEV[a.sev] - SEV[b.sev]);
+  const max = Math.max(20, stories.length * 16);
+  const r = { total, issues, score: stories.length ? Math.max(0, Math.round(100 - penalty / max * 100)) : 100 };
+  memo = { stories, r }; return r;
+}
+
+const panel = el("div", { id: "tabHealth", hidden: true });
+const stats = el("div", { className: "hl-stats" }), filt = el("div", { className: "hl-filter" }), list = el("div", { className: "hl-list" });
+const rescan = el("button", { type: "button", textContent: "Quét lại", onclick: () => { memo = null; paint(); toast("Đã quét lại sức khỏe kho truyện."); } });
+panel.append(el("div", { className: "hl-wrap" },
+  el("div", { className: "hl-head" }, el("div", {}, el("h1", { textContent: "Kiểm tra sức khỏe kho truyện" }),
+    el("p", { className: "meta", textContent: "Tự động rà soát truyện thiếu số chương, chưa gắn tag, thiếu tóm tắt, thiếu EPUB/nguồn, trùng tên hoặc thẻ ngoài danh sách chuẩn." })), rescan),
+  stats, filt, list));
+$("btToast").before(panel);
+const toast = m => { const t = $("btToast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
+
+const badge = el("span", { className: "app-tab-count hl-warn", textContent: "0" });
+const tabBtn = el("button", { type: "button", className: "app-tab-btn", id: "navTabHealth" }, el("span", { textContent: "Sức khỏe kho" }), badge);
+tabBtn.setAttribute("role", "tab"); tabBtn.setAttribute("aria-selected", "false");
+document.querySelector(".app-tabs").append(tabBtn);
+
+function goEdit(s) {
+  leave(); window.switchAppTab("tutruyen");
+  const open = () => openForm(s);
+  window.secLockHelper && window.secLockHelper.isLockedForStory(s) ? window.secLockHelper.promptUnlock(open) : open();
+}
+function paint() {
+  const r = health(), owner = isTtOwner();
+  badge.textContent = r.issues.length; badge.hidden = !r.issues.length;
+  if (panel.hidden) return;
+  const col = r.score >= 85 ? "#2e9e5b" : r.score >= 60 ? "#e0a030" : "var(--no)";
+  const card = (l, v, c) => el("div", { className: "hl-card" }, el("small", { textContent: l }), el("b", { textContent: v, style: c ? "color:" + c : "" }));
+  stats.replaceChildren(card("Tổng số truyện", stories.length), card("Tổng số chương", r.total.toLocaleString("vi-VN")), card("Điểm sức khỏe kho", r.score + "%", col), card("Mục cần bổ sung", r.issues.length));
+  filt.replaceChildren(...Object.entries(SEV_LABEL).map(([k, l]) => {
+    const n = k === "all" ? r.issues.length : r.issues.filter(i => i.sev === k).length;
+    const b = el("button", { type: "button", className: "chip" + (sevFilter === k ? " in" : ""), textContent: l, onclick: () => { sevFilter = k; shown = 60; paint(); } }, el("small", { textContent: n }));
+    b.setAttribute("aria-pressed", String(sevFilter === k)); return b;
+  }));
+  const rows = r.issues.filter(i => sevFilter === "all" || i.sev === sevFilter);
+  list.replaceChildren();
+  if (!stories.length) list.append(el("div", { className: "empty", textContent: "Tủ đang trống nên chưa có gì để kiểm tra." }));
+  else if (!rows.length) list.append(el("div", { className: "empty", textContent: "Kho truyện rất gọn gàng! Không có mục nào trong nhóm này." }));
+  rows.slice(0, shown).forEach(i => list.append(el("div", { className: "hl-item sev-" + i.sev },
+    el("div", { style: "min-width:0;flex:1" }, el("strong", { textContent: i.s.title || "(Không tên)" }), el("div", { className: "hl-why" }, ...i.why.map(w => el("span", { className: "badge", textContent: w })))),
+    owner ? el("button", { type: "button", className: "primary", textContent: "Sửa ngay", onclick: () => goEdit(i.s) }) : el("span", { className: "hint", textContent: "Chủ web kết nối GitHub để sửa" }))));
+  if (rows.length > shown) list.append(el("button", { type: "button", textContent: "Hiện thêm " + Math.min(60, rows.length - shown) + " mục (còn " + (rows.length - shown) + ")", onclick: () => { shown += 60; paint(); } }));
+}
+
+const others = ["navTabStories", "navTabBoard"].map($h), brand = $h("navBrandLink");
+function leave() { panel.hidden = true; tabBtn.classList.remove("active"); tabBtn.setAttribute("aria-selected", "false"); }
+function enter(hash = true) {
+  window.switchAppTab("tutruyen", false);
+  $h("tabTuTruyen").hidden = true; panel.hidden = false;
+  others.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+  tabBtn.classList.add("active"); tabBtn.setAttribute("aria-selected", "true");
+  if (hash && location.hash !== "#suc-khoe") history.replaceState(null, "", location.pathname + location.search + "#suc-khoe");
+  paint();
+}
+tabBtn.onclick = () => enter();
+[...others, brand].forEach(b => b.addEventListener("click", leave));
+addEventListener("hashchange", () => { location.hash === "#suc-khoe" ? enter(false) : leave(); });
+
+const baseR = window.render;
+window.render = function () { const r = baseR.apply(this, arguments); paint(); return r; };
+paint(); if (location.hash === "#suc-khoe") enter(false);
+})();
+</script>
+
 </body>
 </html>
