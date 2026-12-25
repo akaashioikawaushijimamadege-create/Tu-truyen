@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:17:05.112Z",
+  "updatedAt": "2026-12-25T11:30:20.996Z",
   "totalStories": 246,
   "stories": [
     {
@@ -10,6 +10,7 @@
         "HE",
         "Xuyên không",
         "Np",
+        "ngược",
         "Nhẹ nhàng",
         "Hiện đại",
         "Mạt thế",
@@ -21,16 +22,21 @@
         "Chủ thụ",
         "ABO",
         "Cường thủ hào đoạt",
+        "tang thi",
+        "cưỡng chế",
         "Bạo lực",
         "Giam cầm",
         "Tra tấn",
-        "trôn có lài"
+        "trôn có lài",
+        "có cảnh sếch",
+        "ép buộc"
       ],
       "tagsMain": [
         "Hệ thống",
         "HE",
         "Xuyên không",
-        "Np"
+        "Np",
+        "ngược"
       ],
       "tagsRel": [
         "Nhẹ nhàng",
@@ -43,13 +49,17 @@
         "H văn",
         "Chủ thụ",
         "ABO",
-        "Cường thủ hào đoạt"
+        "Cường thủ hào đoạt",
+        "tang thi",
+        "cưỡng chế"
       ],
       "tagsWarn": [
         "Bạo lực",
         "Giam cầm",
         "Tra tấn",
-        "trôn có lài"
+        "trôn có lài",
+        "có cảnh sếch",
+        "ép buộc"
       ],
       "status": "Đã làm xong",
       "type": "",
