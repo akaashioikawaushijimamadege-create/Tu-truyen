@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:56:53.488Z",
+  "updatedAt": "2026-12-25T05:27:33.529Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8954,40 +8954,42 @@
       "title": "Xuyên Về Thời Nguyên Thủy",
       "author": "Rycuaai06",
       "tags": [
-        "Tàn tật",
-        "Quỷ",
-        "Linh hồn",
-        "Cố chấp",
-        "Thiên tài",
-        "Y thuật",
-        "Nhẹ nhàng",
         "Xuyên không",
-        "Ngụy trang",
+        "Nhẹ nhàng",
         "Cổ đại",
         "Hiện đại",
-        "Bác sĩ",
         "Bạo lực",
         "Bỏ trốn",
         "Chiếm hữu",
         "Tra tấn",
-        "Sextoy",
-        "dammy",
-        "dm",
-        "songtính",
-        "thôtục",
-        "đammỹ"
+        "Sextoy"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsMain": [
+        "Xuyên không"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "Cổ đại",
+        "Hiện đại"
+      ],
+      "tagsWarn": [
+        "Bạo lực",
+        "Bỏ trốn",
+        "Chiếm hữu",
+        "Tra tấn",
+        "Sextoy"
+      ],
+      "status": "Đã làm xong",
+      "type": "Tình trai",
+      "sample": false,
       "chapters": 0,
-      "summary": "Vứt não đi rùi đọcccc",
       "link": "",
+      "summary": "Vứt não đi rùi đọcccc",
+      "added": 1798111567994,
       "cover": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/covers/cov_my1h75x7_uvt3.jpg",
       "epub": "https://raw.githubusercontent.com/akaashioikawaushijimamadege-create/Tu-truyen/main/epubs/ep_my1h77e4_gj86.epub",
       "epubName": "Xuyên Về Thời Nguyên Thủy - Rycuaai06.epub",
       "epubSize": 199004,
-      "added": 1798111567994,
-      "sample": false,
       "id": "st_my1h79feepw5"
     },
     {
