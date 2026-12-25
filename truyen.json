@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:44:11.444Z",
+  "updatedAt": "2026-12-25T12:48:56.455Z",
   "totalStories": 246,
   "stories": [
     {
@@ -967,24 +967,43 @@
       "title": "[DONE/ST] Bản Sonnet Dành Tặng Rồng - Nhiễm Nhĩ",
       "author": "muraseki",
       "tags": [
+        "HE",
+        "1v1",
+        "Np",
         "Rồng",
         "Linh hồn",
         "Chữa lành",
         "Nhẹ nhàng",
         "Lãng mạn",
         "Tương lai",
-        "Trôn có lài",
+        "Sản nhũ",
+        "Sinh tử",
+        "Mang thai bỏ trốn",
+        "Trôn có lài"
+      ],
+      "tagsMain": [
         "HE",
         "1v1",
-        "Np",
+        "Np"
+      ],
+      "tagsRel": [
+        "Rồng",
+        "Linh hồn",
+        "Chữa lành",
+        "Nhẹ nhàng",
+        "Lãng mạn",
+        "Tương lai",
         "Sản nhũ",
         "Sinh tử",
         "Mang thai bỏ trốn"
       ],
-      "status": "Đang làm",
-      "type": "",
+      "tagsWarn": [
+        "Trôn có lài"
+      ],
+      "status": "Đã làm xong",
+      "type": "Đam mỹ",
       "sample": false,
-      "chapters": 10,
+      "chapters": 69,
       "link": "",
       "summary": "Tên Hán Việt: Hiến cấp long đích thập tứ hành thi (献给龙的十四行诗)\n\nTác giả: Nhiễm Nhĩ (冉尔)\n\nTình trạng: Hoàn thành (69 chương)\n\nThể loại: Tây Âu, Đồng thoại, Cao H, Song tính, Sản nhũ, Sinh tử, Mang thai bỏ trốn, HE.\n\nNguồn RAW + Convert: khotangdammy\n\nEditor: muraseki\n\nTình trạng edit: Đã hoàn thành\n\nCouple: Nhiều couple nên không liệt kê ở đây",
       "added": 1797232242623,
