@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:40:18.125Z",
+  "updatedAt": "2026-12-26T11:41:21.179Z",
   "totalStories": 246,
   "stories": [
     {
@@ -1303,14 +1303,29 @@
       "title": "[Đam Mỹ/Song Tính] Bị Hôn Phu Trạng Nguyên Đụ Bướm",
       "author": "MinMin1097",
       "tags": [
-        "Nhẹ nhàng",
-        "Cổ đại",
-        "trôn có lài",
         "he",
         "1v1",
-        "h văn"
+        "cổ đại",
+        "Nhẹ nhàng",
+        "trôn có lài",
+        "thô tục",
+        "H văn"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "he",
+        "1v1",
+        "cổ đại"
+      ],
+      "tagsRel": [
+        "Nhẹ nhàng",
+        "Cổ đại"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "thô tục",
+        "H văn"
+      ],
+      "status": "Đã làm xong",
       "type": "",
       "sample": false,
       "chapters": 16,
