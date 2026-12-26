@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:39:42.379Z",
+  "updatedAt": "2026-12-26T11:40:18.125Z",
   "totalStories": 246,
   "stories": [
     {
@@ -680,15 +680,31 @@
       "title": "[NP] Cách Beta Sinh Tồn Trong Mạt Thế",
       "author": "MochiNappu",
       "tags": [
-        "Nguyên sang",
+        "NP",
+        "HE",
         "Mạt thế",
         "H văn",
         "cường công cường thụ",
-        "NP",
         "ABO",
-        "HE",
         "tương lai",
-        "truyện sếch"
+        "truyện sếch",
+        "thô tục"
+      ],
+      "tagsMain": [
+        "NP",
+        "HE"
+      ],
+      "tagsRel": [
+        "Mạt thế",
+        "H văn",
+        "cường công cường thụ",
+        "ABO",
+        "tương lai"
+      ],
+      "tagsWarn": [
+        "truyện sếch",
+        "thô tục",
+        "H văn"
       ],
       "status": "Đang làm",
       "type": "Đam mỹ",
