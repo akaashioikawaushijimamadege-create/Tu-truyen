@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:37:19.586Z",
+  "updatedAt": "2026-12-26T11:39:12.170Z",
   "totalStories": 246,
   "stories": [
     {
@@ -405,26 +405,34 @@
       "title": "Tuần Hoàn Liếm Cẩu",
       "author": "Trương Đại Cát",
       "tags": [
-        "Câm",
-        "Quỷ",
-        "Thần tiên",
-        "Rồng",
+        "Hiện đại",
+        "1v1",
+        "he",
         "Cố chấp",
         "Hôn nhân",
-        "Hiểu lầm",
         "Chữa lành",
         "Nhẹ nhàng",
-        "Hệ thống",
-        "Hài hước",
-        "Hiện đại",
-        "Tương lai",
-        "Lịch sử",
-        "Bác sĩ",
-        "Ép buộc",
-        "Ép yêu",
-        "Tra tấn"
+        "mang thai",
+        "trôn có lài",
+        "thô tục"
       ],
-      "status": "Đang làm",
+      "tagsMain": [
+        "Hiện đại",
+        "1v1",
+        "he"
+      ],
+      "tagsRel": [
+        "Cố chấp",
+        "Hôn nhân",
+        "Chữa lành",
+        "Nhẹ nhàng",
+        "mang thai"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "thô tục"
+      ],
+      "status": "Đã làm xong",
       "type": "",
       "sample": false,
       "chapters": 57,
