@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:33:46.707Z",
+  "updatedAt": "2026-12-26T11:34:45.099Z",
   "totalStories": 246,
   "stories": [
     {
@@ -8367,26 +8367,28 @@
       "title": "Bạn học lưu manh",
       "author": "Warwick111",
       "tags": [
-        "1×1",
         "he",
         "Hiện đại",
         "Vườn trường",
+        "1v1",
         "Nhẹ nhàng",
-        "trôn có lài"
+        "trôn có lài",
+        "thô tục"
       ],
       "tagsMain": [
-        "1×1",
         "he",
         "Hiện đại",
-        "Vườn trường"
+        "Vườn trường",
+        "1v1"
       ],
       "tagsRel": [
         "Nhẹ nhàng"
       ],
       "tagsWarn": [
-        "trôn có lài"
+        "trôn có lài",
+        "thô tục"
       ],
-      "status": "Đang làm",
+      "status": "Đã làm xong",
       "type": "Tình trai",
       "sample": false,
       "chapters": 0,
