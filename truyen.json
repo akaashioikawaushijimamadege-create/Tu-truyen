@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:39:12.170Z",
+  "updatedAt": "2026-12-26T11:39:42.379Z",
   "totalStories": 246,
   "stories": [
     {
@@ -615,13 +615,28 @@
       "title": "[Đam Mỹ] Vương Tử Kỵ Sĩ",
       "author": "Dục Hiểu",
       "tags": [
+        "HE",
+        "1v1",
         "Hiện đại",
-        "cao H",
         "vườn trường",
         "sinh tử",
         "trôn có lài",
+        "thô tục",
+        "H văn"
+      ],
+      "tagsMain": [
         "HE",
         "1v1"
+      ],
+      "tagsRel": [
+        "Hiện đại",
+        "vườn trường",
+        "sinh tử"
+      ],
+      "tagsWarn": [
+        "trôn có lài",
+        "thô tục",
+        "H văn"
       ],
       "status": "Đã làm xong",
       "type": "",
